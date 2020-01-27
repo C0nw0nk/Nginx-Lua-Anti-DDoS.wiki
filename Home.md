@@ -18,3 +18,9 @@ local secret = " enigma" --Signature secret key --CHANGE ME FROM DEFAULT!
 ## Tor .onion hidden services
 
 - [x] [Setup / usage for your server with Tor .onion service](tor)
+
+## Litespeed / Litespeedtech / Openlitespeed web servers
+
+## Tor .onion hidden services
+
+- [x] [Setup / usage for Litespeed web servers](litespeed)
