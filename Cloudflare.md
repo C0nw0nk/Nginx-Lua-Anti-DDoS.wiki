@@ -9,7 +9,13 @@ local remote_addr = ngx.var.http_cf_connecting_ip
 
 ## Optional to avoid Issues with Cloudflare page rules
 
-So Cloudflare allows you to Cache pages on their CDN the header status in requests will say `CF-Cache-Status : HIT` If you use page rules to Cache pages of your site you need to modify this line.
+![Cache Everything Page rule](https://images.ctfassets.net/slt3lc6tev37/3ufF7Pv7q0vcrIBipVkmK3/e2d84c6adddc073fadfeac5c7a6f9b1a/how-to-drag-a-page-rule.gif)
+
+So Cloudflare allows you to Cache pages on their CDN the header status in requests will say
+
+`CF-Cache-Status : HIT`
+
+If you use page rules to Cache pages of your site you need to modify this line.
 
 https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L85
 
