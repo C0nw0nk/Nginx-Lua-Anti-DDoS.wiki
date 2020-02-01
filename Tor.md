@@ -6,5 +6,5 @@ Modify the following line : https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/
 
 To this : 
 ```
-local remote_addr = ngx.var.http_user_agent
+local remote_addr = "tor"
 ```
