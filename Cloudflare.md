@@ -6,7 +6,7 @@ Modify the following line : https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/
 
 To this : 
 ```
-local remote_addr = ngx.var.http_cf_connecting_ip
+local remote_addr = "auto"
 ```
 
 ## Optional to avoid Issues with Cloudflare page rules
