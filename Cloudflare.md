@@ -23,7 +23,7 @@ https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challen
 
 To this : 
 ```
-local javascript_REQUEST_TYPE = 2 --Default 3
+local javascript_REQUEST_TYPE = 2
 ```
 
 Because Cloudflare caches `GET` requests it will cache the Anti-DDoS page output instead of what you intend to be Cached so to fix it we make it a `POST` request since Cloudflare does not Cache those.
