@@ -4,7 +4,7 @@ Because Tor `.onion` services have dynamic IP addresses we can't rely on the use
 
 By Default the script can detect and set what it needs to grant Tor users access without you needing to do anything so you should not need to change anything.
 
-But If you want to run this script for Tor services only and if you don't trust its automated nature or my script you can change the following setting.
+But If you want to run this script for Tor services only and if you don't trust the automated nature of my script you can change the following setting.
 
 Modify the following line : https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L62
 
