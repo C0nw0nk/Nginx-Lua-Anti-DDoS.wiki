@@ -2,6 +2,8 @@
 
 Because Tor `.onion` services have dynamic IP addresses we can't rely on the user to send us a IP and refresh / navigate to a new page without the IP changing again, So to fix it we use something static that they send us that should not change that we can latch onto what is their `User-Agent` in their Header requests fields.
 
+By Default the script can detect and set what it needs to grant Tor users access without you needing to do anything but If you want to run this script for Tor services only and if you don't trust its automated nature you can change the following setting.
+
 Modify the following line : https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L62
 
 To this : 
