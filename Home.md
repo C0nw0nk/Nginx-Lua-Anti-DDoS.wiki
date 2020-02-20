@@ -1,5 +1,7 @@
 Welcome to the Lua Anti-DDoS wiki!
 
+[Donate / Funding to keep this project going.](funding)
+
 # Setup
 
 - [x] [Installation for this script to your server](installation)
