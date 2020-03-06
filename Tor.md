@@ -1,6 +1,6 @@
 # Tor .onion and DDoS Attacks
 
-This script can protect Tor services from distributed denial of servic attacks.
+This script can protect Tor services from distributed denial of service attacks.
 
 Run Nginx infront of your Tor service and proxy traffic to your Tor server via Nginx.
 
