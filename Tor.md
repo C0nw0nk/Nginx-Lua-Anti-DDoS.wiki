@@ -1,4 +1,8 @@
-# Tor
+# Tor .onion and DDoS Attacks
+
+This script can protect Tor services from distributed denial of servic attacks.
+
+Run Nginx infront of your Tor service and proxy traffic to your Tor server via Nginx.
 
 Because Tor `.onion` services have dynamic IP addresses we can't rely on the user to send us a IP and refresh / navigate to a new page without the IP changing again, So we use something static that they send us that should not change that we can latch onto what is their `User-Agent` in their Header requests fields.
 
