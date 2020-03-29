@@ -18,6 +18,8 @@ access_by_lua_file conf/lua/anti_ddos_challenge.lua;
 
 This will run for all websites on the nginx server
 
+**I highly recommend you installing it here over other locations and using the settings and options i put inside the script to control the locations it runs on etc.**
+
 ```
 http {
 #nginx config settings etc
@@ -25,6 +27,8 @@ access_by_lua_file conf/lua/anti_ddos_challenge.lua;
 #more config settings and some server stuff
 }
 ```
+
+***
 
 This will make it run for this website only
 
@@ -36,6 +40,8 @@ access_by_lua_file conf/lua/anti_ddos_challenge.lua;
 }
 ```
 
+***
+
 This will run in this location block only
 
 ```
@@ -45,6 +51,8 @@ access_by_lua_file conf/lua/anti_ddos_challenge.lua;
 #more config settings and some server stuff
 }
 ```
+
+***
 
 Once you have the script working rather than have to remove the script from your Nginx configuration what is a tedious task just change this setting to turn the scripts protection on or off when your server goes under attack.
 
