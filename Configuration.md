@@ -55,9 +55,11 @@ Supports IPv4 and IPv6 addresses aswell as subnet ranges.
 
 To find all IP ranges of an ASN use : https://www.enjen.net/asn-blocklist/index.php?asn=16276&type=iplist
 
-For the worst Botnet ASN IP's see here : https://www.spamhaus.org/statistics/botnet-asn/
+For the worst Botnet ASN IP's see here :
 
-You can add their IP addresses. https://www.abuseat.org/public/asninfections.html
+https://www.spamhaus.org/statistics/botnet-asn/
+
+https://www.abuseat.org/public/asninfections.html
 
 ```
 --[[
