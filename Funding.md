@@ -11,15 +11,8 @@ https://paypal.me/wimbledonfc
 https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=ZH9PFY62YSD7U&source=url
 
 # Bitcoin (BTC)
-![Donate with Bitcoin](https://img.shields.io/badge/BTC-Donate-red) ![Send money to address : 3F8XBztrdfg42HtsjT5z9TFG9jcunG48YN](https://img.shields.io/badge/-3F8XBztrdfg42HtsjT5z9TFG9jcunG48YN-red)
+![Donate with Bitcoin](https://img.shields.io/badge/BTC-Donate-red) ![Send money to address : 32ueajNDFVVDwUvjzCnqdgzQT4Mh8V7XhU](https://img.shields.io/badge/-3F8XBztrdfg42HtsjT5z9TFG9jcunG48YN-red)
 
-Bitcoin Address : **3F8XBztrdfg42HtsjT5z9TFG9jcunG48YN**
+Bitcoin Address : **32ueajNDFVVDwUvjzCnqdgzQT4Mh8V7XhU**
 
-https://explorer.bitcoin.com/btc/address/3F8XBztrdfg42HtsjT5z9TFG9jcunG48YN
-
-# Bitcoin Cash (BCH)
-![Donate with Bitcoin Cash](https://img.shields.io/badge/BCH-Donate-red) ![Send money to address : qqpeyudyuv2re9j8wrz70na96m2xgmwdlu53hs96pp](https://img.shields.io/badge/-qqpeyudyuv2re9j8wrz70na96m2xgmwdlu53hs96pp-red)
-
-Bitcoin Cash Address : **qqpeyudyuv2re9j8wrz70na96m2xgmwdlu53hs96pp**
-
-https://explorer.bitcoin.com/bch/address/bitcoincash:qqpeyudyuv2re9j8wrz70na96m2xgmwdlu53hs96pp
+https://explorer.bitcoin.com/btc/address/32ueajNDFVVDwUvjzCnqdgzQT4Mh8V7XhU
