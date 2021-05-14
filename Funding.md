@@ -11,7 +11,6 @@ https://paypal.me/wimbledonfc
 https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=ZH9PFY62YSD7U&source=url
 
 # Bitcoin (BTC)
-![Donate with Bitcoin](https://img.shields.io/badge/BTC-Donate-red) ![Send money to address : 32ueajNDFVVDwUvjzCnqdgzQT4Mh8V7XhU](https://img.shields.io/badge/-3F8XBztrdfg42HtsjT5z9TFG9jcunG48YN-red)
 
 Bitcoin Address : **32ueajNDFVVDwUvjzCnqdgzQT4Mh8V7XhU**
 
