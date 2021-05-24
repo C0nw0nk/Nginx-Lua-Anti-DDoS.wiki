@@ -12,6 +12,6 @@ https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=ZH9PFY62YSD
 
 # Bitcoin (BTC)
 
-Bitcoin Address : **32ueajNDFVVDwUvjzCnqdgzQT4Mh8V7XhU**
+Bitcoin Address : **352v8tQ2hcWPKT6cQw2u2HGVx7DCcVNTdy**
 
-https://explorer.bitcoin.com/btc/address/32ueajNDFVVDwUvjzCnqdgzQT4Mh8V7XhU
+https://explorer.bitcoin.com/btc/address/352v8tQ2hcWPKT6cQw2u2HGVx7DCcVNTdy
