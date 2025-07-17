@@ -2,7 +2,7 @@
 
 The following is only needed if you are using Cloudflare as a proxy service, If you use it as DNS only you do not need to do any of this.
 
-Modify the following line : https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L123
+Modify the following line : https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua
 
 To this : 
 ```
@@ -19,7 +19,7 @@ So Cloudflare allows you to Cache pages on their CDN the header status in reques
 
 If you use page rules to Cache pages of your site you need to modify this line.
 
-https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L146
+https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua
 
 To this : 
 ```
