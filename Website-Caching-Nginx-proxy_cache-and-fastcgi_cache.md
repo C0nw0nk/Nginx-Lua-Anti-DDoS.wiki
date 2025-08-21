@@ -83,28 +83,40 @@ local content_cache = {
 }
 ```
 
-# How can i setup Joomla with fastcgi_cache or proxy_cache
+# How can i setup Joomla CMS with fastcgi_cache or proxy_cache
 
 Turn on the cache above and then edit your root `/index.php` to reflect this
 
 ```
 <?php
+//JOOMLA INDEX.PHP ETC
 
-//Just change the code for your CMS / APP Joomla / Drupal etc have plenty of examples.
-if($user->guest = 1){
-//User in not logged in is a guest
+/**
+ * Constant that is checked in included files to prevent direct access.
+ * define() is used rather than "const" to not error for PHP 5.2 and lower
+ */
+define('_JEXEC', 1);
+
+// Run the application - All executable code should be triggered through this file
+require_once __DIR__ . '/includes/app.php';
+
+$user =& JFactory::getUser();
+if($user->id!=0){
+//user is logged in
+
+$cookie_name = "logged_in";
+$cookie_value = "1";
+setcookie($cookie_name, $cookie_value, time() + (86400 * 30), "/"); // 86400 = 1 day
+
+} else {
+
+//User is not logged in is a guest
 $cookie_name = "logged_in";
 $cookie_value = "0";
 setcookie($cookie_name, $cookie_value, time() + (86400 * 30), "/"); // 86400 = 1 day
 }
-else
-{
-//User is logged in
-$cookie_name = "logged_in";
-$cookie_value = "1";
-setcookie($cookie_name, $cookie_value, time() + (86400 * 30), "/"); // 86400 = 1 day
-}
-?>
+
+
 ```
 
 How can i setup a PHP website with fastcgi_cache or proxy_cache and Lua caching
