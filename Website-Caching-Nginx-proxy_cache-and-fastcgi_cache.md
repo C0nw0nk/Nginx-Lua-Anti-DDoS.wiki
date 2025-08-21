@@ -119,7 +119,7 @@ setcookie($cookie_name, $cookie_value, time() + (86400 * 30), "/"); // 86400 = 1
 
 ```
 
-How can i setup a PHP website with fastcgi_cache or proxy_cache and Lua caching
+# How can i setup a PHP website with fastcgi_cache or proxy_cache and Lua caching
 
 As a example with php you can do this and STATIC pages ARE cached and DYNAMIC content for logged in users will NOT be cached.
 
