@@ -1,9 +1,10 @@
 # Configuration
 
-[You must change this default configuration value](https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L106) The reason is so that the encryption method of cookies and puzzle variables etc can not be guessed by bots keeping the script dynamic so set it as something unique and random for maximum security.
+[You must change this default configuration value](https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua) The reason is so that the encryption method of cookies and puzzle variables etc can not be guessed by bots keeping the script dynamic so set it as something unique and random for maximum security.
 
-### The rest of the settings I recommend leaving as default but I listed here what they are what they do and what you can change and play with to suit your own unique needs.
+The rest of the settings I recommend leaving as default but I listed here what they are what they do and what you can change and play with to suit your own unique needs.
 
+# Secret Key
 ```
 --[[
 This is a password that encrypts our puzzle and cookies unique to your sites and servers you should change this from the default.
@@ -12,6 +13,8 @@ local secret = " enigma" --Signature secret key --CHANGE ME FROM DEFAULT!
 ```
 
 ***
+
+# Authentication puzzle Cookie Expire time
 
 ```
 --[[
@@ -30,6 +33,8 @@ local expire_time = 86400 --One day
 ```
 
 ***
+
+# IP Address Whitelist
 
 ```
 --[[
@@ -84,6 +89,8 @@ local ip_blacklist = {
 
 ***
 
+# Allow or Block Tor browsers
+
 ```
 --[[
 Allow or block all Tor users
@@ -94,6 +101,8 @@ local tor = 1 --Allow Tor Users
 ```
 
 ***
+
+# Master Switch
 
 ```
 --[[
@@ -148,6 +157,8 @@ local master_switch_custom_hosts = {
 
 ***
 
+# Credits
+
 ```
 --[[
 Enable/disable credits It would be nice if you would show these to help the community grow and make the internet safer for everyone
@@ -159,6 +170,8 @@ local credits = 1 --enabled by default
 ```
 
 ***
+
+# User-Agent Blacklist
 
 ```
 --[[
@@ -208,6 +221,8 @@ local user_agent_blacklist_table = {
 ```
 
 ***
+
+# User-Agent Whitelist
 
 ```
 --[[
@@ -267,6 +282,8 @@ local user_agent_whitelist_table = {
 ```
 
 ***
+
+# Basic Realm Authentication Box Username / Password
 
 ```
 --[[
