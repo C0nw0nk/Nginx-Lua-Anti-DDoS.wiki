@@ -197,3 +197,24 @@ Set your cookie bypass
 	},
 }, --bypass cache on cookie
 ```
+
+# How can i setup vBulletin forum with fastcgi_cache or proxy_cache and Lua caching
+
+Set your bypass cache urls to
+
+```
+{
+"/member.php.*", --allow users to register and login
+}
+```
+
+Set your cookie bypass
+```
+{ --bypass cache on cookie
+	{
+		".*", --cookie name regex ".*" for any cookie
+		".*", --cookie value ".*" for any value
+		1, --0 guest user cache only 1 both guest and logged in user cache useful if logged_in cookie is present then cache key will include cookies
+	},
+}, --bypass cache on cookie
+```
