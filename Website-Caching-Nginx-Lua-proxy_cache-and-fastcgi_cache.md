@@ -1,4 +1,6 @@
-I built in a way to allow you to cache webpages bypass the cache depending on cookies or urls and to cache content if bigger than or smaller than a certain size.
+I built in a way to allow you to cache webpages to improve your sites performance and speed what will also help search engines see your site speed is fast.
+
+You can bypass the cache depending on cookies or urls and to cache content if bigger than or smaller than a certain size there are many features.
 
 <details>
 <summary>Expand view</summary>
