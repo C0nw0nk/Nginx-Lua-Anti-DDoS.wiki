@@ -147,6 +147,7 @@ setcookie($cookie_name, $cookie_value, time() + (86400 * 30), "/"); // 86400 = 1
 
 Change the URL bypass to match this so on these URLs / Pages they wont be cached allowing users to login and register still.
 
+```
 {
 "/login.php",
 "/register.php",
