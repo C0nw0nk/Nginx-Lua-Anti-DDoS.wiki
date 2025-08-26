@@ -1,3 +1,5 @@
+The script will work without the need for any external libraries but i did build in the option to use them if you like.
+
 To use the resty http library all you need to do is edit your nginx config to include this in your http block `http {`
 
 ```
