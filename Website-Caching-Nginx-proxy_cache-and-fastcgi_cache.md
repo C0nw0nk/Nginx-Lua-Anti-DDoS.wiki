@@ -85,6 +85,31 @@ local content_cache = {
 
 # How can i setup Joomla CMS with fastcgi_cache or proxy_cache
 
+Change the URL bypass to match this so on these Joomla URLs / Pages they wont be cached allowing users to login and register still.
+
+index.php?option=com_users&view=registration
+```
+{
+"/login",
+"/component/users/login",
+"/component/users/reset",
+"/component/users/remind",
+"/register",
+"/component/users/register",
+"/component/users/registration",
+"/administrator",
+"/admin*.$",
+--NON SEF / SEO URLs not optimized or search engine friendly or optimized joomla urls
+"index.php?option=com_users&view=registration",
+"index.php?option=com_users&view=login",
+"index.php?option=com_users&view=reset",
+"index.php?option=com_users&view=remind",
+"/user/login?view=reset",
+"/user/login?view=registration",
+"/user/login?view=remind",
+},
+```
+
 Turn on the cache above and then edit your root `/index.php` to reflect this
 
 ```
