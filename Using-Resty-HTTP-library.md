@@ -7,3 +7,5 @@ lua_package_path "./conf/lua/lua-resty-http-master/lib/?.lua;;";
 ```
 
 Then inside the script you can set the resty http boolean to `true, --true to use lua resty.http library if exist`.
+
+if you set this to true you can change `local content_cache = {` `ngx.var.request_uri,` to `"https://www.google.com/",` as an example. If your proxying and grabbing external websites.
