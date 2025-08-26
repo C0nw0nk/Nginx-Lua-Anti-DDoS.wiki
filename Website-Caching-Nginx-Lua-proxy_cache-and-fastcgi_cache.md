@@ -204,7 +204,10 @@ Set your bypass cache urls to
 
 ```
 {
-"/member.php.*", --allow users to register and login
+"/auth/ajax-login.*", --allow users to register and login
+"/register.*", --registration page
+"/lostpw.*", --forgot password page
+"/auth/", --POST data goes to auth urls
 }
 ```
 
