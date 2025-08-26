@@ -87,7 +87,6 @@ local content_cache = {
 
 Change the URL bypass to match this so on these Joomla URLs / Pages they wont be cached allowing users to login and register still.
 
-index.php?option=com_users&view=registration
 ```
 {
 "/login",
