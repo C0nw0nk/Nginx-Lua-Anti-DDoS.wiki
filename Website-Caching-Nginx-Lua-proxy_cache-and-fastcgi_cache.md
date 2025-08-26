@@ -1,5 +1,8 @@
 I built in a way to allow you to cache webpages bypass the cache depending on cookies or urls and to cache content if bigger than or smaller than a certain size.
 
+<details>
+<summary>Expand view</summary>
+
 ```
 --[[
 This is the equivilant of proxy_cache or fastcgi_cache Just better.
@@ -83,9 +86,14 @@ local content_cache = {
 }
 ```
 
+</details>
+
 # How can i setup Joomla CMS with fastcgi_cache or proxy_cache
 
 Change the URL bypass to match this so on these Joomla URLs / Pages they wont be cached allowing users to login and register still.
+
+<details>
+<summary>Expand view</summary>
 
 ```
 {
@@ -108,8 +116,12 @@ Change the URL bypass to match this so on these Joomla URLs / Pages they wont be
 "/user/login?view=remind",
 },
 ```
+</details>
 
 Turn on the cache above and then edit your root `/index.php` to reflect this
+
+<details>
+<summary>Expand view</summary>
 
 ```
 <?php
@@ -143,9 +155,14 @@ setcookie($cookie_name, $cookie_value, time() + (86400 * 30), "/"); // 86400 = 1
 
 ```
 
+</details>
+
 # How can i setup a PHP website with fastcgi_cache or proxy_cache and Lua caching
 
 Change the URL bypass to match this so on these URLs / Pages they wont be cached allowing users to login and register still.
+
+<details>
+<summary>Expand view</summary>
 
 ```
 {
@@ -156,7 +173,12 @@ Change the URL bypass to match this so on these URLs / Pages they wont be cached
 },
 ```
 
+</details>
+
 As a example with php you can do this and STATIC pages ARE cached and DYNAMIC content for logged in users will NOT be cached.
+
+<details>
+<summary>Expand view</summary>
 
 ```
 <?php
@@ -177,9 +199,14 @@ setcookie($cookie_name, $cookie_value, time() + (86400 * 30), "/"); // 86400 = 1
 ?>
 ```
 
+</details>
+
 # How can i setup MyBB forum with fastcgi_cache or proxy_cache and Lua caching
 
 Set your bypass cache urls to
+
+<details>
+<summary>Expand view</summary>
 
 ```
 {
@@ -187,7 +214,13 @@ Set your bypass cache urls to
 }
 ```
 
+</details>
+
 Set your cookie bypass
+
+<details>
+<summary>Expand view</summary>
+
 ```
 { --bypass cache on cookie
 	{
@@ -198,9 +231,14 @@ Set your cookie bypass
 }, --bypass cache on cookie
 ```
 
+</details>
+
 # How can i setup vBulletin forum with fastcgi_cache or proxy_cache and Lua caching
 
 Set your bypass cache urls to
+
+<details>
+<summary>Expand view</summary>
 
 ```
 {
@@ -211,7 +249,13 @@ Set your bypass cache urls to
 }
 ```
 
+</details>
+
 Set your cookie bypass
+
+<details>
+<summary>Expand view</summary>
+
 ```
 { --bypass cache on cookie
 	{
@@ -222,9 +266,14 @@ Set your cookie bypass
 }, --bypass cache on cookie
 ```
 
+</details>
+
 # How can i setup Wordpress forum with fastcgi_cache or proxy_cache and Lua caching
 
 Set your bypass cache urls to
+
+<details>
+<summary>Expand view</summary>
 
 ```
 {
@@ -232,7 +281,13 @@ Set your bypass cache urls to
 }
 ```
 
+</details>
+
 Set your cookie bypass
+
+<details>
+<summary>Expand view</summary>
+
 ```
 { --bypass cache on cookie
 	{
@@ -242,3 +297,5 @@ Set your cookie bypass
 	},
 }, --bypass cache on cookie
 ```
+
+</details>
