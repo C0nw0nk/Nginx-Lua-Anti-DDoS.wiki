@@ -56,7 +56,7 @@ local content_cache = {
 	{
 		".*", --regex match any site / path
 		"video/mp4", --content-type valid types are text/css text/javascript
-		--lua_shared_dict html_cache 10m; #HTML pages cache
+		--lua_shared_dict mp4_cache 10m; #video mp4 cache
 		ngx.shared.mp4_cache, --shared cache zone to use or empty string to not use "" lua_shared_dict mp4_cache 10m; #video mp4 cache
 		60, --ttl for cache or ""
 		1, --enable logging 1 to enable 0 to disable
