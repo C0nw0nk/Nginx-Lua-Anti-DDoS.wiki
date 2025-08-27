@@ -214,6 +214,23 @@ setcookie($cookie_name, $cookie_value, time() + (86400 * 30), "/"); // 86400 = 1
 
 </details>
 
+Set your cookie bypass
+
+<details>
+<summary>Expand view</summary>
+
+```
+{ --bypass cache on cookie
+	{
+		"logged_in", --cookie name regex ".*" for any cookie
+		"1", --cookie value ".*" for any value
+		1, --0 guest user cache only 1 both guest and logged in user cache useful if logged_in cookie is present then cache key will include cookies
+	},
+}, --bypass cache on cookie
+```
+
+</details>
+
 </details>
 
 # How can i setup a PHP website with fastcgi_cache or proxy_cache and Lua caching
@@ -299,6 +316,23 @@ $cookie_value = "1";
 setcookie($cookie_name, $cookie_value, time() + (86400 * 30), "/"); // 86400 = 1 day
 }
 ?>
+```
+
+</details>
+
+Set your cookie bypass
+
+<details>
+<summary>Expand view</summary>
+
+```
+{ --bypass cache on cookie
+	{
+		"logged_in", --cookie name regex ".*" for any cookie
+		"1", --cookie value ".*" for any value
+		1, --0 guest user cache only 1 both guest and logged in user cache useful if logged_in cookie is present then cache key will include cookies
+	},
+}, --bypass cache on cookie
 ```
 
 </details>
