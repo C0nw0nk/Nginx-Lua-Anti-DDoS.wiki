@@ -218,6 +218,46 @@ setcookie($cookie_name, $cookie_value, time() + (86400 * 30), "/"); // 86400 = 1
 
 # How can i setup a PHP website with fastcgi_cache or proxy_cache and Lua caching
 
+There are two ways to do this `Method #1` or `Method #2`
+
+<details>
+<summary>Expand Method #1 view</summary>
+
+Change the URL bypass to match this so on these URLs / Pages they wont be cached allowing users to login and register still.
+
+<details>
+<summary>Expand view</summary>
+
+```
+{
+"/login.php",
+"/register.php",
+"/administrator",
+"/admin*.$",
+},
+```
+
+</details>
+
+Set your cookie bypass
+
+<details>
+<summary>Expand view</summary>
+
+```
+{ --bypass cache on cookie
+	{
+		".*", --cookie name regex ".*" for any cookie
+		".*", --cookie value ".*" for any value
+		1, --0 guest user cache only 1 both guest and logged in user cache useful if logged_in cookie is present then cache key will include cookies
+	},
+}, --bypass cache on cookie
+```
+
+</details>
+
+</details>
+
 <details>
 <summary>Expand Method #2 view</summary>
 
