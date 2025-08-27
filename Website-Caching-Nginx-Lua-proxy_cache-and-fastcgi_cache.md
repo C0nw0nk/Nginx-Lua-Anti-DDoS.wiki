@@ -92,6 +92,61 @@ local content_cache = {
 
 # How can i setup Joomla CMS with fastcgi_cache or proxy_cache
 
+There are two ways to do this `Method #1` or `Method #2`
+
+<details>
+<summary>Expand Method #1 view</summary>
+
+Change the URL bypass to match this so on these Joomla URLs / Pages they wont be cached allowing users to login and register still.
+
+<details>
+<summary>Expand view</summary>
+
+```
+{
+"/login",
+"/component/users/login",
+"/component/users/reset",
+"/component/users/remind",
+"/register",
+"/component/users/register",
+"/component/users/registration",
+"/administrator",
+"/admin*.$",
+--NON SEF / SEO URLs not optimized or search engine friendly or optimized joomla urls
+"index.php?option=com_users&view=registration",
+"index.php?option=com_users&view=login",
+"index.php?option=com_users&view=reset",
+"index.php?option=com_users&view=remind",
+"/user/login?view=reset",
+"/user/login?view=registration",
+"/user/login?view=remind",
+},
+```
+</details>
+
+Set your cookie bypass
+
+<details>
+<summary>Expand view</summary>
+
+```
+{ --bypass cache on cookie
+	{
+		".*", --cookie name regex ".*" for any cookie
+		".*", --cookie value ".*" for any value
+		1, --0 guest user cache only 1 both guest and logged in user cache useful if logged_in cookie is present then cache key will include cookies
+	},
+}, --bypass cache on cookie
+```
+
+</details>
+
+</details>
+
+<details>
+<summary>Expand Method #2 view</summary>
+
 Change the URL bypass to match this so on these Joomla URLs / Pages they wont be cached allowing users to login and register still.
 
 <details>
@@ -159,7 +214,12 @@ setcookie($cookie_name, $cookie_value, time() + (86400 * 30), "/"); // 86400 = 1
 
 </details>
 
+</details>
+
 # How can i setup a PHP website with fastcgi_cache or proxy_cache and Lua caching
+
+<details>
+<summary>Expand Method #2 view</summary>
 
 Change the URL bypass to match this so on these URLs / Pages they wont be cached allowing users to login and register still.
 
@@ -200,6 +260,8 @@ setcookie($cookie_name, $cookie_value, time() + (86400 * 30), "/"); // 86400 = 1
 }
 ?>
 ```
+
+</details>
 
 </details>
 
