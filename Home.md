@@ -19,3 +19,7 @@ Welcome to the Lua Anti-DDoS wiki!
 ## Litespeed / Litespeedtech / Openlitespeed web servers
 
 - [x] [Setup / usage for Litespeed web servers](litespeed)
+
+## Slowloris / SlowHTTP Protection
+
+- [x] [Setup / usage for Slowlors / SlowHTTP Protection](Slowloris---SlowHTTP-protection)
