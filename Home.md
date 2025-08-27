@@ -23,3 +23,7 @@ Welcome to the Lua Anti-DDoS wiki!
 ## Slowloris / SlowHTTP Protection
 
 - [x] [Setup / usage for Slowlors / SlowHTTP Protection](Slowloris---SlowHTTP-protection)
+
+## Caching ngx.location.capture the equivalent of fastcgi_cache or proxy_cache
+
+- [x] [Website Caching Nginx Lua proxy_cache and fastcgi_cache](Website-Caching-Nginx-Lua-proxy_cache-and-fastcgi_cache)
