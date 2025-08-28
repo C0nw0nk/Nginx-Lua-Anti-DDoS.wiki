@@ -23,7 +23,6 @@ local content_cache = {
 				".*", --cookie value ".*" for any value
 				1, --0 guest user cache only 1 both guest and logged in user cache useful if logged_in cookie is present then cache key will include cookies
 			},
-			--{"name1","value1",0,},
 		}, --bypass cache on cookie
 		{"/login.html","/administrator","/admin*.$",}, --bypass cache urls
 		1, --Send cache status header X-Cache-Status: HIT, X-Cache-Status: MISS
@@ -64,7 +63,7 @@ local content_cache = {
 		{200,206,}, --response status codes to cache
 		{"GET",}, --request method to cache
 		{ --bypass cache on cookie
-			{"logged_in","1",0}
+			{"logged_in","1",0,},
 		}, --bypass cache on cookie
 		{"/login.html","/administrator","/admin*.$",}, --bypass cache urls
 		1, --Send cache status header X-Cache-Status: HIT, X-Cache-Status: MISS
