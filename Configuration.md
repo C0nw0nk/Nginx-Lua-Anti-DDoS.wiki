@@ -39,16 +39,20 @@ localized.expire_time = 86400 --One day
 ```
 --[[
 IP Address Whitelist
-Any IP Addresses specified here will be whitelisted to grant direct access to your site bypassing our firewall checks
+Any IP Addresses specified here will be whitelisted to grant direct access to your site bypassing our browser Authentication checks
 you can specify IP's like search engine crawler ip addresses here most search engines are smart enough they do not need to be specified,
 Major search engines can execute javascript such as Google, Yandex, Bing, Baidu and such so they can solve the auth page puzzle and index your site same as how companies like Cloudflare, Succuri, BitMitigate etc work and your site is still indexed.
 Supports IPv4 and IPv6 addresses aswell as subnet ranges
 To find all IP ranges of an ASN use : https://www.enjen.net/asn-blocklist/index.php?asn=16509&type=iplist
 ]]
 localized.ip_whitelist_remote_addr = "auto" --Automatically get the Clients IP address
+--localized.ip_whitelist_remote_addr = localized.ngx_var_remote_addr
+localized.ip_whitelist_block_mode = 0 --0 whitelist acts as a bypass to puzzle auth checks 1 is to enforce only allowing whitelisted addresses access other addresses will be blocked.
 localized.ip_whitelist = {
 --"127.0.0.1", --localhost
 --"192.168.0.1", --localhost
+--Cloudflare IP's https://www.cloudflare.com/en-gb/ips/ set block mode to 1 and localized.ip_whitelist_remote_addr = localized.ngx_var_remote_addr to block all ips other than cloudflare from direct access to your server/sites.
+--"173.245.48.0/20","103.21.244.0/22","103.22.200.0/22","103.31.4.0/22","141.101.64.0/18","108.162.192.0/18","190.93.240.0/20","188.114.96.0/20","197.234.240.0/22","198.41.128.0/17","162.158.0.0/15","104.16.0.0/13","104.24.0.0/14","172.64.0.0/13","131.0.72.0/22","2400:cb00::/32","2606:4700::/32","2803:f800::/32","2405:b500::/32","2405:8100::/32","2a06:98c0::/29","2c0f:f248::/32",
 }
 ```
 
