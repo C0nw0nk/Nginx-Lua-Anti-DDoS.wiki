@@ -9,7 +9,7 @@ The rest of the settings I recommend leaving as default but I listed here what t
 --[[
 This is a password that encrypts our puzzle and cookies unique to your sites and servers you should change this from the default.
 ]]
-local secret = " enigma" --Signature secret key --CHANGE ME FROM DEFAULT!
+localized.secret = " enigma" --Signature secret key --CHANGE ME FROM DEFAULT!
 ```
 
 ***
@@ -29,7 +29,7 @@ One month: 2628000
 One year: 31536000
 Ten years: 315360000
 ]]
-local expire_time = 86400 --One day
+localized.expire_time = 86400 --One day
 ```
 
 ***
@@ -45,8 +45,8 @@ Major search engines can execute javascript such as Google, Yandex, Bing, Baidu 
 Supports IPv4 and IPv6 addresses aswell as subnet ranges
 To find all IP ranges of an ASN use : https://www.enjen.net/asn-blocklist/index.php?asn=16509&type=iplist
 ]]
-local ip_whitelist_remote_addr = "auto" --Automatically get the Clients IP address
-local ip_whitelist = {
+localized.ip_whitelist_remote_addr = "auto" --Automatically get the Clients IP address
+localized.ip_whitelist = {
 --"127.0.0.1", --localhost
 --"192.168.0.1", --localhost
 }
@@ -76,8 +76,8 @@ Supports IPv4 and IPv6 addresses aswell as subnet ranges
 To find all IP ranges of an ASN use : https://www.enjen.net/asn-blocklist/index.php?asn=16276&type=iplist
 For the worst Botnet ASN IP's see here : https://www.spamhaus.org/statistics/botnet-asn/ You can add their IP addresses. https://www.abuseat.org/public/asninfections.html
 ]]
-local ip_blacklist_remote_addr = "auto" --Automatically get the Clients IP address
-local ip_blacklist = {
+localized.ip_blacklist_remote_addr = "auto" --Automatically get the Clients IP address
+localized.ip_blacklist = {
 --"127.0.0.1/30", --localhost
 --"192.168.0.1", --localhost
 --ASN AS16276 OVH IP ranges Block all OVH Servers
@@ -97,7 +97,7 @@ Allow or block all Tor users
 1 = Allow
 2 = block
 ]]
-local tor = 1 --Allow Tor Users
+localized.tor = 1 --Allow Tor Users
 ```
 
 ***
@@ -112,7 +112,7 @@ This way you don't have to remove access_by_lua_file anti_ddos_challenge.lua; to
 2 = disabled (Won't show anywhere)
 3 = custom (Will enable script on sites / URL paths and disable it on those specified)
 ]]
-local master_switch = 1 --enabled by default
+localized.master_switch = 1 --enabled by default
 
 --[[
 This feature is if you set "master_switch = 3" what this does is if you host multiple websites / services of one server / machine you can have this script disabled for all those websites / domain names other than those you specifiy.
@@ -121,7 +121,7 @@ You can also specify full domain names like "github.com" to protect specific dom
 1 = run auth checks
 2 = bypass auth checks
 ]]
-local master_switch_custom_hosts = {
+localized.master_switch_custom_hosts = {
 	{
 		1, --run auth checks
 		"localhost/ddos.*", --authenticate Tor websites
@@ -166,7 +166,7 @@ but if not I completely understand hence why I made it a option to remove them f
 1 = enabled
 2 = disabled
 ]]
-local credits = 1 --enabled by default
+localized.credits = 1 --enabled by default
 ```
 
 ***
@@ -183,8 +183,7 @@ If you want to block access to bad bots / specific user-agents you can use this.
 4 = regex lower case insensative
 I added some examples of bad bots to block access to.
 ]]
-local user_agent_blacklist_var = ngx.var.http_user_agent
-local user_agent_blacklist_table = {
+localized.user_agent_blacklist_table = {
 	{
 		"^$",
 		3,
@@ -234,8 +233,7 @@ If you want to allow access to specific user-agents use this.
 4 regex lower case insensative
 I added some examples of user-agents you could whitelist mostly search engine crawlers.
 ]]
-local user_agent_whitelist_var = ngx.var.http_user_agent
-local user_agent_whitelist_table = {
+localized.user_agent_whitelist_table = {
 --[[
 	{
 		"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
@@ -293,7 +291,7 @@ This will NOT use Javascript to authenticate users trying to access your site in
 1 = Enabled Browser Sessions (You will see the box again when you restart browser)
 2 = Enabled Cookie session (You won't see the box again until the expire_time you set passes)
 ]]
-local authorization = 0
+localized.authorization = 0
 
 --[[
 authorization domains / file paths to protect / restrict access to
@@ -304,7 +302,7 @@ If we should show the client seeing the box what login they can use (Tor website
 0 = Don't display login details
 1 = Display login details
 ]]
-local authorization_paths = {
+localized.authorization_paths = {
 	{
 		1, --show auth box on this path
 		"localhost/ddos.*", --regex paths i recommend having the domain in there too
@@ -334,17 +332,17 @@ Static or Dynamic username and password for Authorization field
 0 = Static
 1 = Dynamic
 ]]
-local authorization_dynamic = 0 --Static will use list
-local authorization_dynamic_length = 5 --max length of our dynamic generated username and password
+localized.authorization_dynamic = 0 --Static will use list
+localized.authorization_dynamic_length = 5 --max length of our dynamic generated username and password
 
 --[[
 Auth box Message
 ]]
-local authorization_message = "Restricted Area " --Message to be displayed with box
-local authorization_username_message = "Your username is :" --Message to show username
-local authorization_password_message = "Your password is :" --Message to show password
+localized.authorization_message = "Restricted Area " --Message to be displayed with box
+localized.authorization_username_message = "Your username is :" --Message to show username
+localized.authorization_password_message = "Your password is :" --Message to show password
 
-local authorization_logins = { --static password list if you use this i recommend setting authorization_display_user_details = 0 unless you want to show users the login details for sensative areas ?
+localized.authorization_logins = { --static password list if you use this i recommend setting authorization_display_user_details = 0 unless you want to show users the login details for sensative areas ?
 	{
 		"userid1", --username
 		"pass1", --password
