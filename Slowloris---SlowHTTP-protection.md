@@ -14,7 +14,7 @@ http { #inside http block
 
 ]]
 
-local anti_ddos_table = {
+localized.anti_ddos_table = {
 	{
 		".*", --regex match any site / path
 
@@ -22,16 +22,16 @@ local anti_ddos_table = {
 		--the nginx config this is dependant on is keepalive_timeout 75s; https://nginx.org/en/docs/http/ngx_http_core_module.html#keepalive_timeout
 		0, --unlimited
 		--status code to exit with when to many requests from same ip are made
-		--if you are under ddos and want to save bandwidth using ngx.HTTP_CLOSE will save bandwidth.
-		ngx.HTTP_TOO_MANY_REQUESTS, --429 too many requests around 175 bytes per response
-		--ngx.HTTP_CLOSE, --444 connection reset 0 bytes per response
+		--if you are under ddos and want to save bandwidth using localized.ngx_HTTP_CLOSE will save bandwidth.
+		localized.ngx_HTTP_TOO_MANY_REQUESTS, --429 too many requests around 175 bytes per response
+		--localized.ngx_HTTP_CLOSE, --444 connection reset 0 bytes per response
 
 		--Limit minimum request size to this in bytes requests smaller than this size will be blocked.
 		20, --0 for no minimum limit size in bytes including request headers
 		--limit max request size to this in bytes so 1000 bytes is 1kb you can do 1e+9 = 1GB Gigabyte for large sizes
 		1000000, --0 is unlimited or will fall back to the nginx config value client_max_body_size 1m; https://nginx.org/en/docs/http/ngx_http_core_module.html#client_max_body_size
 		--status code to exit with when request size is larger than allowed size
-		ngx.HTTP_BAD_REQUEST,
+		localized.ngx_HTTP_BAD_REQUEST,
 
 		--enable or disable logging 1 to enable 0 to disable check your .log file to view logs
 		1,
@@ -40,14 +40,14 @@ local anti_ddos_table = {
 		5, --5 second window
 		60, --max 60 requests in 5s
 		600, --600 seconds = 10 minutes block time for ip
-		ngx.HTTP_CLOSE, --444 connection reset 0 bytes per response
+		localized.ngx_HTTP_CLOSE, --444 connection reset 0 bytes per response
 
 		--SlowHTTP / Slowloris settings
 		128, --Minimum Content-Length in bytes between 0 and this value requests smaller than this will be blocked Expect: 100-continue
 		10, --Request timeout in seconds requests that take longer than this will be blocked
 		300, --connections header max timeout value Connection: Timeout=300,Max=1000
 		100000, --connections header max conns number
-		ngx.HTTP_CLOSE, --444 connection reset 0 bytes per response
+		localized.ngx_HTTP_CLOSE, --444 connection reset 0 bytes per response
 
 		--Range header filter
 		0, --0 blacklist 1 whitelist
@@ -107,12 +107,12 @@ local anti_ddos_table = {
 
 		10m can store 160,000 ip addresses so 70m would be able to store around 1,000,000 yes 1 million ips :)
 		]]
-		ngx.shared.antiddos, --this zone monitors each unique ip and number of requests they stack up
-		ngx.shared.antiddos_blocked, --this zone is where ips are put that exceed the max limit
-		ngx.shared.ddos_counter, --this zone is for the total number of ips in the list that are currently blocked
+		localized.ngx.shared.antiddos, --this zone monitors each unique ip and number of requests they stack up
+		localized.ngx.shared.antiddos_blocked, --this zone is where ips are put that exceed the max limit
+		localized.ngx.shared.ddos_counter, --this zone is for the total number of ips in the list that are currently blocked
 
 		--Unique identifyer to use IP address works well but set this to Auto if you expect proxy traffic like from cloudflare
-		--ngx_var.binary_remote_addr, --if you use binary remote addr and the antiddos shared address is 10m in size you can store 160k ip addresses before you need to increase the memory dedicated
+		--localized.ngx_var.binary_remote_addr, --if you use binary remote addr and the antiddos shared address is 10m in size you can store 160k ip addresses before you need to increase the memory dedicated
 		"auto", --auto is best but use binary above instead if you want
 
 		--Automatic I am Under Attack Mode - authentication puzzle to automatically enable when ddos detected
@@ -125,12 +125,12 @@ local anti_ddos_table = {
 		{ --headers to block i notice slowloris attacks send this header if your under attack and check your logs and see a header or something all attacker addresses have in common this can be useful to block that.
 			{ --slowhttp / slowloris sends this referer header with all requests
 				"referer", "http://code.google.com/p/slowhttptest/", --header to match
-				ngx.HTTP_CLOSE, --close their connection
+				localized.ngx_HTTP_CLOSE, --close their connection
 				1, --1 to add ip to ban list 0 to just send response above close the connection
 			}, --slowloris referer header block
 			{ --slowhttp / slowloris incase they set it as referrer spelt wrong Intentionally.
 				"referrer", "http://code.google.com/p/slowhttptest/", --header to match
-				ngx.HTTP_CLOSE, --close their connection
+				localized.ngx_HTTP_CLOSE, --close their connection
 				1, --1 to add ip to ban list 0 to just send response above close the connection
 			}, --slowloris referrer header block
 		},
@@ -139,37 +139,37 @@ local anti_ddos_table = {
 			--[[
 			{
 				"HEAD", --https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods#safe_idempotent_and_cacheable_request_methods
-				ngx.HTTP_CLOSE, --close their connection
+				localized.ngx_HTTP_CLOSE, --close their connection
 				1, --1 to add ip to ban list 0 to just send response above close the connection
 			},
 			{
 				"PATCH", --https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods#safe_idempotent_and_cacheable_request_methods
-				ngx.HTTP_CLOSE, --close their connection
+				localized.ngx_HTTP_CLOSE, --close their connection
 				1, --1 to add ip to ban list 0 to just send response above close the connection
 			},
 			{
 				"PUT", --https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods#safe_idempotent_and_cacheable_request_methods
-				ngx.HTTP_CLOSE, --close their connection
+				localized.ngx_HTTP_CLOSE, --close their connection
 				1, --1 to add ip to ban list 0 to just send response above close the connection
 			},
 			{
 				"DELETE", --https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods#safe_idempotent_and_cacheable_request_methods
-				ngx.HTTP_CLOSE, --close their connection
+				localized.ngx_HTTP_CLOSE, --close their connection
 				1, --1 to add ip to ban list 0 to just send response above close the connection
 			},
 			{
 				"CONNECT", --https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods#safe_idempotent_and_cacheable_request_methods
-				ngx.HTTP_CLOSE, --close their connection
+				localized.ngx_HTTP_CLOSE, --close their connection
 				1, --1 to add ip to ban list 0 to just send response above close the connection
 			},
 			{
 				"OPTIONS", --https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods#safe_idempotent_and_cacheable_request_methods
-				ngx.HTTP_CLOSE, --close their connection
+				localized.ngx_HTTP_CLOSE, --close their connection
 				1, --1 to add ip to ban list 0 to just send response above close the connection
 			},
 			{
 				"TRACE", --https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods#safe_idempotent_and_cacheable_request_methods
-				ngx.HTTP_CLOSE, --close their connection
+				localized.ngx_HTTP_CLOSE, --close their connection
 				1, --1 to add ip to ban list 0 to just send response above close the connection
 			},
 			]]
