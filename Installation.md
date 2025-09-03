@@ -77,7 +77,7 @@ This way you don't have to remove access_by_lua_file anti_ddos_challenge.lua; to
 1 = enabled
 2 = disabled
 ]]
-local master_switch = 1 --enabled by default
+localized.master_switch = 1 --enabled by default
 ```
 
 Change the value from `1` to `2` and the script will be disabled until you need to enable it if you go under attack.
