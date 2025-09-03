@@ -11,7 +11,7 @@ By Default the script can detect and set what it needs to grant Tor users access
 You should leave the following line at its default setting : https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L123
  
 ```
-local remote_addr = "auto"
+localized.remote_addr = "auto"
 ```
 
 But If you want to run this script for Tor services only and if you don't trust the automated nature of my script you can change it to the following setting.
@@ -20,7 +20,7 @@ Modify the following line : https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/
 
 To this : 
 ```
-local remote_addr = "tor"
+localized.remote_addr = "tor"
 ```
 
 That will make the script support Tor users only where as under `auto` the script will support Tor clients, Cloudflare Proxied Clients, Direct connections to your server, Litespeed Clients, Proxied clients and more. What is why I advise to leave it at its default setting for best compatibility.
