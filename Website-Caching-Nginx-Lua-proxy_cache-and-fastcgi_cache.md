@@ -2,6 +2,15 @@ I built in a way to allow you to cache webpages to improve your sites performanc
 
 You can bypass the cache depending on cookies or urls and to cache content if bigger than or smaller than a certain size there are many features.
 
+Make sure for any Cache Zone you create you also add to your nginx config the shared memory zone it requires.
+```
+http {
+# Nginx config HTTP Block Caching shared memory zones
+lua_shared_dict html_cache 10m; #HTML pages cache
+lua_shared_dict mp4_cache 300m; #video mp4 cache
+}
+```
+
 <details>
 <summary>Expand view</summary>
 
