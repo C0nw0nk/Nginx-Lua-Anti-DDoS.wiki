@@ -10,6 +10,7 @@ http { #inside http block
 	lua_shared_dict antiddos 10m; #Anti-DDoS shared memory zone to track requests per each unique user
 	lua_shared_dict antiddos_blocked 10m; #Anti-DDoS shared memory where blocked users are put
 	lua_shared_dict ddos_counter 10m; #Anti-DDoS shared memory zone to track total number of blocked users
+	lua_shared_dict jspuzzle_tracker 10m; #Anti-DDoS shared memory zone monitors each unique ip and number of times they stack up failing to solve the puzzle
 }
 
 ]]
@@ -39,7 +40,7 @@ localized.anti_ddos_table = {
 		--Rate limiting settings
 		5, --5 second window
 		60, --max 60 requests in 5s
-		600, --600 seconds = 10 minutes block time for ip
+		86400, --86400 seconds = 24 hour block time for ip flooding
 		localized.ngx_HTTP_CLOSE, --444 connection reset 0 bytes per response
 
 		--SlowHTTP / Slowloris settings
@@ -104,6 +105,7 @@ localized.anti_ddos_table = {
 		lua_shared_dict antiddos 10m; #Anti-DDoS shared memory zone to track requests per each unique user
 		lua_shared_dict antiddos_blocked 10m; #Anti-DDoS shared memory where blocked users are put
 		lua_shared_dict ddos_counter 10m; #Anti-DDoS shared memory zone to track total number of blocked users
+		lua_shared_dict jspuzzle_tracker 10m; #Anti-DDoS shared memory zone monitors each unique ip and number of times they stack up failing to solve the puzzle
 
 		10m can store 160,000 ip addresses so 70m would be able to store around 1,000,000 yes 1 million ips :)
 		]]
@@ -112,7 +114,7 @@ localized.anti_ddos_table = {
 		localized.ngx.shared.ddos_counter, --this zone is for the total number of ips in the list that are currently blocked
 
 		--Unique identifyer to use IP address works well but set this to Auto if you expect proxy traffic like from cloudflare
-		--localized.ngx_var.binary_remote_addr, --if you use binary remote addr and the antiddos shared address is 10m in size you can store 160k ip addresses before you need to increase the memory dedicated
+		--localized.ngx_var_binary_remote_addr, --if you use binary remote addr and the antiddos shared address is 10m in size you can store 160k ip addresses before you need to increase the memory dedicated
 		"auto", --auto is best but use binary above instead if you want
 
 		--Automatic I am Under Attack Mode - authentication puzzle to automatically enable when ddos detected
@@ -177,6 +179,24 @@ localized.anti_ddos_table = {
 
 		1, --0 disable compression 1 enable compression brotli,gzip etc for this domain / path if your under ddos attack the script will turn off gzip since nginx gzip will hog cpu so you dont have to worry about that.
 		1, --0 disable 1 enable - automatically disable compression for all users if ddos attack detected if more than number of IPs end up in the ban list the server will prevent cpu intensive tasks like compression to stay online.
+
+		--Javascript puzzle flood protection
+		--In the event of an attack a user who fails to solve the javascript puzzle after a certain number of times will have their ip blocked
+		--lua_shared_dict jspuzzle_tracker 10m; #Anti-DDoS shared memory zone monitors each unique ip and number of times they stack up failing to solve the puzzle
+		localized.ngx.shared.jspuzzle_tracker, --this zone monitors each unique ip and number of times they stack up failing to solve the puzzle
+		35, --35 second window
+		4, --max 4 failures in 35s
+
+		--When a IP is in the blocklist for flooding or attacking to prevent their request even reaching the nginx process you can use this to execute custom scripts or commands on your server to block the ip before it even reaches the nginx process
+		--You can do this with linux so anyone who gets blocked will be blocked at the server / router level before they reach your nginx process.
+		--Linux examples 
+		--"iptables -A INPUT -s "..localized.ngx_var_remote_addr.." -j DROP",
+		--"./do_something.sh "..localized.ngx_var_remote_addr.."",
+		--Windows examples
+		--"notepad.exe"
+		--"netsh advfirewall firewall add rule name=\"Block "..localized.ngx_var_remote_addr.."\" protocol=any dir=out remoteip="..localized.ngx_var_remote_addr.." action=block"
+		--Default is nil or "" to not do anything
+		nil,
 
 	},
 }
