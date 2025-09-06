@@ -7,10 +7,10 @@ Shared memory cache
 If you use this make sure you add this to your nginx configuration
 
 http { #inside http block
-	lua_shared_dict antiddos 10m; #Anti-DDoS shared memory zone to track requests per each unique user
-	lua_shared_dict antiddos_blocked 10m; #Anti-DDoS shared memory where blocked users are put
+	lua_shared_dict antiddos 70m; #Anti-DDoS shared memory zone to track requests per each unique user
+	lua_shared_dict antiddos_blocked 70m; #Anti-DDoS shared memory where blocked users are put
 	lua_shared_dict ddos_counter 10m; #Anti-DDoS shared memory zone to track total number of blocked users
-	lua_shared_dict jspuzzle_tracker 10m; #Anti-DDoS shared memory zone monitors each unique ip and number of times they stack up failing to solve the puzzle
+	lua_shared_dict jspuzzle_tracker 70m; #Anti-DDoS shared memory zone monitors each unique ip and number of times they stack up failing to solve the puzzle
 }
 
 ]]
@@ -28,7 +28,7 @@ localized.anti_ddos_table = {
 		--localized.ngx_HTTP_CLOSE, --444 connection reset 0 bytes per response
 
 		--Limit minimum request size to this in bytes requests smaller than this size will be blocked.
-		20, --0 for no minimum limit size in bytes including request headers
+		40, --0 for no minimum limit size in bytes including request headers
 		--limit max request size to this in bytes so 1000 bytes is 1kb you can do 1e+9 = 1GB Gigabyte for large sizes
 		1000000, --0 is unlimited or will fall back to the nginx config value client_max_body_size 1m; https://nginx.org/en/docs/http/ngx_http_core_module.html#client_max_body_size
 		--status code to exit with when request size is larger than allowed size
@@ -102,10 +102,10 @@ localized.anti_ddos_table = {
 		--[[shared memory zones
 		To use this feature put this in your nginx config
 
-		lua_shared_dict antiddos 10m; #Anti-DDoS shared memory zone to track requests per each unique user
-		lua_shared_dict antiddos_blocked 10m; #Anti-DDoS shared memory where blocked users are put
+		lua_shared_dict antiddos 70m; #Anti-DDoS shared memory zone to track requests per each unique user
+		lua_shared_dict antiddos_blocked 70m; #Anti-DDoS shared memory where blocked users are put
 		lua_shared_dict ddos_counter 10m; #Anti-DDoS shared memory zone to track total number of blocked users
-		lua_shared_dict jspuzzle_tracker 10m; #Anti-DDoS shared memory zone monitors each unique ip and number of times they stack up failing to solve the puzzle
+		lua_shared_dict jspuzzle_tracker 70m; #Anti-DDoS shared memory zone monitors each unique ip and number of times they stack up failing to solve the puzzle
 
 		10m can store 160,000 ip addresses so 70m would be able to store around 1,000,000 yes 1 million ips :)
 		]]
@@ -182,7 +182,7 @@ localized.anti_ddos_table = {
 
 		--Javascript puzzle flood protection
 		--In the event of an attack a user who fails to solve the javascript puzzle after a certain number of times will have their ip blocked
-		--lua_shared_dict jspuzzle_tracker 10m; #Anti-DDoS shared memory zone monitors each unique ip and number of times they stack up failing to solve the puzzle
+		--lua_shared_dict jspuzzle_tracker 70m; #Anti-DDoS shared memory zone monitors each unique ip and number of times they stack up failing to solve the puzzle
 		localized.ngx.shared.jspuzzle_tracker, --this zone monitors each unique ip and number of times they stack up failing to solve the puzzle
 		35, --35 second window
 		4, --max 4 failures in 35s
