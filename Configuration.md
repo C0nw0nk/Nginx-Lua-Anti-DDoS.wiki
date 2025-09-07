@@ -60,6 +60,11 @@ localized.ip_whitelist = {
 "157.55.39.0/24","207.46.13.0/24","40.77.167.0/24","13.66.139.0/24","13.66.144.0/24","52.167.144.0/24","13.67.10.16/28","13.69.66.240/28","13.71.172.224/28","139.217.52.0/28","191.233.204.224/28","20.36.108.32/28","20.43.120.16/28","40.79.131.208/28","40.79.186.176/28","52.231.148.0/28","20.79.107.240/28","51.105.67.0/28","20.125.163.80/28","40.77.188.0/22","65.55.210.0/24","199.30.24.0/23","40.77.202.0/24","40.77.139.0/25","20.74.197.0/28","20.15.133.160/27","40.77.177.0/24","40.77.178.0/23",
 --Cloudflare IP's https://www.cloudflare.com/en-gb/ips/ set block mode to 1 and localized.ip_whitelist_remote_addr = localized.ngx_var_remote_addr to block all ips other than cloudflare from direct access to your server/sites.
 "173.245.48.0/20","103.21.244.0/22","103.22.200.0/22","103.31.4.0/22","141.101.64.0/18","108.162.192.0/18","190.93.240.0/20","188.114.96.0/20","197.234.240.0/22","198.41.128.0/17","162.158.0.0/15","104.16.0.0/13","104.24.0.0/14","172.64.0.0/13","131.0.72.0/22","2400:cb00::/32","2606:4700::/32","2803:f800::/32","2405:b500::/32","2405:8100::/32","2a06:98c0::/29","2c0f:f248::/32",
+--https://duckduckgo.com/duckduckbot.json
+--https://duckduckgo.com/duckassistbot.json
+--https://index.commoncrawl.org/ccbot.json
+--https://search.developer.apple.com/applebot.json
+--Full list https://search-engine-ip-tracker.merj.com/status
 }
 ```
 
@@ -290,100 +295,4 @@ localized.user_agent_whitelist_table = {
 		2,
 	},
 	{
-		"Mozilla/5.0 (compatible; YandexBot/3.0; +http://yandex.com/bots)",
-		2,
-	}
-	{
-		"facebot",
-		2,
-	}
-	{
-		"facebookexternalhit/1.0 (+http://www.facebook.com/externalhit_uatext.php)",
-		2,
-	}
-	{
-		"facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)",
-		2,
-	}
-	{
-		"ia_archiver (+http://www.alexa.com/site/help/webmasters; crawler@alexa.com)",
-		2,
-	}
-]]
-}
-```
-
-***
-
-# Basic Realm Authentication Box Username / Password
-
-```
---[[
-Authorization Required Box Restricted Access Field
-This will NOT use Javascript to authenticate users trying to access your site instead it will use a username and password that can be static or dynamic to grant users access
-0 = Disabled
-1 = Enabled Browser Sessions (You will see the box again when you restart browser)
-2 = Enabled Cookie session (You won't see the box again until the expire_time you set passes)
-]]
-localized.authorization = 0
-
---[[
-authorization domains / file paths to protect / restrict access to
-1 = Allow showing auth box on matching path(s)
-2 = Disallow Showing box matching path(s)
-Regex matching file path (.*) will match any
-If we should show the client seeing the box what login they can use (Tor websites do this what is why i made this a feature)
-0 = Don't display login details
-1 = Display login details
-]]
-localized.authorization_paths = {
-	{
-		1, --show auth box on this path
-		"localhost/ddos.*", --regex paths i recommend having the domain in there too
-		1, --display username/password
-	},
-	{
-		1, --show auth box on this path
-		".onion/administrator.*", --regex paths i recommend having the domain in there too
-		0, --do NOT display username/password
-	},
-	{
-		1, --show auth box on this path
-		".com/admin.*", --regex paths i recommend having the domain in there too
-		0, --do NOT display username/password
-	},
-	--[[
-	{ --Show on All sites and paths
-		1, --show auth box on this path
-		".*", --match all sites/domains paths
-		1, --display username/password
-	},
-	]]
-}
-
---[[
-Static or Dynamic username and password for Authorization field
-0 = Static
-1 = Dynamic
-]]
-localized.authorization_dynamic = 0 --Static will use list
-localized.authorization_dynamic_length = 5 --max length of our dynamic generated username and password
-
---[[
-Auth box Message
-]]
-localized.authorization_message = "Restricted Area " --Message to be displayed with box
-localized.authorization_username_message = "Your username is :" --Message to show username
-localized.authorization_password_message = "Your password is :" --Message to show password
-
-localized.authorization_logins = { --static password list if you use this i recommend setting authorization_display_user_details = 0 unless you want to show users the login details for sensative areas ?
-	{
-		"userid1", --username
-		"pass1", --password
-	},
-	{
-		"userid2", --username
-		"pass2", --password
-	},
-}
-```
+		"M
