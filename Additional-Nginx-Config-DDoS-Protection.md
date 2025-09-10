@@ -41,10 +41,12 @@ large_client_header_buffers 2 1k;
 http {
 #Inside your HTTP block
 # allow the server to close connection on non responding client, this will free up memory
-reset_timedout_connection on;
-client_body_timeout 5s;
-client_header_timeout 5s;
-send_timeout 5;
+reset_timedout_connection on;   #default is off this really should be on
+client_body_timeout 5s;         #default is 60
+client_header_timeout 5s;       #default is 60
+send_timeout 5;                 #default is 60
+keepalive_timeout 30;           #default is 60
+keepalive_requests 10;          #default is 1000
 }
 ```
 
