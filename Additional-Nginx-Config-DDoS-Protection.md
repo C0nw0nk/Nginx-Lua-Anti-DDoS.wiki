@@ -10,7 +10,7 @@ http {
 
 client_body_buffer_size 1k;
 client_header_buffer_size 1k;
-client_max_body_size 1k;
+client_max_body_size 1k; #Increase me if you allow file uploads or large post sizes on forums
 large_client_header_buffers 2 1k;
 }
 ```
