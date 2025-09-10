@@ -5,9 +5,11 @@ For those wanting to go a step further and really lock down their Nginx here is 
 # Workers and Connections
 
 ```
-# you must set worker processes based on your CPU cores, nginx does not benefit from setting more than that
+# You must set worker processes based on your CPU cores, 
+# nginx does not benefit from setting more than number of cores you have
 worker_processes auto; #some last versions calculate it automatically
-#Just make sure you have more than 1 worker process so in the event the worker is at full capacity another can take up the slack
+# Just make sure you have more than 1 worker process so in the event,
+# the worker is at full capacity another can take up the slack
 
 events {
     #Max number of connections per each nginx worker process
