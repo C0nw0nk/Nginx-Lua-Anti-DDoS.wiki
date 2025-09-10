@@ -13,6 +13,7 @@ worker_processes auto; #best option let nginx calculate it automatically
 
 events {
     #Max number of connections per each nginx worker process
+    #by default this is 512 very low especially when under attack
     worker_connections  8192;
     # max value 32768, nginx recycling connections = 
     #   this.value * 20 = max concurrent connections currently tested with one worker
