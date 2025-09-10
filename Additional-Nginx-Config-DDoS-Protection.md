@@ -47,6 +47,14 @@ send_timeout 5;
 }
 ```
 
+# Turn off GZIP
+
+GZIP is a CPU intensive task imagine recieving 100,000 requests in 1 second and trying to compress the response. By default when under attack the script will turn off GZIP automatically but if you want to feel extra safe you can turn it off yourself like this.
+
+```
+gzip off;
+```
+
 # Turn off server tokens
 
 On areas of nginx / paths or domains you may not have placed the antiddos script to protect the server will tell users what version it is and attackers can use that information as an advantage.
