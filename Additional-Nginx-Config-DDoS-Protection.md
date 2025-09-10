@@ -13,6 +13,12 @@ worker_processes auto;     #Best option let nginx calculate it automatically
 # Just make sure you have more than 1 worker process so in the event,
 # the worker is at full capacity another can take up the slack
 
+# number of file descriptors used for nginx
+# the limit for the maximum FDs on the server is usually set by the OS.
+# if you don't set FD's then OS settings will be used which is by default 2000
+
+worker_rlimit_nofile 100000; #Increase from default make sure it is more than worker_connections
+
 events {
     #Max number of connections per each nginx worker process
     #by default this is 512 very low especially when under attack
@@ -51,6 +57,18 @@ client_header_timeout 5s;       #default is 60
 send_timeout 5;                 #default is 60
 keepalive_timeout 30;           #default is 60
 keepalive_requests 10;          #default is 1000
+}
+```
+
+# Open File Cache
+
+```
+http {
+#Inside your HTTP block
+
+# cache informations about FDs, frequently accessed files
+open_file_cache max=1000 inactive=20s; # Not to high but not too low either
+open_file_cache_valid 30s;
 }
 ```
 
