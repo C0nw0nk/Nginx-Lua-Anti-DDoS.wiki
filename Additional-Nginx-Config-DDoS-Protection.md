@@ -2,6 +2,23 @@ The script will do a very good job at protecting/hardening your Nginx server fro
 
 For those wanting to go a step further and really lock down their Nginx here is some nginx config values you should definetly apply.
 
+# Workers and Connections
+
+```
+# you must set worker processes based on your CPU cores, nginx does not benefit from setting more than that
+worker_processes auto; #some last versions calculate it automatically
+#Just make sure you have more than 1 worker process so in the event the worker is at full capacity another can take up the slack
+
+events {
+    #Max number of connections per each nginx worker process
+    worker_connections  8192;
+    # max value 32768, nginx recycling connections = 
+    #   this.value * 20 = max concurrent connections currently tested with one worker
+    #   C1000K should be possible depending there is enough ram/cpu power on your server
+    # multi_accept on;
+}
+```
+
 # Add lines to limit buffer sizes, thus reducing the potential for buffer overflow attacks:
 
 ```
@@ -36,16 +53,5 @@ reset_timedout_connection on;
 client_body_timeout 5s;
 client_header_timeout 5s;
 send_timeout 5;
-}
-```
-
-# Workers
-
-```
-http {
-#Inside your HTTP block
-# you must set worker processes based on your CPU cores, nginx does not benefit from setting more than that
-worker_processes auto; #some last versions calculate it automatically
-#Just make sure you have more than 1 worker process so in the event the worker is at full capacity another can take up the slack
 }
 ```
