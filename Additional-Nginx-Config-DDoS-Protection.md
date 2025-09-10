@@ -25,3 +25,27 @@ http {
 server_tokens off;
 }
 ```
+
+# Timeouts
+
+```
+http {
+#Inside your HTTP block
+# allow the server to close connection on non responding client, this will free up memory
+reset_timedout_connection on;
+client_body_timeout 5s;
+client_header_timeout 5s;
+send_timeout 5;
+}
+```
+
+# Workers
+
+```
+http {
+#Inside your HTTP block
+# you must set worker processes based on your CPU cores, nginx does not benefit from setting more than that
+worker_processes auto; #some last versions calculate it automatically
+#Just make sure you have more than 1 worker process so in the event the worker is at full capacity another can take up the slack
+}
+```
