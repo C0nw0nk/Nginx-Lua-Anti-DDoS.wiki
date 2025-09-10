@@ -63,6 +63,18 @@ pcre_jit on;
 }
 ```
 
+# Loads of Nginx websites and Subdomains
+
+If you have allot of websites and subdomains you should use these values the default values are too low
+
+```
+http {
+#Inside your HTTP block
+server_names_hash_bucket_size 128; #the name of website like subdomain.domain.co.uk
+map_hash_bucket_size 64; #map variables if you use map directives
+}
+```
+
 # Turn off GZIP
 
 GZIP is a CPU intensive task imagine recieving 100,000 requests in 1 second and trying to compress the response. By default when under attack the script will turn off GZIP automatically but if you want to feel extra safe you can turn it off yourself like this.
