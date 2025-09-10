@@ -18,7 +18,7 @@ events {
     # max value 32768, nginx recycling connections = 
     #   this.value * 20 = max concurrent connections currently tested with one worker
     #   C1000K should be possible depending there is enough ram/cpu power on your server
-    # multi_accept on;
+    multi_accept on;
 }
 ```
 
