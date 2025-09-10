@@ -57,7 +57,11 @@ keepalive_requests 10;          #default is 1000
 GZIP is a CPU intensive task imagine recieving 100,000 requests in 1 second and trying to compress the response. By default when under attack the script will turn off GZIP automatically but if you want to feel extra safe you can turn it off yourself like this.
 
 ```
+http {
+#Inside your HTTP block
+
 gzip off;
+}
 ```
 
 # Turn off server tokens
