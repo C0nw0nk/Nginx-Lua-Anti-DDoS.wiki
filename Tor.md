@@ -25,16 +25,3 @@ localized.remote_addr = "tor"
 
 That will make the script support Tor users only where as under `auto` the script will support Tor clients, Cloudflare Proxied Clients, Direct connections to your server, Litespeed Clients, Proxied clients and more. What is why I advise to leave it at its default setting for best compatibility.
 
-
-To ensure the javascript puzzle protects your Tor service. Change these values to `0` to turn on the javascript puzzle.
-
-`localized.anti_ddos_table = {`
-
-```
-		--Automatic I am Under Attack Mode - authentication puzzle to automatically enable when ddos detected
-		--1 to enable 0 to disable
-		0,
-
-		--total number of ips active in the block list to trigger I am Under Attack Mode and turn the auth puzzle on automatically
-		0, --if over 100 ip addresses are currently in the block list for flooding behaviour you are under attack
-```
