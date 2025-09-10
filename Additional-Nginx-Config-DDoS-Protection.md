@@ -34,17 +34,6 @@ large_client_header_buffers 2 1k;
 }
 ```
 
-# Turn off server tokens
-
-On areas of nginx / paths or domains you may not have placed the antiddos script to protect the server will tell users what version it is and attackers can use that information as an advantage.
-
-```
-http {
-#Inside your HTTP block
-server_tokens off;
-}
-```
-
 # Timeouts
 
 ```
@@ -55,5 +44,16 @@ reset_timedout_connection on;
 client_body_timeout 5s;
 client_header_timeout 5s;
 send_timeout 5;
+}
+```
+
+# Turn off server tokens
+
+On areas of nginx / paths or domains you may not have placed the antiddos script to protect the server will tell users what version it is and attackers can use that information as an advantage.
+
+```
+http {
+#Inside your HTTP block
+server_tokens off;
 }
 ```
