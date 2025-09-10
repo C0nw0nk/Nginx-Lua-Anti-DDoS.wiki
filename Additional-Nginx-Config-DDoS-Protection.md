@@ -7,7 +7,9 @@ For those wanting to go a step further and really lock down their Nginx here is 
 ```
 # You must set worker processes based on your CPU cores, 
 # nginx does not benefit from setting worker_processes to more than number of cores you have
-worker_processes auto; #best option let nginx calculate it automatically
+
+worker_processes auto;     #Best option let nginx calculate it automatically
+
 # Just make sure you have more than 1 worker process so in the event,
 # the worker is at full capacity another can take up the slack
 
