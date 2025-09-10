@@ -52,6 +52,17 @@ keepalive_requests 10;          #default is 1000
 }
 ```
 
+# Enable PCREJIT
+
+```
+http {
+#Inside your HTTP block
+
+# http://nginx.org/en/docs/ngx_core_module.html#pcre_jit
+pcre_jit on;
+}
+```
+
 # Turn off GZIP
 
 GZIP is a CPU intensive task imagine recieving 100,000 requests in 1 second and trying to compress the response. By default when under attack the script will turn off GZIP automatically but if you want to feel extra safe you can turn it off yourself like this.
