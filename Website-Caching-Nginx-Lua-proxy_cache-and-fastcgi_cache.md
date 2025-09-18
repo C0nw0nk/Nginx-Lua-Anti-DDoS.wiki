@@ -97,6 +97,8 @@ localized.content_cache = {
 
 # How can i setup Joomla CMS with fastcgi_cache or proxy_cache
 
+Joomla's Nginx config : https://docs.joomla.org/Nginx
+
 There are two ways to do this `Method #1` or `Method #2`
 
 <details>
