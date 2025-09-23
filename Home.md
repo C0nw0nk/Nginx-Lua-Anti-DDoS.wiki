@@ -27,3 +27,7 @@ Welcome to the Lua Anti-DDoS wiki!
 ## Caching ngx.location.capture the equivalent of fastcgi_cache or proxy_cache
 
 - [x] [Website Caching Nginx Lua proxy_cache and fastcgi_cache](Website-Caching-Nginx-Lua-proxy_cache-and-fastcgi_cache)
+
+## How to view the HTML / Javascript Puzzle to change the design CSS
+
+- [x] [Changing the stylesheet design](https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/wiki/How-to-view-the-Javascript-Puzzle-to-change-the-HTML---CSS-design)
