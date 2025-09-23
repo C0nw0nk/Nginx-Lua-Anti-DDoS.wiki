@@ -1,0 +1,22 @@
+If you change the following setting to zero `0`
+
+```
+--total number of ips active in the block list to trigger I am Under Attack Mode and turn the auth puzzle on automatically
+100, --if over 100 ip addresses are currently in the block list for flooding behaviour you are under attack
+```
+
+When you visit your site you will see the Javascript authentication puzzle.
+
+If you want to change the HTML design you can change this setting to a higher value then it will allow you to make changes to the design without the page refreshing on you.
+
+```
+--[[
+Timer to refresh auth page
+Time is in seconds only.
+]]
+localized.refresh_auth = 5
+```
+
+The HTML / CSS design is located here in the script.
+
+https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L6031
