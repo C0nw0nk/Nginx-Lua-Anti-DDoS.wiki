@@ -1,5 +1,7 @@
 I built in a way to allow you to cache webpages to improve your sites performance and speed what will also help search engines see your site speed is fast.
 
+https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L386
+
 You can bypass the cache depending on cookies or urls and to cache content if bigger than or smaller than a certain size there are many features.
 
 Make sure for any Cache Zone you create you also add to your nginx config the shared memory zone it requires.
