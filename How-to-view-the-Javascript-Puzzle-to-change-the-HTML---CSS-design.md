@@ -17,6 +17,14 @@ Time is in seconds only.
 localized.refresh_auth = 5
 ```
 
+Remember to remove you IP address from the whitelists so you do see the auth puzzle.
+
+```
+--Test clear the IP whitelists
+localized.proxy_header_table = {}
+localized.ip_whitelist = {}
+```
+
 The HTML / CSS design is located here in the script.
 
 https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L6031
