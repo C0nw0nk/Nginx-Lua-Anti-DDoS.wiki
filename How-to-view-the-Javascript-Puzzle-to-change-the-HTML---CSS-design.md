@@ -17,7 +17,7 @@ Time is in seconds only.
 localized.refresh_auth = 5
 ```
 
-Remember to remove your IP addresses you are using to view the auth puzzle from the whitelists so you do see the auth puzzle.
+Remember to remove any IP addresses you are using to view the auth puzzle from the whitelists. Since whitelists bypass the auth puzzle.
 
 ```
 --Test clear the IP whitelists
