@@ -14,7 +14,7 @@ If you want to change the HTML design you can change this setting to a higher va
 Timer to refresh auth page
 Time is in seconds only.
 ]]
-localized.refresh_auth = 5
+localized.refresh_auth = 50000 --changed to a long time so the page wont refresh while making changes
 ```
 
 Remember to remove any IP addresses you are using to view the auth puzzle from the whitelists. Since whitelists bypass the auth puzzle.
