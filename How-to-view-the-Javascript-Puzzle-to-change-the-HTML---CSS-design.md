@@ -19,6 +19,8 @@ localized.refresh_auth = 5
 
 Remember to remove any IP addresses you are using to view the auth puzzle from the whitelists. Since whitelists bypass the auth puzzle.
 
+https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L1855
+
 ```
 --Test clear the IP whitelists
 localized.proxy_header_table = {}
