@@ -23,8 +23,8 @@ https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challen
 
 ```
 --Test clear the IP whitelists
-localized.proxy_header_table = {}
-localized.ip_whitelist = {}
+localized.proxy_header_table = nil
+localized.ip_whitelist = nil
 ```
 
 The HTML / CSS design is located here in the script.
