@@ -10,16 +10,8 @@ Because Tor websites use this script the option for donations via Bitcoin, Bitco
 
 #### BTC Bitcoin - 19TAt9DvNxV3Jjc6b14Z61dgRfEaDRjsoo
 
-#### ETH Ethereum via ERC20 - 0x42039bf642826648c073721602e68cb0f31f2394
+#### ETH Ethereum via ERC20 - 0x8EbB0eeE1BBBAAb5f16C447E51a25BeeFaD02131
 
-#### BNB Binance coin via BSC - 0x42039bf642826648c073721602e68cb0f31f2394
+#### BNB Binance coin via BSC - 0x8EbB0eeE1BBBAAb5f16C447E51a25BeeFaD02131
 
-#### XMR Monero - 87rA6FTYDjGaawDJA2g4QeRtokxMhMv8tNC6aaM3cMZgjigpR4m5JwEh6M5Co923HkLLGGHfkveKaCrR9DWsBgX5AYBvGRF
-
-#### ZEC Zcash - t1W2637JeJni6UQssUfbp8yCWtin8Pk4Txw
-
-#### XVG - D9wWcrA4PHhQLZYwjLX7gMTRQrUDpArrco
-
-#### FTM - 0x42039bf642826648c073721602e68cb0f31f2394
-
-#### SHIB - 0x42039bf642826648c073721602e68cb0f31f2394
+#### SHIB - 0x8EbB0eeE1BBBAAb5f16C447E51a25BeeFaD02131
