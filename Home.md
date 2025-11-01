@@ -31,3 +31,7 @@ Welcome to the Lua Anti-DDoS wiki!
 ## How to view the HTML / Javascript Puzzle to change the design CSS
 
 - [x] [Changing the stylesheet design](https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/wiki/How-to-view-the-Javascript-Puzzle-to-change-the-HTML---CSS-design)
+
+## WAF Web Application Firewall
+
+- [x] [WAF Web Application Firewall example](https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/wiki/WAF-Web-Application-Firewall)
