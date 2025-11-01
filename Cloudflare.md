@@ -4,9 +4,9 @@ If you are using Cloudflare as a proxy service make sure the following setting i
 
 By default the following setting is `"auto"` so you should not have to change it.
 
-Modify the following line : https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L531
+Make sure the following line : https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L531
 
-To this : 
+Is set as this : 
 ```
 localized.remote_addr = "auto"
 ```
