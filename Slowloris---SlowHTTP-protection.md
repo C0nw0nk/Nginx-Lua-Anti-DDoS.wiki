@@ -56,10 +56,14 @@ localized.anti_ddos_table = {
 		0, --0 blacklist 1 whitelist
 		{ --Range header protection SlowHTTP / Slowloris have a range header attack option this is useful to protect against that
 			--If you set to 0 for blacklist specify each type you want to prevent range headers on like this.
-			--{"text",}, --block range headers on html/css/js pages
+			{"text",}, --block range headers on html/css/js pages
 			--{"image",}, --block range headers on images
 			--{"application",}, --block range headers on applications
 			--{"multipart",}, --block range headers on multipart content
+			{ --all types limit
+				"", --empty for any type
+				10, --Limit occurances block requests with to many 0-5,5-10,10-15,15-30,30-35 multipart/byteranges set to empty string "", to allow any amount
+			},
 
 			--[[
 			--You can also allow range headers on all content types and block multi segment ranges like this
@@ -128,19 +132,18 @@ localized.anti_ddos_table = {
 
 		{ --headers to block i notice slowloris attacks send this header if your under attack and check your logs and see a header or something all attacker addresses have in common this can be useful to block that.
 			{ --slowhttp / slowloris sends this referer header with all requests
-				"referer", "http://code.google.com/p/slowhttptest/", --header to match
+				"referer", "http://code.google.com/p/slowhttptest", --header to match
 				localized.ngx_HTTP_CLOSE, --close their connection
 				1, --1 to add ip to ban list 0 to just send response above close the connection
 			}, --slowloris referer header block
 			{ --slowhttp / slowloris incase they set it as referrer spelt wrong Intentionally.
-				"referrer", "http://code.google.com/p/slowhttptest/", --header to match
+				"referrer", "http://code.google.com/p/slowhttptest", --header to match
 				localized.ngx_HTTP_CLOSE, --close their connection
 				1, --1 to add ip to ban list 0 to just send response above close the connection
 			}, --slowloris referrer header block
 		},
 
 		{ --Any $request_method that you want to prohibit use this. Most sites legitimate expected request header is GET and POST thats it. Any other header request types you can block.
-			--[[
 			{
 				"HEAD", --https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods#safe_idempotent_and_cacheable_request_methods
 				localized.ngx_HTTP_CLOSE, --close their connection
@@ -176,7 +179,6 @@ localized.anti_ddos_table = {
 				localized.ngx_HTTP_CLOSE, --close their connection
 				1, --1 to add ip to ban list 0 to just send response above close the connection
 			},
-			]]
 		},
 
 		1, --0 disable compression 1 enable compression brotli,gzip etc for this domain / path if your under ddos attack the script will turn off gzip since nginx gzip will hog cpu so you dont have to worry about that.
@@ -191,14 +193,23 @@ localized.anti_ddos_table = {
 
 		--When a IP is in the blocklist for flooding or attacking to prevent their request even reaching the nginx process you can use this to execute custom scripts or commands on your server to block the ip before it even reaches the nginx process
 		--You can do this with linux so anyone who gets blocked will be blocked at the server / router level before they reach your nginx process.
-		--Linux examples 
-		--"iptables -A INPUT -s "..localized.ngx_var_remote_addr.." -j DROP",
-		--"./do_something.sh "..localized.ngx_var_remote_addr.."",
-		--Windows examples
-		--"notepad.exe"
-		--"netsh advfirewall firewall add rule name=\"Block "..localized.ngx_var_remote_addr.."\" protocol=any dir=out remoteip="..localized.ngx_var_remote_addr.." action=block"
 		--Default is nil or "" to not do anything
 		nil,
+		--[[
+		{ --Compaitbility across multiple systems will auto detect if your running windows the script will choose the Windows CMD same for linux, MacOS etc that way you can use the same script via network share or across multiple platforms
+			--Windows
+			"start cmd /c netsh advfirewall firewall add rule name=\"Block In "..localized.ngx_var_remote_addr.."\" protocol=any dir=in remoteip="..localized.ngx_var_remote_addr.." action=block",
+			--Linux
+			"iptables -A INPUT -s "..localized.ngx_var_remote_addr.." -j DROP",
+			--"./do_something.sh "..localized.ngx_var_remote_addr.."", --run shell script to ban user instead
+			--MacOS
+			"sudo vim /etc/pf.conf && block drop from any to "..localized.ngx_var_remote_addr.." && sudo pfctl -f /etc/pf.conf && sudo pfctl -e",
+		},
+		]]
+
+		--Protection from excessive log writes when under attack
+		--This depends on the value in your Automatic I am Under Attack Mode setting by default its 100 ips if more than that logging stops i suggest leave at default
+		1, --0 will continue to log 1 disable writting to log file when under attack to prevent disk I/O usage denial of service
 
 	},
 }
