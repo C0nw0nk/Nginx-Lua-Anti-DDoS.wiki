@@ -1,6 +1,8 @@
 # Cloudflare
 
-The following is only needed if you are using Cloudflare as a proxy service, If you use it as DNS only you do not need to do any of this.
+If you are using Cloudflare as a proxy service make sure the following setting is either at default or reflects this, If you use it as DNS only you do not need to worry about any of this.
+
+By default the following setting is `"auto"` so you should not have to change it.
 
 Modify the following line : https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L531
 
