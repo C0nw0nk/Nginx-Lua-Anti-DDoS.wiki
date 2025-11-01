@@ -8,7 +8,7 @@ Because Tor websites use this script the option for donations via Bitcoin, Bitco
 
 ### Paypal - [PayPal](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=ZH9PFY62YSD7U&source=url)
 
-#### BTC Bitcoin - 19TAt9DvNxV3Jjc6b14Z61dgRfEaDRjsoo
+#### BTC Bitcoin - bc1qptpua0kncd4fwremjgkwa6zr5nqary4ksfss8p
 
 #### ETH Ethereum via ERC20 - 0x8EbB0eeE1BBBAAb5f16C447E51a25BeeFaD02131
 
