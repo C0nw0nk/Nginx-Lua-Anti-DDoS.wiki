@@ -6,6 +6,8 @@ Welcome to the Lua Anti-DDoS wiki!
 
 - [x] [Installation for this script to your server](installation)
 
+- [x] [Scipt Overrides](Script-Overrides)
+
 - [x] [Configuration of this script settings you can change and what they do](configuration)
 
 ## Cloudflare
