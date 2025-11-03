@@ -1,0 +1,4 @@
+```
+location = /ddos_metrics {
+}
+```
