@@ -1,4 +1,4 @@
-For those who want to view and see stats i made this as an example you can use for your dashboard to read as a `application/json` api output.
+For those who want to view and see statistics of the Anti-DDoS script how many requests blocked how many concurrent requests etc. I made this as an example you can use for your dashboard to read as a `application/json` api output.
 
 Create a location in your nginx config `nginx.conf`
 
