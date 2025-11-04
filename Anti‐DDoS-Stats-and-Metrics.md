@@ -1,5 +1,8 @@
 For those who want to view and see stats i made this as an example you can use for your dashboard to read as a `application/json` api output.
 
+Create a location in your nginx config `nginx.conf`
+
+You can access it via `http://[::1]/ddos_stats` or `http://localhost/ddos_stats`
 ```
 location = /ddos_stats {
 	content_by_lua_block {
