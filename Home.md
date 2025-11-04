@@ -8,6 +8,8 @@ Welcome to the Lua Anti-DDoS wiki!
 
 - [x] [Scipt Overrides](Script-Overrides)
 
+- [x] [Viewing Anti-DDoS Stats and Metrics](Anti%E2%80%90DDoS-Stats-and-Metrics)
+
 - [x] [Configuration of this script settings you can change and what they do](configuration)
 
 ## Cloudflare
