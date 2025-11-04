@@ -17,7 +17,6 @@ location = /ddos_stats {
 			
 			local json_table = {}
 			for key, value in next, metrics:get_keys(0) do
-				ngx.log(ngx.STDERR, key .. " and " .. value)
 				json_table[#json_table+1] = "ip - " .. value .. " - request count " .. metrics:get(value)
 			end
 			
