@@ -57,7 +57,9 @@ root   html;
 index  index.html index.htm;
 }
 
-}
+} #end server block
+
+} #end http block
 ```
 
 As you can see rather than using `init_by_lua` what would be in the `http {` block we use `set_by_lua` what can be used inside the `server {` block and as you can see from this page the execution order of phases in nginx lua `set_by_` executes before the `access` phase.
