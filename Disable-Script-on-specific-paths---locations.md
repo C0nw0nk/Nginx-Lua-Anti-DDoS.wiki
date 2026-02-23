@@ -22,3 +22,5 @@ access_by_lua 'return'; #disable anti-ddos script on this location
 #location ~* \.(jpg|png|gif)$ {
 
 ```
+
+Related : [If you do not want to disable the entire script and want to disable specific functions check this out](https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/wiki/Disable-specific-Functions---Modules-of-the-script-on-paths)
