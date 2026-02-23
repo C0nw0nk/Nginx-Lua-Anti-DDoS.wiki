@@ -10,6 +10,8 @@ Welcome to the Lua Anti-DDoS wiki!
 
 - [x] [Disable script on specific paths / locations](Disable-Script-on-specific-paths---locations)
 
+- [x] [Disable specific script functions on paths / locations](Disable-specific-Functions---Modules-of-the-script-on-paths)
+
 - [x] [Viewing Anti-DDoS Stats and Metrics](Anti%E2%80%90DDoS-Stats-and-Metrics)
 
 - [x] [Configuration of this script settings you can change and what they do](configuration)
