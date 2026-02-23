@@ -1,0 +1,32 @@
+So to disable specific functions of the script lets say you want to keep WAF firewall checks running and you want to disable IP address flooding checks you can do so like this.
+
+```
+location = /testing {
+set_by_lua $localized_global '
+local localized_global = [[localized_global = {} --define global var that script can read
+localized_global.anti_ddos_table = nil --disable anti-ddos flood checks
+]]
+return load(localized_global)() --loadstring to run lua code from our set ngx variable
+';
+}
+
+location /path/testing {
+set_by_lua $localized_global '
+local localized_global = [[localized_global = {} --define global var that script can read
+localized_global.anti_ddos_table = nil --disable anti-ddos flood checks
+localized_global.content_cache = nil --disable content caching
+]]
+return load(localized_global)() --loadstring to run lua code from our set ngx variable
+';
+}
+
+### etc add your other locations and check nginx docs for regex examples like this
+# Exact match - highest priority, no further matching
+#location = /images {
+# Prefix match that stops regex evaluation
+#location ^~ /images {
+# Case-sensitive regex
+#location ~ \.(jpg|png|gif)$ {
+# Case-insensitive regex  
+#location ~* \.(jpg|png|gif)$ {
+```
