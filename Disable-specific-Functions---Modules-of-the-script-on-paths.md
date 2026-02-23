@@ -33,3 +33,5 @@ return load(localized_global)() --loadstring to run lua code from our set ngx va
 # Case-insensitive regex  
 #location ~* \.(jpg|png|gif)$ {
 ```
+
+Related : [Disable entire script on specific locations / paths](https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/wiki/Disable-Script-on-specific-paths---locations)
