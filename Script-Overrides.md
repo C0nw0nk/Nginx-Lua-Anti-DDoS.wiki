@@ -68,6 +68,6 @@ index  index.html index.htm;
 } #end http block
 ```
 
-As you can see rather than using `init_by_lua` what would be in the `http {` block we use `set_by_lua $randomvariable` what can be used inside the `server {` block and as you can see from this page the execution order of phases in nginx lua `set_by_` executes before the `access` phase.
+As you can see rather than using `init_by_lua` what would be in the `http {` block we use `set_by_lua $localized_global` what can be used inside the `server {` block and as you can see from this page the execution order of phases in nginx lua `set_by_` executes before the `access` phase.
 
 [Wiki page on Execution ordering](https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/wiki/Execution-Order)
