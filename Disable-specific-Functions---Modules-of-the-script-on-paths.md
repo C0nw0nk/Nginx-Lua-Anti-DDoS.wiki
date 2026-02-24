@@ -2,17 +2,25 @@ So to disable specific functions of the script lets say you want to keep WAF fir
 
 ```
 location = /testing {
+
 set_by_lua $localized_global '
+
+local load = load
 local localized_global = [[localized_global = {} --define global var that script can read
 localized_global.anti_ddos_table = nil --disable anti-ddos flood checks
 localized_global.credits = 2 --disable ddos credits
 ]]
 return load(localized_global)() --loadstring to run lua code from our set ngx variable
+
 ';
+
 }
 
 location /path/testing {
+
 set_by_lua $localized_global '
+
+local load = load
 local localized_global = [[localized_global = {} --define global var that script can read
 localized_global.anti_ddos_table = nil --disable anti-ddos flood checks
 localized_global.credits = 2 --disable ddos credits
@@ -20,7 +28,9 @@ localized_global.content_cache = nil --disable content caching
 localized_global.WAF_Header_Request_table = nil --disable WAF Header checks
 ]]
 return load(localized_global)() --loadstring to run lua code from our set ngx variable
+
 ';
+
 }
 
 ### etc add your other locations and check nginx docs for regex examples like this
