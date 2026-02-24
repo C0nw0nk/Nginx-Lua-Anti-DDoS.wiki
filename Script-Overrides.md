@@ -19,10 +19,13 @@ access_by_lua_file anti_ddos_challenge.lua;
 
 # Override Anti-DDoS script settings with our own
 init_by_lua '
+
 localized_global = {} --define global var that script can read
 localized_global.secret = " enigma" --nginx config now sets secret key and the script will use the secret key from here
 localized_global.credits = 2 --disable ddos credits
+
 ';
+
 }
 ```
 
@@ -49,6 +52,8 @@ server_name  localhost;
 
 # Override Anti-DDoS script settings with our own
 set_by_lua $localized_global '
+
+local load = load
 local localized_global = [[localized_global = {} --define global var that script can read
 localized_global.secret = " enigma" --nginx config now sets secret key and the script will use the secret key from here
 localized_global.credits = 2 --disable ddos credits
@@ -56,6 +61,7 @@ localized_global.content_cache = nil --disable content caching
 localized_global.WAF_Header_Request_table = nil --disable WAF Header checks
 ]]
 return load(localized_global)() --loadstring to run lua code from our set ngx variable
+
 ';
 
 location / {
