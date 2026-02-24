@@ -4,11 +4,15 @@ These locations you apply this to will have no protection from the script.
 
 ```
 location = /testing {
+
 access_by_lua 'return'; #disable anti-ddos script on this location
+
 }
 
 location /path/testing {
+
 access_by_lua 'return'; #disable anti-ddos script on this location
+
 }
 
 ### etc add your other locations and check nginx docs for regex examples like this
