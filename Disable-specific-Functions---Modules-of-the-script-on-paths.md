@@ -3,6 +3,7 @@ So to disable specific functions of the script lets say you want to keep WAF fir
 ```
 location = /testing {
 
+#open set by lua tag
 set_by_lua $localized_global '
 
 local load = load
@@ -12,12 +13,13 @@ localized_global.credits = 2 --disable ddos credits
 ]]
 return load(localized_global)() --loadstring to run lua code from our set ngx variable
 
-';
+'; #close set by lua tag
 
 }
 
 location /path/testing {
 
+#open set by lua tag
 set_by_lua $localized_global '
 
 local load = load
@@ -29,7 +31,7 @@ localized_global.WAF_Header_Request_table = nil --disable WAF Header checks
 ]]
 return load(localized_global)() --loadstring to run lua code from our set ngx variable
 
-';
+'; #close set by lua tag
 
 }
 
