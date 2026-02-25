@@ -25,6 +25,9 @@ lua_shared_dict jspuzzle_tracker_path_testing 70m; #Anti-DDoS shared memory zone
 <details>
 <summary>Spoiler : Example of `localized.anti_ddos_table = {}` with custom URL paths and shared memory Zones</summary>
 
+
+ALWAYS Put custom paths at the TOP of the Lua table leaving The all regex match `".*"` as the last occurance the reason for this is the way the script checks URL paths if it does not match the first it will move to the next and obviously the last occurance is `".*"` matching any.
+
 ```
 localized.anti_ddos_table = {
 	{
