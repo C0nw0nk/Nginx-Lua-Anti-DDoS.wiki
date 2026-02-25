@@ -11,7 +11,7 @@ local localized_global = [[localized_global = {} --define global var that script
 localized_global.anti_ddos_table = nil --disable anti-ddos flood checks
 localized_global.credits = 2 --disable ddos credits
 ]]
-return load(localized_global)() --loadstring to run lua code from our set ngx variable
+return load(localized_global,"=localized_global_settings1")() --loadstring to run lua code from our set ngx variable
 
 '; #close set by lua tag
 
@@ -29,7 +29,7 @@ localized_global.credits = 2 --disable ddos credits
 localized_global.content_cache = nil --disable content caching
 localized_global.WAF_Header_Request_table = nil --disable WAF Header checks
 ]]
-return load(localized_global)() --loadstring to run lua code from our set ngx variable
+return load(localized_global,"=localized_global_settings2")() --loadstring to run lua code from our set ngx variable
 
 '; #close set by lua tag
 
