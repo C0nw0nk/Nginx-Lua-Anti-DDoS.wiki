@@ -16,6 +16,8 @@ Welcome to the Lua Anti-DDoS wiki!
 
 - [x] [Configuration of this script settings you can change and what they do](configuration)
 
+- [x] [Different IP address Flood protection settings for Different URL paths](Different-IP-address-Flood-protection-settings-for-Different-URL-paths)
+
 ## Cloudflare
 
 - [x] [Setup / usage for your server behind Cloudflares proxy service](cloudflare)
