@@ -1,3 +1,7 @@
+You need to add memory zones to your `nginx.conf` like the example here then the script can use different memory zones on different URL paths.
+
+So each URL you specify will use different flood protection settings.
+
 ```
 #Default shared memory zones
 lua_shared_dict antiddos 70m; #Anti-DDoS shared memory zone to track requests per each unique user
