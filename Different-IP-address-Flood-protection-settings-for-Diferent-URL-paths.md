@@ -19,7 +19,7 @@ lua_shared_dict jspuzzle_tracker_path_testing 70m; #Anti-DDoS shared memory zone
 ```
 
 <details>
-<summary>Spoiler : Example of localized.anti_ddos_table = {} with custom URL paths and shared memory Zones</summary
+<summary>Spoiler : Example of `localized.anti_ddos_table = {}` with custom URL paths and shared memory Zones</summary>
 
 ```
 localized.anti_ddos_table = {
