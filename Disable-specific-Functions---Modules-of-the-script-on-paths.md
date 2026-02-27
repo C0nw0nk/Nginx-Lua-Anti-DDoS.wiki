@@ -11,6 +11,8 @@ The reason I recommend using `rewrite_by_lua method` over `set_by_lua method` if
 location = /testing {
 
 #open rewrite by lua tag
+# for large configurations use
+#rewrite_by_lua_file custom_settings.lua #you can make your configurations as big as you like without hitting limits
 rewrite_by_lua '
 
 localized_global = {} --define global var that script can read
@@ -24,6 +26,8 @@ localized_global.credits = 2 --disable ddos credits
 location /path/testing {
 
 #open rewrite by lua tag
+# for large configurations use
+#rewrite_by_lua_file custom_settings.lua #you can make your configurations as big as you like without hitting limits
 rewrite_by_lua '
 
 localized_global = {} --define global var that script can read
@@ -57,6 +61,8 @@ localized_global.WAF_Header_Request_table = nil --disable WAF Header checks
 location = /testing {
 
 #open set by lua tag
+# for large configurations use
+#set_by_lua_file $localized_global custom_settings.lua #you can make your configurations as big as you like without hitting limits
 set_by_lua $localized_global '
 
 local load = load
@@ -73,6 +79,8 @@ return load(localized_global,"=localized_global_settings1")() --loadstring to ru
 location /path/testing {
 
 #open set by lua tag
+# for large configurations use
+#set_by_lua_file $localized_global custom_settings.lua #you can make your configurations as big as you like without hitting limits
 set_by_lua $localized_global '
 
 local load = load
