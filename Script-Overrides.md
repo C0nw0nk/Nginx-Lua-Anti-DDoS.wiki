@@ -19,7 +19,7 @@ access_by_lua_file anti_ddos_challenge.lua;
 
 # Override Anti-DDoS script settings with our own
 # for large configurations use
-#init_by_lua_file custom_settings.lua
+#init_by_lua_file custom_settings.lua #you can make your configurations as big as you like without hitting limits
 init_by_lua '
 
 localized_global = {} --define global var that script can read
@@ -54,7 +54,7 @@ server_name  localhost;
 
 # Override Anti-DDoS script settings with our own
 # for large configurations use
-#set_by_lua_file $localized_global custom_settings.lua
+#set_by_lua_file $localized_global custom_settings.lua #you can make your configurations as big as you like without hitting limits
 set_by_lua $localized_global '
 
 local load = load
