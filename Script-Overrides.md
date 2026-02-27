@@ -1,6 +1,6 @@
 The ability for script settings to be controlled from nginx configuration file `nginx.conf` or vhosts useful for those who do not want to edit the script but can instead use their vhosts virtual hosts or nginx config files to change settings of the script.
 
-#### init_by_lua / init_by_lua_block have maximum size limits / lengths inside nginx.conf for large configurations just edit the .lua script and save changes in there.
+#### init_by_lua / init_by_lua_block have maximum size limits / lengths inside nginx.conf for large configurations use init_by_lua_file edit the .lua script and save changes in there.
 
 ### Example: nginx.conf inside the http block
 
@@ -18,6 +18,8 @@ access_by_lua_file anti_ddos_challenge.lua;
 #more config settings and some server stuff
 
 # Override Anti-DDoS script settings with our own
+# for large configurations use
+#init_by_lua_file custom_settings.lua
 init_by_lua '
 
 localized_global = {} --define global var that script can read
@@ -51,6 +53,8 @@ listen [::]:80; #ipv6
 server_name  localhost;
 
 # Override Anti-DDoS script settings with our own
+# for large configurations use
+#set_by_lua_file $localized_global custom_settings.lua
 set_by_lua $localized_global '
 
 local load = load
