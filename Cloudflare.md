@@ -15,6 +15,8 @@ localized.remote_addr = "auto"
 
 ![Cache Everything Page rule](https://images.ctfassets.net/slt3lc6tev37/3ufF7Pv7q0vcrIBipVkmK3/e2d84c6adddc073fadfeac5c7a6f9b1a/how-to-drag-a-page-rule.gif)
 
+If you use CloudFlare Caching i built my own caching into the script the same as cloudflare provides (https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/wiki/Website-Caching-Nginx-Lua-proxy_cache-and-fastcgi_cache)
+
 So Cloudflare allows you to Cache pages on their CDN the header status in requests will say
 
 `CF-Cache-Status : HIT`
