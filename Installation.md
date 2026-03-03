@@ -72,18 +72,6 @@ access_by_lua_file conf/lua/anti_ddos_challenge.lua;
 
 ***
 
-Once you have the script working rather than have to remove the script from your Nginx configuration what is a tedious task just change this setting to turn the scripts protection on or off when your server goes under attack.
+Once you have the script working rather than have to remove the script from your Nginx configuration what is a tedious task you can use the following to control different functions / aspects of the script on specific locations so if you need the WAF disabled or IP Flood Protection disabled on certain paths this is the best way to do it.
 
-In the scripts settings you will see this configuration option.
-
-```
---[[
-Enable/disable script this feature allows you to turn on or off this script so you can leave this file in your nginx configuration permamently.
-This way you don't have to remove access_by_lua_file anti_ddos_challenge.lua; to stop protecting your websites :) you can set up your nginx config and use this feature to enable or disable protection
-1 = enabled
-2 = disabled
-]]
-localized.master_switch = 1 --enabled by default
-```
-
-Change the value from `1` to `2` and the script will be disabled until you need to enable it if you go under attack.
+https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/wiki/Disable-specific-Functions---Modules-of-the-script-on-paths
