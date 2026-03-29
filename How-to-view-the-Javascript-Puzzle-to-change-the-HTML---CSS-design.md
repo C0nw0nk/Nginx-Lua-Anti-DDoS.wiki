@@ -18,6 +18,8 @@ localized_global.credits = 2 --disable ddos credits
 localized_global.proxy_header_table = nil
 localized_global.ip_whitelist = nil
 localized_global.anti_ddos_table = nil
+localized_global.refresh_auth = 50000 --changed to a long time so the page wont refresh while making changes
+
 ';
 
 }
