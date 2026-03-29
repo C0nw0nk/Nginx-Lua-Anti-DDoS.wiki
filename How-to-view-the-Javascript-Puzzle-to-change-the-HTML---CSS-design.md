@@ -1,3 +1,32 @@
+## Method 1
+
+Using nginx configuration inside your http block you can use `init_by_lua`
+
+```
+http {
+
+# Override Anti-DDoS script settings with our own
+# for large configurations use
+#init_by_lua_file custom_settings.lua #you can make your configurations as big as you like without hitting limits
+init_by_lua '
+
+localized_global = {} --define global var that script can read
+localized_global.secret = " enigma" --nginx config now sets secret key and the script will use the secret key from here
+localized_global.credits = 2 --disable ddos credits
+
+--Clear IP whitelists and Flood protection paths to display Javascript Auth puzzle
+localized_global.proxy_header_table = nil
+localized_global.ip_whitelist = nil
+localized_global.anti_ddos_table = nil
+';
+
+}
+```
+
+## Method 2
+
+Making changes / edits in the script directly.
+
 If you change the following setting to zero `0`
 
 ```
