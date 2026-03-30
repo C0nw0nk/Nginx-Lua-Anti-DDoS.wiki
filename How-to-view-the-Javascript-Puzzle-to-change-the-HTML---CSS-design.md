@@ -1,3 +1,5 @@
+There a different methods you can do this just choose one suited to your needs if you are running a production and trying to modify a production enviorment I recommend Method 2.
+
 ## Method 1
 
 Using nginx configuration inside your http block you can use `init_by_lua`
@@ -30,6 +32,45 @@ The HTML / CSS design is located here in the script.
 https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L6372
 
 ## Method 2
+
+You can access your site via `/testing` URL and make your changes to the design on the fly without impacting any other services.
+
+```
+http {
+
+server {
+
+location = /testing {
+
+#open rewrite by lua tag
+# for large configurations use
+#rewrite_by_lua_file custom_settings.lua #you can make your configurations as big as you like without hitting limits
+rewrite_by_lua '
+
+localized_global = {} --define global var that script can read
+localized_global.secret = " enigma" --nginx config now sets secret key and the script will use the secret key from here
+localized_global.credits = 2 --disable ddos credits
+
+--Clear IP whitelists and Flood protection paths to display Javascript Auth puzzle
+localized_global.proxy_header_table = nil
+localized_global.ip_whitelist = nil
+localized_global.anti_ddos_table = nil
+localized_global.refresh_auth = 50000 --changed to a long time so the page wont refresh while making changes
+
+';
+
+} #end location block
+
+} #end server block
+
+} #end http block
+```
+
+The HTML / CSS design is located here in the script.
+
+https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L6372
+
+## Method 3
 
 Making changes / edits in the script directly.
 
