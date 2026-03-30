@@ -59,6 +59,8 @@ server {
 ```
 
 ## Example JSON output https://monero.stackwallet.com:18081/get_info
+# https://monero.stackwallet.com:18081/json_rpc
+## Full list of Node daemon request options https://www.getmonero.org/resources/developer-guides/daemon-rpc.html
 
 http {
 
