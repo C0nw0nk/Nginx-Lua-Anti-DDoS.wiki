@@ -1,3 +1,5 @@
+You can use this to protect any nodes or RPC Daemons from DDoS attacks.
+ 
 So any crypto currency node you run be it Monero `XMR` or Bitcoin `BTC` Ethereum `ETH` etc when you setup your node daemon you can choose to use a custom port change the default port to custom one that nobody knows or will use and then we use `proxy_pass` inside nginx to protect the public facing port traffic.
 
 Using Nginx you can use `proxy_pass` to protect the Publicly available Port you give to people to use the node. That way Nginx passes traffic to your node and you can use the DDoS protection of this script to protect your node from bad actors aswell as manipulate the node traffic outputs via [Here](https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L416) as you can see you can change the Node daemon outputs on the fly using the script.
