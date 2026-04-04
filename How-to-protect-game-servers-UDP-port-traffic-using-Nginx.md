@@ -11,7 +11,7 @@ stream {
     # Upstream to your internal Steam game server
     upstream game_servers {
         hash $remote_addr:$remote_port consistent; # Ensures consistent routing
-        server 127.0.0.1:27015; # Replace with your game server internal IP
+        server 127.0.0.1:27020; # Replace with your game server internal IP make sure the port game server uses is private and not public Nginx should be the only public port
     }
 
     server {
