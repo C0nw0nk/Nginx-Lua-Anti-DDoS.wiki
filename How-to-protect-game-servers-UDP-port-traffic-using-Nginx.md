@@ -5,7 +5,7 @@ Here is a example of how you can protect game servers that run on UDP ports usin
 ### Nginx.conf
 ```
 stream {
-    # Limit to 100 concurrent connections per IP
+    # Memory Zone to Limit concurrent connections per IP
     limit_conn_zone $binary_remote_addr zone=udp_addr:100m;
 
     # Upstream to your internal Steam game server
