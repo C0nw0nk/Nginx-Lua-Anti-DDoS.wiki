@@ -2,7 +2,9 @@
 
 What ever you can spare to help keep this project development going and helping the community around it grow is greatly appreciated your donations small or big mean so much 🥇 and are like buying a Cup of tea 🍵  / coffee ☕️  or a beer! 🍻 .
 
-Because Tor websites use this script the option for donations via Bitcoin, Bitcoin Cash, Cryptocurrency is there aswell so that Hidden Tor .onion services can show their support too in order to keep this project going and help keep their service secure.
+Because Tor websites use this script the option for donations via Monero, Bitcoin, Bitcoin Cash, Cryptocurrency is there aswell so that Hidden Tor .onion services can show their support too in order to keep this project going and help keep their service secure.
+
+I love XMR <3.
 
 # Paypal
 
