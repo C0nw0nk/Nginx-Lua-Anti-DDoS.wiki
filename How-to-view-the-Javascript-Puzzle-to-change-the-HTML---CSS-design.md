@@ -29,7 +29,7 @@ localized_global.refresh_auth = 50000 --changed to a long time so the page wont 
 
 The HTML / CSS design is located here in the script.
 
-https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L6372
+https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L6397
 
 ## Method 2
 
@@ -68,7 +68,7 @@ localized_global.refresh_auth = 50000 --changed to a long time so the page wont 
 
 The HTML / CSS design is located here in the script.
 
-https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L6372
+https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L6397
 
 ## Method 3
 
@@ -105,4 +105,4 @@ localized.ip_whitelist = nil
 
 The HTML / CSS design is located here in the script.
 
-https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L6372
+https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L6397
