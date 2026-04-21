@@ -95,7 +95,7 @@ localized.refresh_auth = 50000 --changed to a long time so the page wont refresh
 
 Remember to remove any IP addresses you are using to view the auth puzzle from the whitelists. Since whitelists bypass the auth puzzle.
 
-https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L2123
+https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L2141
 
 ```
 --Test clear the IP whitelists
