@@ -13,7 +13,7 @@ lua_shared_dict mp4_cache 300m; #video mp4 cache
 }
 ```
 
-Make sure to remove `set-cookie` header via this table the result of keeping `set-cookie` on a cached output that all logged out / guest users would revieve is if someone uses that cookie to login then everyone who is a guest could become logged in on their account its just common sense so make sure to remove that header via the table provided.
+Make sure to remove `set-cookie` header via this table the result of keeping `set-cookie` on a cached output that all logged out / guest users would receive is if someone uses that cookie to login then everyone who is a guest could become logged in on their account its just common sense so make sure to remove that header via the table provided.
 ```
 {"content-type","content-range","content-length","etag","last-modified",} --headers you can use this to specify what headers you want to keep on your cache HIT/UPDATING output
 --removed "set-cookie",},
