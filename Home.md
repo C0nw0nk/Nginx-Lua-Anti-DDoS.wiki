@@ -30,6 +30,10 @@ Welcome to the Lua Anti-DDoS wiki!
 
 - [x] [Setup / usage for your server with Lokinet .loki service](https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/wiki/Lokinet-Anonymous-Internet-access-.loki)
 
+## I2P .i2p the invisible internet project
+
+- [x] [Setup / usage for your server with the invisible internet project .i2p service](https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/wiki/I2P-The-Invisible-Internet-Project)
+
 ## Litespeed / Litespeedtech / Openlitespeed web servers
 
 - [x] [Setup / usage for Litespeed web servers](litespeed)
