@@ -26,6 +26,10 @@ Welcome to the Lua Anti-DDoS wiki!
 
 - [x] [Setup / usage for your server with Tor .onion service](tor)
 
+## Lokinet .loki anonymous internet access
+
+- [x] [Setup / usage for your server with Lokinet .loki service](https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/wiki/Lokinet-Anonymous-Internet-access-.loki)
+
 ## Litespeed / Litespeedtech / Openlitespeed web servers
 
 - [x] [Setup / usage for Litespeed web servers](litespeed)
