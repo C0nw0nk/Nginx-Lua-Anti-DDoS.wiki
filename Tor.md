@@ -11,10 +11,10 @@ By Default the script can detect and set what it needs to grant Tor users access
 Example `Torrc` file Tor config to enable built in DDoS protection.
 ```
 HiddenServicePort 80 127.0.0.1:80
-HiddenServicePoWDefensesEnabled 1
-HiddenServiceEnableIntroDoSDefense 1
-HiddenServiceEnableIntroDoSRatePerSec 100
-HiddenServiceEnableIntroDoSBurstPerSec 500
+HiddenServicePoWDefensesEnabled 1 #enable proof of work client side auth puzzle that must be solved to grant access
+HiddenServiceEnableIntroDoSDefense 1 #enable ddos defenses
+HiddenServiceEnableIntroDoSRatePerSec 100 #rate limit per second 0 = unlimited 100 = 100 requests per second
+HiddenServiceEnableIntroDoSBurstPerSec 500 #burst rate per second 0 = unlimited 500 = max of 500 requests per second
 ```
 
 You should leave the following line at its default setting : https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L531
