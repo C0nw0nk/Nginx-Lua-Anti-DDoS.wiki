@@ -8,6 +8,17 @@ Because Tor `.onion` services have dynamic IP addresses we can't rely on the use
 
 By Default the script can detect and set what it needs to grant Tor users access without you needing to do anything so you should not need to change anything. [As can be seen Here](https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L1880)
 
+Example Tor config to enable built in DDoS protection.
+```
+HiddenServicePort 80 127.0.0.1:801
+HiddenServiceVersion 3
+HiddenServiceNumIntroductionPoints 20
+HiddenServicePoWDefensesEnabled 1
+HiddenServiceEnableIntroDoSDefense 1
+HiddenServiceEnableIntroDoSRatePerSec 100
+HiddenServiceEnableIntroDoSBurstPerSec 500
+```
+
 You should leave the following line at its default setting : https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L531
  
 ```
