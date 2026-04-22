@@ -11,8 +11,8 @@ By Default the script can detect and set what it needs to grant Tor users access
 Example `Torrc` file Tor config to enable built in DDoS protection.
 ```
 HiddenServicePort 80 127.0.0.1:80
-HiddenServicePoWDefensesEnabled 1 #enable proof of work client side auth puzzle that must be solved to grant access
-HiddenServiceEnableIntroDoSDefense 1 #enable ddos defenses
+HiddenServicePoWDefensesEnabled 1 #1 = enable 0 = disable proof of work client side auth puzzle that must be solved to grant access
+HiddenServiceEnableIntroDoSDefense 1 #1 = enable 0 = disable ddos defenses
 HiddenServiceEnableIntroDoSRatePerSec 100 #rate limit per second 0 = unlimited 100 = 100 requests per second
 HiddenServiceEnableIntroDoSBurstPerSec 500 #burst rate per second 0 = unlimited 500 = max of 500 requests per second
 ```
