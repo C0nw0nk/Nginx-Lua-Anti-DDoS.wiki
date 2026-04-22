@@ -15,6 +15,9 @@ HiddenServicePoWDefensesEnabled 1 #1 = enable 0 = disable proof of work client s
 HiddenServiceEnableIntroDoSDefense 1 #1 = enable 0 = disable ddos defenses
 HiddenServiceEnableIntroDoSRatePerSec 100 #rate limit per second 0 = unlimited 100 = 100 requests per second
 HiddenServiceEnableIntroDoSBurstPerSec 500 #burst rate per second 0 = unlimited 500 = max of 500 requests per second
+HiddenServicePoWQueueRate 250 #rate of rendezvous requests to dispatch per second default: 250
+HiddenServicePoWQueueBurst 2500 #maximum burst size for rendezvous requests handled from the priority queue at once. default: 2500
+#CompiledProofOfWorkHash auto #0|1|auto default is auto
 ```
 
 You should leave the following line at its default setting : https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L531
