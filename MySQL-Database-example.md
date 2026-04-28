@@ -27,7 +27,7 @@ rewrite_by_lua_block {
             return
     else
         --result found do something
-        localized_global = {} localized_global = {} --define global var that script can read
+        localized_global = {} --define global var that script can read
         localized_global.secret = result --nginx will now set secret key via MySQL database
     end
 
