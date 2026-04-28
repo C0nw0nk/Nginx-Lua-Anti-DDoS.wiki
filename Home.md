@@ -18,6 +18,8 @@ Welcome to the Lua Anti-DDoS wiki!
 
 - [x] [Different IP address Flood protection settings for Different URL paths](Different-IP-address-Flood-protection-settings-for-Different-URL-paths)
 
+- [x] [MySQL NON Blocking Database setup](https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/wiki/MySQL-Database-example)
+
 ## Cloudflare
 
 - [x] [Setup / usage for your server behind Cloudflares proxy service](cloudflare)
