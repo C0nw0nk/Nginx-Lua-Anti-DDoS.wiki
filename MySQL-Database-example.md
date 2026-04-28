@@ -37,3 +37,5 @@ rewrite_by_lua_block {
 ```
 
 Well done you are on your way to building your very own CDN just like Cloudflare.
+
+You can find more examples on how to Build your own control panel and database here https://github.com/openresty/lua-resty-mysql#synopsis
