@@ -21,13 +21,14 @@ rewrite_by_lua_block {
         return
     end
 
+    localized_global = {} --define global var that script can read
+
     result, err, errcode, sqlstate = db:query("select ...")
     if not result then
         ngx.say("MySQL error: ", err, ".")
             return
     else
         --result found do something
-        localized_global = {} --define global var that script can read
         localized_global.secret = result --nginx will now set secret key via MySQL database
     end
 
