@@ -1,4 +1,4 @@
-To use this script with MySQL or a NON blocking database is very easy / simple.
+To use this script with MySQL, MariaDB or a NON blocking database is very easy / simple.
 
 ```
 rewrite_by_lua_block {
@@ -23,7 +23,7 @@ rewrite_by_lua_block {
 
     localized_global = {} --define global var that script can read
 
-    result, err, errcode, sqlstate = db:query("select ...")
+    local result, err, errcode, sqlstate = db:query("select ...")
     if not result then
         ngx.say("MySQL error: ", err, ".")
             return
