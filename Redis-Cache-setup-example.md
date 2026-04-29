@@ -85,7 +85,7 @@ lua_shared_dict RedisQueries 10m;
 			
 	else
 		localized_global = {} --define global var that script can read
-		localized_global.secret = QResult --nginx will now set secret key via Cached MySQL database result
+		localized_global.secret = QResult --nginx will now set secret key via Cached Redis database result
 	end
 			
             }
