@@ -64,7 +64,7 @@ if not QResult then
 
 else
 	localized_global = {} --define global var that script can read
-	localized_global.secret = result --nginx will now set secret key via Cached MySQL database result
+	localized_global.secret = QResult --nginx will now set secret key via Cached MySQL database result
 end
 
 }
