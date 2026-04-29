@@ -10,7 +10,7 @@ To use this script with Redis is very simple / easy.
             # need to specify the resolver to resolve the hostname
             resolver 8.8.8.8;
 
-            content_by_lua_block {
+            rewrite_by_lua_block {
                 local redis = require "resty.redis"
                 local red = redis:new()
 
