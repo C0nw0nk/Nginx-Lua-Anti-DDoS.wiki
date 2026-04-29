@@ -1,6 +1,6 @@
 This example is to show how with Redis you can Cache the results grabbed from a redis server what will help performance especially servers in different locations. https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/wiki/Redis-setup-example
 
-#With Redis Cache Example
+# With Redis Cache Example
 
 ```
 #http block
