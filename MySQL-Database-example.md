@@ -32,7 +32,22 @@ rewrite_by_lua_block {
         localized_global.secret = result --nginx will now set secret key via MySQL database
     end
 
-    db:close()
+    -- put it into the connection pool of size 100,
+    -- with 10 seconds max idle timeout
+    local ok, err = db:set_keepalive(10000, 100)
+    if not ok then
+        --ngx.say("failed to set keepalive: ", err)
+        db:close()
+        return
+    end
+
+    -- or just close the connection right away:
+    -- local ok, err = db:close()
+    -- if not ok then
+    --     ngx.say("failed to close: ", err)
+    --     return
+    -- end
+
 }
 ```
 
