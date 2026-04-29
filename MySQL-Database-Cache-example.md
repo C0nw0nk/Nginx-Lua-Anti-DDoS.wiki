@@ -37,7 +37,7 @@ if not QResult then
 
     localized_global = {} --define global var that script can read
 
-    result, err, errcode, sqlstate = db:query("select ...")
+    result, err, errcode, sqlstate = db:query("select ...") --result is a global var so cache can work
     if not result then
         ngx.say("MySQL error: ", err, ".")
             return
