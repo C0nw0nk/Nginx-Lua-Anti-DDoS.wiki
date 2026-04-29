@@ -53,4 +53,6 @@ rewrite_by_lua_block {
 
 Well done you are on your way to building your very own CDN just like Cloudflare.
 
+How to setup MySQL with caching example https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/wiki/MySQL-Database-Cache-example
+
 You can find more examples on how to Build your own control panel and database here https://github.com/openresty/lua-resty-mysql#synopsis
