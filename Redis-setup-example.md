@@ -75,4 +75,6 @@ To use this script with Redis is very simple / easy.
 
 Well done you are on your way to building your very own CDN just like Cloudflare.
 
+How to setup Redis with caching example https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/wiki/Redis-Cache-setup-example
+
 You can find more examples on how to Build your own control panel and database here https://github.com/openresty/lua-resty-redis#synopsis
