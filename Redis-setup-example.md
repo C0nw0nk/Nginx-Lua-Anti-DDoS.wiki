@@ -1,6 +1,6 @@
 To use this script with Redis is very simple / easy.
 
-```
+```lua
     # you do not need the following line if you are using
     # the OpenResty bundle:
     lua_package_path "/path/to/lua-resty-redis/lib/?.lua;;";
