@@ -7,7 +7,7 @@ Config / settings https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua
 The rest of the settings I recommend leaving as default but I listed here what they are what they do and what you can change and play with to suit your own unique needs.
 
 # Secret Key
-```
+```lua
 --[[
 This is a password that encrypts our puzzle and cookies unique to your sites and servers you should change this from the default.
 ]]
@@ -18,7 +18,7 @@ localized.secret = " enigma" --Signature secret key --CHANGE ME FROM DEFAULT!
 
 # Authentication puzzle Cookie Expire time
 
-```
+```lua
 --[[
 How long when a users request is authenticated will they be allowed to browse and access the site until they will see the auth page again.
 The time is expressed in seconds.
@@ -38,7 +38,7 @@ localized.expire_time = 86400 --One day
 
 # IP Address Whitelist
 
-```
+```lua
 --[[
 IP Address Whitelist
 Any IP Addresses specified here will be whitelisted to grant direct access to your site bypassing our browser Authentication checks
@@ -86,7 +86,7 @@ https://www.spamhaus.org/statistics/botnet-asn/
 
 https://www.abuseat.org/public/asninfections.html
 
-```
+```lua
 --[[
 IP Address Blacklist
 To block access to any abusive IP's that you do not want to ever access your website
@@ -132,7 +132,7 @@ localized.ip_blacklist = {
 
 # Allow or Block Tor browsers
 
-```
+```lua
 --[[
 Allow or block all Tor users
 1 = Allow
@@ -145,7 +145,7 @@ localized.tor = 1 --Allow Tor Users
 
 # Master Switch
 
-```
+```lua
 --[[
 Enable/disable script this feature allows you to turn on or off this script so you can leave this file in your nginx configuration permamently.
 This way you don't have to remove access_by_lua_file anti_ddos_challenge.lua; to stop protecting your websites :) you can set up your nginx config and use this feature to enable or disable protection
@@ -200,7 +200,7 @@ localized.master_switch_custom_hosts = {
 
 # Credits
 
-```
+```lua
 --[[
 Enable/disable credits It would be nice if you would show these to help the community grow and make the internet safer for everyone
 but if not I completely understand hence why I made it a option to remove them for you.
@@ -214,7 +214,7 @@ localized.credits = 1 --enabled by default
 
 # User-Agent Blacklist
 
-```
+```lua
 --[[
 User-Agent Blacklist
 If you want to block access to bad bots / specific user-agents you can use this.
@@ -264,7 +264,7 @@ localized.user_agent_blacklist_table = {
 
 # User-Agent Whitelist
 
-```
+```lua
 --[[
 User-Agent Whitelist
 If you want to allow access to specific user-agents use this.
