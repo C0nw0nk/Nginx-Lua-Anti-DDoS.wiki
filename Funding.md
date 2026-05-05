@@ -10,12 +10,12 @@ I love XMR <3.
 
 ### Paypal - [PayPal](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=ZH9PFY62YSD7U&source=url)
 
-#### XMR Monero - 87sR8oPUEW84MLmv9Q2WGW39KrNSHSmBBRDjqAPnqJzf95HyJGnoVnvLL7YaUET15B6zf6Z4vyaJxDzvnxUJQVKkGvmMCuM
+#### XMR Monero - `87sR8oPUEW84MLmv9Q2WGW39KrNSHSmBBRDjqAPnqJzf95HyJGnoVnvLL7YaUET15B6zf6Z4vyaJxDzvnxUJQVKkGvmMCuM`
 
-#### BTC Bitcoin - bc1qptpua0kncd4fwremjgkwa6zr5nqary4ksfss8p
+#### BTC Bitcoin - `bc1qptpua0kncd4fwremjgkwa6zr5nqary4ksfss8p`
 
-#### ETH Ethereum via ERC20 - 0x8EbB0eeE1BBBAAb5f16C447E51a25BeeFaD02131
+#### ETH Ethereum via ERC20 - `0x8EbB0eeE1BBBAAb5f16C447E51a25BeeFaD02131`
 
-#### BNB Binance coin via BSC - 0x8EbB0eeE1BBBAAb5f16C447E51a25BeeFaD02131
+#### BNB Binance coin via BSC - `0x8EbB0eeE1BBBAAb5f16C447E51a25BeeFaD02131`
 
-#### SHIB - 0x8EbB0eeE1BBBAAb5f16C447E51a25BeeFaD02131
+#### SHIB - `0x8EbB0eeE1BBBAAb5f16C447E51a25BeeFaD02131`
