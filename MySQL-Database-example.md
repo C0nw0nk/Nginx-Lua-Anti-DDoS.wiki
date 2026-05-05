@@ -1,6 +1,6 @@
 To use this script with MySQL, MariaDB or a NON blocking database is very easy / simple.
 
-```
+```lua
 rewrite_by_lua_block {
     local mysql = require "resty.mysql";
     local db, err = mysql:new()
