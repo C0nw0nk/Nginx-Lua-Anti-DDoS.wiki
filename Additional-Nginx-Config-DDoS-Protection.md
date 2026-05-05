@@ -4,7 +4,7 @@ For those wanting to go a step further and really lock down their Nginx here is 
 
 # Workers and Connections
 
-```
+```lua
 # You must set worker processes based on your CPU cores, 
 # nginx does not benefit from setting worker_processes to more than number of cores you have
 
@@ -32,7 +32,7 @@ events {
 
 # Add lines to limit buffer sizes, thus reducing the potential for buffer overflow attacks:
 
-```
+```lua
 http {
 #Inside your HTTP block
 
@@ -45,7 +45,7 @@ large_client_header_buffers 2 1k;
 
 # Timeouts
 
-```
+```lua
 http {
 #Inside your HTTP block
 
@@ -62,7 +62,7 @@ keepalive_requests 10;          #default is 1000
 
 # Open File Cache
 
-```
+```lua
 http {
 #Inside your HTTP block
 
@@ -74,7 +74,7 @@ open_file_cache_valid 30s;
 
 # Enable PCREJIT
 
-```
+```lua
 http {
 #Inside your HTTP block
 
@@ -87,7 +87,7 @@ pcre_jit on;
 
 If you have allot of websites and subdomains you should use these values the default values are too low
 
-```
+```lua
 http {
 #Inside your HTTP block
 server_names_hash_bucket_size 128; #the name of website like subdomain.domain.co.uk
@@ -99,7 +99,7 @@ map_hash_bucket_size 64; #map variables if you use map directives
 
 GZIP is a CPU intensive task imagine recieving 100,000 requests in 1 second and trying to compress the response. By default when under attack the script will turn off GZIP automatically but if you want to feel extra safe you can turn it off yourself like this.
 
-```
+```lua
 http {
 #Inside your HTTP block
 
@@ -111,7 +111,7 @@ gzip off;
 
 On areas of nginx / paths or domains you may not have placed the antiddos script to protect the server will tell users what version it is and attackers can use that information as an advantage.
 
-```
+```lua
 http {
 #Inside your HTTP block
 
