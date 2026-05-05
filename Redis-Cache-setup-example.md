@@ -2,7 +2,7 @@ This example is to show how with Redis you can Cache the results grabbed from a 
 
 # With Redis Cache Example
 
-```
+```lua
 #http block
 #Initialize a shared Lua cache for Redis queries
 lua_shared_dict RedisQueries 10m;
