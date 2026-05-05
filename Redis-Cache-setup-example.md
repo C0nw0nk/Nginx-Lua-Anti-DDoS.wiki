@@ -6,7 +6,6 @@ This example is to show how with Redis you can Cache the results grabbed from a 
 #http block
 #Initialize a shared Lua cache for Redis queries
 lua_shared_dict RedisQueries 10m;
-
 # you do not need the following line if you are using
 # the OpenResty bundle:
 # https://github.com/openresty/lua-resty-redis
