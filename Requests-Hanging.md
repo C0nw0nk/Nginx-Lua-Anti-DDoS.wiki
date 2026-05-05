@@ -2,14 +2,14 @@ If you encounter requests hanging set this value in the script settings to false
 
 https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L1878
 
-```
+```lua
 localized.content_type_fix = false
 ```
 
 As an explanation to requests hanging. Here is a example / demo.
 
 # Nginx Config
-```
+```lua
 location = /main { #requesting /main will cause request to hang because of proxy_max_temp_file_size
     content_by_lua '
         local res = ngx.location.capture("/sub")
