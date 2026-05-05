@@ -2,6 +2,9 @@ This example is to show how with Redis you can Cache the results grabbed from a 
 
 # With Redis Cache Example
 
+<details>
+<summary>Spoiler : rewrite_by_lua works with New Nginx Lua versions ONLY</summary>
+
 ```lua
 #http block
 #Initialize a shared Lua cache for Redis queries
@@ -102,3 +105,5 @@ server {
 
 } #end server block
 ```
+
+</details>
