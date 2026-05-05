@@ -5,7 +5,7 @@ https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challen
 You can bypass the cache depending on cookies or urls and to cache content if bigger than or smaller than a certain size there are many features.
 
 Make sure for any Cache Zone you create you also add to your nginx config the shared memory zone it requires.
-```
+```lua
 http {
 # Nginx config HTTP Block Caching shared memory zones
 lua_shared_dict html_cache 10m; #HTML pages cache
@@ -14,7 +14,7 @@ lua_shared_dict mp4_cache 300m; #video mp4 cache
 ```
 
 Make sure to remove `set-cookie` header via this table the result of keeping `set-cookie` on a cached output that all logged out / guest users would receive is if someone uses that cookie to login then everyone who is a guest could become logged in on their account its just common sense so make sure to remove that header via the table provided.
-```
+```lua
 {"content-type","content-range","content-length","etag","last-modified",} --headers you can use this to specify what headers you want to keep on your cache HIT/UPDATING output
 --removed "set-cookie",},
 ```
@@ -22,7 +22,7 @@ Make sure to remove `set-cookie` header via this table the result of keeping `se
 <details>
 <summary>Expand view</summary>
 
-```
+```lua
 localized.content_cache = {
 	{
 		".*", --regex match any site / path
@@ -117,7 +117,7 @@ Change the URL bypass to match this so on these Joomla URLs / Pages they wont be
 <details>
 <summary>Expand view</summary>
 
-```
+```lua
 {
 "/login",
 "/component/users/login",
@@ -145,7 +145,7 @@ Set your cookie bypass
 <details>
 <summary>Expand view</summary>
 
-```
+```lua
 { --bypass cache on cookie
 	{
 		".*", --cookie name regex ".*" for any cookie
@@ -167,7 +167,7 @@ Change the URL bypass to match this so on these Joomla URLs / Pages they wont be
 <details>
 <summary>Expand view</summary>
 
-```
+```lua
 {
 "/login",
 "/component/users/login",
@@ -195,7 +195,7 @@ Turn on the cache above and then edit your root `/index.php` to reflect this
 <details>
 <summary>Expand view</summary>
 
-```
+```lua
 <?php
 //JOOMLA INDEX.PHP ETC
 
@@ -234,7 +234,7 @@ Set your cookie bypass
 <details>
 <summary>Expand view</summary>
 
-```
+```lua
 { --bypass cache on cookie
 	{
 		"logged_in", --cookie name regex ".*" for any cookie
@@ -260,7 +260,7 @@ Change the URL bypass to match this so on these URLs / Pages they wont be cached
 <details>
 <summary>Expand view</summary>
 
-```
+```lua
 {
 "/login.php",
 "/register.php",
@@ -276,7 +276,7 @@ Set your cookie bypass
 <details>
 <summary>Expand view</summary>
 
-```
+```lua
 { --bypass cache on cookie
 	{
 		".*", --cookie name regex ".*" for any cookie
@@ -298,7 +298,7 @@ Change the URL bypass to match this so on these URLs / Pages they wont be cached
 <details>
 <summary>Expand view</summary>
 
-```
+```lua
 {
 "/login.php",
 "/register.php",
@@ -314,7 +314,7 @@ As a example with php you can do this and STATIC pages ARE cached and DYNAMIC co
 <details>
 <summary>Expand view</summary>
 
-```
+```lua
 <?php
 //Just change the code for your CMS / APP Joomla / Drupal etc have plenty of examples.
 if($user->guest = 1){
@@ -340,7 +340,7 @@ Set your cookie bypass
 <details>
 <summary>Expand view</summary>
 
-```
+```lua
 { --bypass cache on cookie
 	{
 		"logged_in", --cookie name regex ".*" for any cookie
@@ -361,7 +361,7 @@ Set your bypass cache urls to
 <details>
 <summary>Expand view</summary>
 
-```
+```lua
 {
 "/member.php.*", --allow users to register and login
 }
@@ -374,7 +374,7 @@ Set your cookie bypass
 <details>
 <summary>Expand view</summary>
 
-```
+```lua
 { --bypass cache on cookie
 	{
 		".*", --cookie name regex ".*" for any cookie
@@ -393,7 +393,7 @@ Set your bypass cache urls to
 <details>
 <summary>Expand view</summary>
 
-```
+```lua
 {
 "/auth/ajax-login.*", --allow users to register and login
 "/register.*", --registration page
@@ -409,7 +409,7 @@ Set your cookie bypass
 <details>
 <summary>Expand view</summary>
 
-```
+```lua
 { --bypass cache on cookie
 	{
 		".*", --cookie name regex ".*" for any cookie
@@ -428,7 +428,7 @@ Set your bypass cache urls to
 <details>
 <summary>Expand view</summary>
 
-```
+```lua
 {
 "/wp-login.php.*", --allow users to register and login
 }
@@ -441,7 +441,7 @@ Set your cookie bypass
 <details>
 <summary>Expand view</summary>
 
-```
+```lua
 { --bypass cache on cookie
 	{
 		".*", --cookie name regex ".*" for any cookie
