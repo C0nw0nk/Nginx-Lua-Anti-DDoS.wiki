@@ -2,6 +2,9 @@ This example is to show how like with the MySQL Database usage you can cache res
 
 # With MySQL Cache Example
 
+<details>
+<summary>Spoiler : rewrite_by_lua works with New Nginx Lua versions ONLY</summary>
+
 ```lua
 #http block
 #Initialize a shared Lua cache for SQL queries
@@ -87,3 +90,14 @@ server {
 
 } #end server block
 ```
+
+</details>
+
+<details>
+<summary>Spoiler : set_by_lua works with All Old and New Nginx Lua versions</summary>
+
+```lua
+
+```
+
+</details>
