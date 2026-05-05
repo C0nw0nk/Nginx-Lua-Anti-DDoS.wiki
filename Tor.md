@@ -9,7 +9,7 @@ Because Tor `.onion` services have dynamic IP addresses we can't rely on the use
 By Default the script can detect and set what it needs to grant Tor users access without you needing to do anything so you should not need to change anything. [As can be seen Here](https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L1880)
 
 Example `Torrc` file Tor config to enable built in DDoS protection.
-```
+```lua
 HiddenServicePort 80 127.0.0.1:80
 HiddenServicePoWDefensesEnabled 1 #1 = enable 0 = disable proof of work client side auth puzzle that must be solved to grant access
 HiddenServiceEnableIntroDoSDefense 1 #1 = enable 0 = disable ddos defenses
@@ -22,7 +22,7 @@ HiddenServicePoWQueueBurst 2500 #maximum burst size for rendezvous requests hand
 
 You should leave the following line at its default setting : https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L531
  
-```
+```lua
 localized.remote_addr = "auto"
 ```
 
@@ -31,7 +31,7 @@ But If you want to run this script for Tor services only and if you don't trust 
 Modify the following line : https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L531
 
 To this : 
-```
+```lua
 localized.remote_addr = "tor"
 ```
 
