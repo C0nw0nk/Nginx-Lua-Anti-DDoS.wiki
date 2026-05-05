@@ -2,7 +2,7 @@ This example is to show how like with the MySQL Database usage you can cache res
 
 # With MySQL Cache Example
 
-```
+```lua
 #http block
 #Initialize a shared Lua cache for SQL queries
 lua_shared_dict SqlQueries 10m;
