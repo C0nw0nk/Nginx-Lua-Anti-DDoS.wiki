@@ -6,7 +6,7 @@ Using Nginx you can use `proxy_pass` to protect the Publicly available Port you 
 
 So with Monero nodes as a example the default port is
 
-```
+```lua
 
 http {
 
@@ -58,7 +58,7 @@ server {
 <details>
 <summary>Spoiler : Example of Node output manipulation using script</summary>
 
-```
+```lua
 
 ## Example JSON output https://monero.stackwallet.com:18081/get_info
 # https://monero.stackwallet.com:18081/json_rpc
