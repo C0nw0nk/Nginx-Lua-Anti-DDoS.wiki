@@ -1,5 +1,8 @@
 To use this script with MySQL, MariaDB or a NON blocking database is very easy / simple.
 
+<details>
+<summary>Spoiler : rewrite_by_lua works with New Nginx Lua versions ONLY</summary>
+
 ```lua
 #http block
 # you do not need the following line if you are using
@@ -71,6 +74,17 @@ server {
 
 } #end server block
 ```
+
+</details>
+
+<details>
+<summary>Spoiler : set_by_lua works with All Old and New Nginx Lua versions</summary>
+
+```lua
+
+```
+
+</details>
 
 Well done you are on your way to building your very own CDN just like Cloudflare.
 
