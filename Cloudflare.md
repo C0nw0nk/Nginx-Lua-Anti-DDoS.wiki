@@ -7,7 +7,7 @@ By default the following setting is `"auto"` so you should not have to change it
 Make sure the following line : https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L531
 
 Is set as this : 
-```
+```lua
 localized.remote_addr = "auto"
 ```
 
@@ -25,7 +25,7 @@ If you use page rules to Cache pages of your site make sure this setting `locali
 
 https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L548
 
-```
+```lua
 --[[
 The type of javascript based pingback authentication method to use if it should be GET or POST or can switch between both making it as dynamic as possible.
 1 = GET
