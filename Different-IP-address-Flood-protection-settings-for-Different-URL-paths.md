@@ -2,7 +2,7 @@ You need to add memory zones to your `nginx.conf` like the example here then the
 
 So each URL you specify will use different flood protection settings.
 
-```
+```lua
 #Default shared memory zones
 lua_shared_dict antiddos 70m; #Anti-DDoS shared memory zone to track requests per each unique user
 lua_shared_dict antiddos_blocked 70m; #Anti-DDoS shared memory where blocked users are put
@@ -28,7 +28,7 @@ lua_shared_dict jspuzzle_tracker_path_testing 70m; #Anti-DDoS shared memory zone
 
 ALWAYS Put custom paths at the TOP of the Lua table leaving The all regex match `".*"` as the last occurance the reason for this is the way the script checks URL paths if it does not match the first it will move to the next and obviously the last occurance is `".*"` matching any.
 
-```
+```lua
 localized.anti_ddos_table = {
 	{
 		"%/testing", --/testing
