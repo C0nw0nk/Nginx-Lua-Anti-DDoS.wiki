@@ -216,7 +216,6 @@ server {
 			]]
 			return load(localized_global,"=localized_global_rediscache1")() --loadstring to run lua code from our set ngx variable
 
-
 		'; #end set_by_lua tag
 
 	} #end location block
