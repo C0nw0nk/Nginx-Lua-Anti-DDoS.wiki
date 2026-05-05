@@ -8,6 +8,7 @@ This example is to show how like with the MySQL Database usage you can cache res
 lua_shared_dict SqlQueries 10m;
 # you do not need the following line if you are using
 # the ngx_openresty bundle:
+# https://github.com/openresty/lua-resty-mysql
 lua_package_path "./conf/lua/lua-resty-mysql/lib/?.lua;;";
 
 lua_shared_dict antiddos 70m; #Anti-DDoS shared memory zone to track requests per each unique user
