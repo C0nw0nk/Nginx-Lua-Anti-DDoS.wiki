@@ -53,7 +53,7 @@ server {
 
 				localized_global = {} --define global var that script can read
 
-				ok, err = red:set("secret", " enigma") --res is a global var so cache can work
+				local ok, err = red:set("secret", " enigma")
 				if not ok then
 					--ngx.say("failed to set secret key: ", err)
 					return
@@ -61,7 +61,7 @@ server {
 
 				--ngx.say("set result: ", ok)
 
-				res, err = red:get("secret")
+				res, err = red:get("secret") --res is a global var so cache can work
 				if not res then
 					--ngx.say("failed to get secret: ", err)
 					return
