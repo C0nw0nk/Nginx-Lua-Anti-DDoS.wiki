@@ -2,7 +2,7 @@ The script does a good job at protecting against Slowloris / SlowHTTP based atta
 
 https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L199
 
-```
+```lua
 --[[
 Shared memory cache
 
@@ -222,6 +222,6 @@ https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challen
 If you try to attack via `curl -H "Range: bytes=0-5,5-10,10-15,15-30,30-35" http://localhost/video.mp4 --output "C:\Videos" -H "User-Agent: testagent"`
 
 Launching loads of small byte ranges this script will let you block those.
-```
+```lua
 10, --Limit occurances block requests with to many 0-5,5-10,10-15,15-30,30-35 multipart/byteranges set to empty string "", to allow any amount
 ```
