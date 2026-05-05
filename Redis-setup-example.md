@@ -49,7 +49,7 @@ server {
 
 			--ngx.say("set result: ", ok)
 
-			res, err = red:get("secret") --res is a global var so cache can work
+			local res, err = red:get("secret")
 			if not res then
 				--ngx.say("failed to get secret: ", err)
 				return
