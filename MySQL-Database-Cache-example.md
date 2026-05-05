@@ -7,65 +7,79 @@ This example is to show how like with the MySQL Database usage you can cache res
 #Initialize a shared Lua cache for SQL queries
 lua_shared_dict SqlQueries 10m;
 
-rewrite_by_lua_block {
+lua_shared_dict antiddos 70m; #Anti-DDoS shared memory zone to track requests per each unique user
+lua_shared_dict antiddos_blocked 70m; #Anti-DDoS shared memory where blocked users are put
+lua_shared_dict ddos_counter 10m; #Anti-DDoS shared memory zone to track total number of blocked users
+lua_shared_dict jspuzzle_tracker 70m; #Anti-DDoS shared memory zone monitors each unique ip and number of times they stack up failing to solve the puzzle
+access_by_lua_file conf/lua/anti_ddos_challenge.lua;
 
-local Query = ngx.shared.SqlQueries
-if not result then
-result = nil
-end
-local QResult = Query:get(result) -- disable this line disables the cache
-if not QResult then
-		
-    local mysql = require "resty.mysql";
-    local db, err = mysql:new()
+server {
 
-    db:set_timeout(1000) -- 1 second
+	location /test {
 
-    local ok, err, errcode, sqlstate = db:connect{
-        host = "127.0.0.1",
-        port = 3306,
-        database = "my_db",
-        user = "my_user",
-        password = "my_pwd",
-        --pool = "my_connection_pool", --only needed if you use pools
-    }
+		rewrite_by_lua_block {
 
-    if not ok then
-        ngx.say("Connection to MySQL failed: ", err)
-        return
-    end
+			local Query = ngx.shared.SqlQueries
+			if not result then
+				result = nil
+			end
+			local QResult = Query:get(result) -- disable this line disables the cache
+			if not QResult then
 
-    localized_global = {} --define global var that script can read
+				local mysql = require "resty.mysql";
+				local db, err = mysql:new()
 
-    result, err, errcode, sqlstate = db:query("select ...") --result is a global var so cache can work
-    if not result then
-        ngx.say("MySQL error: ", err, ".")
-            return
-    else
-        --result found do something
-        localized_global.secret = result --nginx will now set secret key via MySQL database
-    end
+				db:set_timeout(1000) -- 1 second
 
-    -- put it into the connection pool of size 100,
-    -- with 10 seconds max idle timeout
-    local ok, err = db:set_keepalive(10000, 100)
-    if not ok then
-        --ngx.say("failed to set keepalive: ", err)
-        db:close()
-        return
-    end
+				local ok, err, errcode, sqlstate = db:connect{
+					host = "127.0.0.1",
+					port = 3306,
+					database = "my_db",
+					user = "my_user",
+					password = "my_pwd",
+					--pool = "my_connection_pool", --only needed if you use pools
+				}
 
-    -- or just close the connection right away:
-    -- local ok, err = db:close()
-    -- if not ok then
-    --     ngx.say("failed to close: ", err)
-    --     return
-    -- end
+				if not ok then
+					--ngx.say("Connection to MySQL failed: ", err)
+					return
+				end
 
-else
-	localized_global = {} --define global var that script can read
-	localized_global.secret = QResult --nginx will now set secret key via Cached MySQL database result
-end
+				localized_global = {} --define global var that script can read
 
-}
+				result, err, errcode, sqlstate = db:query("select ...") --result is a global var so cache can work
+				if not result then
+					ngx.say("MySQL error: ", err, ".")
+					return
+				else
+					--result found do something
+					localized_global.secret = result --nginx will now set secret key via MySQL database
+				end
+
+				-- put it into the connection pool of size 100,
+				-- with 10 seconds max idle timeout
+				local ok, err = db:set_keepalive(10000, 100)
+				if not ok then
+					--ngx.say("failed to set keepalive: ", err)
+					db:close()
+					return
+				end
+
+				--or just close the connection right away:
+				--local ok, err = db:close()
+				--if not ok then
+				--	ngx.say("failed to close: ", err)
+				--	return
+				--end
+
+			else
+				localized_global = {} --define global var that script can read
+				localized_global.secret = QResult --nginx will now set secret key via Cached MySQL database result
+			end
+
+		} #end rewrite_by_lua_block
+
+	} #end location block
+
+} #end server block
 ```
