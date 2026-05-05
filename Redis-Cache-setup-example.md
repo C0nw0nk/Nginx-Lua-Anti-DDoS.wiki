@@ -27,6 +27,9 @@ server {
 		# need to specify the resolver to resolve the hostname
 		resolver 8.8.8.8;
 
+		#open rewrite by lua tag
+		# for large configurations use
+		#rewrite_by_lua_file custom_settings.lua #you can make your configurations as big as you like without hitting limits
 		rewrite_by_lua_block {
 
 			local Query = ngx.shared.RedisQueries
