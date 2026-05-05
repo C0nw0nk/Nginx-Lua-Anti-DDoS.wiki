@@ -1,76 +1,90 @@
 To use this script with Redis is very simple / easy.
 
 ```lua
-    # you do not need the following line if you are using
-    # the OpenResty bundle:
-    lua_package_path "/path/to/lua-resty-redis/lib/?.lua;;";
+#http block
+# you do not need the following line if you are using
+# the OpenResty bundle:
+# https://github.com/openresty/lua-resty-redis
+lua_package_path "./conf/lua/lua-resty-redis/lib/?.lua;;";
 
-    server {
-        location /test {
-            # need to specify the resolver to resolve the hostname
-            resolver 8.8.8.8;
+lua_shared_dict antiddos 70m; #Anti-DDoS shared memory zone to track requests per each unique user
+lua_shared_dict antiddos_blocked 70m; #Anti-DDoS shared memory where blocked users are put
+lua_shared_dict ddos_counter 10m; #Anti-DDoS shared memory zone to track total number of blocked users
+lua_shared_dict jspuzzle_tracker 70m; #Anti-DDoS shared memory zone monitors each unique ip and number of times they stack up failing to solve the puzzle
+access_by_lua_file conf/lua/anti_ddos_challenge.lua;
 
-            rewrite_by_lua_block {
-                local redis = require "resty.redis"
-                local red = redis:new()
+server {
 
-                red:set_timeouts(1000, 1000, 1000) -- 1 sec
+	location /test {
 
-                -- or connect to a unix domain socket file listened
-                -- by a redis server:
-                --     local ok, err = red:connect("unix:/path/to/redis.sock")
+		# need to specify the resolver to resolve the hostname
+		resolver 8.8.8.8;
 
-                -- connect via ip address directly
-                local ok, err = red:connect("127.0.0.1", 6379)
+		rewrite_by_lua_block {
 
-                if not ok then
-                    ngx.say("failed to connect: ", err)
-                    return
-                end
+			local redis = require "resty.redis"
+			local red = redis:new()
 
-				localized_global = {} --define global var that script can read
+			red:set_timeouts(1000, 1000, 1000) -- 1 sec
 
-                ok, err = red:set("secret", " enigma")
-                if not ok then
-                    ngx.say("failed to set secret key: ", err)
-                    return
-                end
+			--or connect to a unix domain socket file listened
+			--by a redis server:
+			--local ok, err = red:connect("unix:/path/to/redis.sock")
 
-                --ngx.say("set result: ", ok)
+			-- connect via ip address directly
+			local ok, err = red:connect("127.0.0.1", 6379)
 
-                local res, err = red:get("secret")
-                if not res then
-                    ngx.say("failed to get dog: ", err)
-                    return
-				else
-					--result found do something
-					localized_global.secret = res --nginx will now set secret key via Redis Database
-                end
+			if not ok then
+				--ngx.say("failed to connect: ", err)
+				return
+			end
 
-                if res == ngx.null then
-                    ngx.say("dog not found.")
-                    return
-                end
+			localized_global = {} --define global var that script can read
 
-                --ngx.say("secret key: ", res)
+			local ok, err = red:set("secret", " enigma")
+			if not ok then
+				--ngx.say("failed to set secret key: ", err)
+				return
+			end
 
-                -- put it into the connection pool of size 100,
-                -- with 10 seconds max idle time
-                local ok, err = red:set_keepalive(10000, 100)
-                if not ok then
-                    ngx.say("failed to set keepalive: ", err)
-                    return
-                end
+			--ngx.say("set result: ", ok)
 
-                -- or just close the connection right away:
-                -- local ok, err = red:close()
-                -- if not ok then
-                --     ngx.say("failed to close: ", err)
-                --     return
-                -- end
-            }
-        }
-    }
+			res, err = red:get("secret") --res is a global var so cache can work
+			if not res then
+				--ngx.say("failed to get secret: ", err)
+				return
+			else
+				--result found do something
+				localized_global.secret = res --nginx will now set secret key via Redis Database
+			end
+
+			if res == ngx.null then
+				--ngx.say("secret not found.")
+				return
+			end
+
+			--ngx.say("secret key: ", res)
+
+			-- put it into the connection pool of size 100,
+			-- with 10 seconds max idle time
+			local ok, err = red:set_keepalive(10000, 100)
+			if not ok then
+				--ngx.say("failed to set keepalive: ", err)
+				return
+			end
+
+			--or just close the connection right away:
+			--local ok, err = red:close()
+			--if not ok then
+			--	ngx.say("failed to close: ", err)
+			--	return
+			--end
+
+		} #end rewrite_by_lua_block
+
+	} #end location block
+
+} #end server block
 ```
 
 Well done you are on your way to building your very own CDN just like Cloudflare.
