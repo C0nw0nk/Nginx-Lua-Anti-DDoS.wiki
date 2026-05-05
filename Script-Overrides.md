@@ -4,7 +4,7 @@ The ability for script settings to be controlled from nginx configuration file `
 
 ### Example: nginx.conf inside the http block
 
-```
+```lua
 http {
 
 #shared memory addresses in http block
@@ -34,7 +34,7 @@ localized_global.credits = 2 --disable ddos credits
 
 I want each website or server address to use its own settings ? Heres how.
 
-```
+```lua
 http {
 
 #shared memory addresses in http block
