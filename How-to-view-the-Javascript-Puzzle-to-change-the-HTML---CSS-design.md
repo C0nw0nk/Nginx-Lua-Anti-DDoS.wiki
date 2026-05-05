@@ -4,7 +4,7 @@ There a different methods you can do this just choose one suited to your needs i
 
 Using nginx configuration inside your http block you can use `init_by_lua`
 
-```
+```lua
 http {
 
 # Override Anti-DDoS script settings with our own
@@ -35,7 +35,7 @@ https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challen
 
 You can access your site via `/testing` URL and make your changes to the design on the fly without impacting any other services.
 
-```
+```lua
 http {
 
 server {
@@ -76,7 +76,7 @@ Making changes / edits in the script directly.
 
 If you change the following setting to zero `0`
 
-```
+```lua
 --total number of ips active in the block list to trigger I am Under Attack Mode and turn the auth puzzle on automatically
 100, --if over 100 ip addresses are currently in the block list for flooding behaviour you are under attack
 ```
@@ -85,7 +85,7 @@ When you visit your site you will see the Javascript authentication puzzle.
 
 If you want to change the HTML design you can change this setting to a higher value then it will allow you to make changes to the design without the page refreshing on you.
 
-```
+```lua
 --[[
 Timer to refresh auth page
 Time is in seconds only.
@@ -97,7 +97,7 @@ Remember to remove any IP addresses you are using to view the auth puzzle from t
 
 https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L2141
 
-```
+```lua
 --Test clear the IP whitelists
 localized.proxy_header_table = nil
 localized.ip_whitelist = nil
