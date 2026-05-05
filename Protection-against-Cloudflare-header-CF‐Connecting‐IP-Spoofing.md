@@ -13,7 +13,7 @@ By checking the header against the whitelist of IP's allowed to use that header 
 
 https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L1448
 
-```
+```lua
 --[[
 Security feature to prevent spoofing on the Proxy headers CF-Connecting-IP or X-forwarded-for user-agent.
 For example a smart DDoS attack will send a fake CF-Connecting-IP header or X-Forwarded-For header in their request
