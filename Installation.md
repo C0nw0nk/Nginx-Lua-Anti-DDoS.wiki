@@ -12,7 +12,7 @@ Once installed into your `nginx/conf/` folder.
 
 Add this to your HTTP block or it can be in a server or location block depending where you want this script to run for individual locations the entire server or every single website on the server.
 
-```
+```lua
 lua_shared_dict antiddos 70m; #Anti-DDoS shared memory zone to track requests per each unique user
 lua_shared_dict antiddos_blocked 70m; #Anti-DDoS shared memory where blocked users are put
 lua_shared_dict ddos_counter 10m; #Anti-DDoS shared memory zone to track total number of blocked users
@@ -26,7 +26,7 @@ This will run for all websites on the nginx server
 
 **I highly recommend you installing it here over other locations and using the settings and options i put inside the script to control the locations it runs on etc.**
 
-```
+```lua
 http {
 #nginx config settings etc
 lua_shared_dict antiddos 70m; #Anti-DDoS shared memory zone to track requests per each unique user
@@ -42,7 +42,7 @@ access_by_lua_file conf/lua/anti_ddos_challenge.lua;
 
 This will make it run for this website only
 
-```
+```lua
 server {
 #nginx config settings etc
 lua_shared_dict antiddos 70m; #Anti-DDoS shared memory zone to track requests per each unique user
@@ -58,7 +58,7 @@ access_by_lua_file conf/lua/anti_ddos_challenge.lua;
 
 This will run in this location block only
 
-```
+```lua
 location / {
 #nginx config settings etc
 lua_shared_dict antiddos 70m; #Anti-DDoS shared memory zone to track requests per each unique user
