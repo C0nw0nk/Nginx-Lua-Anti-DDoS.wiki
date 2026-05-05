@@ -107,3 +107,14 @@ server {
 ```
 
 </details>
+
+</details>
+
+<details>
+<summary>Spoiler : set_by_lua works with All Old and New Nginx Lua versions</summary>
+
+```lua
+
+```
+
+</details>
