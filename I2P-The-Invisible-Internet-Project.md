@@ -10,7 +10,7 @@ By Default the script can detect and set what it needs to grant i2p users access
 
 You should leave the following line at its default setting : https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L531
  
-```
+```lua
 localized.remote_addr = "auto"
 ```
 
@@ -19,7 +19,7 @@ But If you want to run this script for i2p services only and if you don't trust 
 Modify the following line : https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L531
 
 To this : 
-```
+```lua
 localized.remote_addr = "tor"
 ```
 
