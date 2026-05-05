@@ -2,7 +2,7 @@ To disable the script inside location blocks or server blocks for specific urls 
 
 These locations you apply this to will have no protection from the script.
 
-```
+```lua
 location = /testing {
 
 access_by_lua 'return'; #disable anti-ddos script on this location
