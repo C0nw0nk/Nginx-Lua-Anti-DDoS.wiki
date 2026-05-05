@@ -4,6 +4,7 @@ To use this script with MySQL, MariaDB or a NON blocking database is very easy /
 #http block
 # you do not need the following line if you are using
 # the ngx_openresty bundle:
+# https://github.com/openresty/lua-resty-mysql
 lua_package_path "./conf/lua/lua-resty-mysql/lib/?.lua;;";
 
 lua_shared_dict antiddos 70m; #Anti-DDoS shared memory zone to track requests per each unique user
