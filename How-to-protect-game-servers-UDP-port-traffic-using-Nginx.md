@@ -3,7 +3,7 @@ You can use Nginx to protect UDP traffic from DDoS attacks its not just for web 
 Here is a example of how you can protect game servers that run on UDP ports using Nginx to prevent DDoS attacks it can be Minecraft, Counter Strike, Team fortress PUBG etc.
 
 ### Nginx.conf
-```
+```lua
 stream {
     # Memory Zone to Limit concurrent connections per IP
     limit_conn_zone $binary_remote_addr zone=udp_addr:100m;
