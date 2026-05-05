@@ -20,6 +20,9 @@ server {
 
 	location /test {
 
+		#open rewrite by lua tag
+		# for large configurations use
+		#rewrite_by_lua_file custom_settings.lua #you can make your configurations as big as you like without hitting limits
 		rewrite_by_lua_block {
 
 			local mysql = require "resty.mysql";
