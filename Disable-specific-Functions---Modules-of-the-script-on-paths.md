@@ -7,7 +7,7 @@ The reason I recommend using `rewrite_by_lua method` over `set_by_lua method` if
 <details>
 <summary>Spoiler : rewrite_by_lua works with New Nginx Lua versions ONLY</summary>
 
-```
+```lua
 location = /testing {
 
 #open rewrite by lua tag
@@ -57,7 +57,7 @@ localized_global.WAF_Header_Request_table = nil --disable WAF Header checks
 <details>
 <summary>Spoiler : set_by_lua works with All Old and New Nginx Lua versions</summary>
 
-```
+```lua
 location = /testing {
 
 #open set by lua tag
