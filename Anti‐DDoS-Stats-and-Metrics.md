@@ -4,42 +4,53 @@ Create a location in your nginx config `nginx.conf`
 
 You can access it via `http://[::1]/ddos_stats` or `http://localhost/ddos_stats`
 ```lua
+#http block
 # you do not need the following line if you are using
 # the ngx_openresty bundle:
 # https://github.com/openresty/lua-cjson
 lua_package_path "./conf/lua/lua-cjson/lua/cjson/?.lua;;";
 
-location = /ddos_stats {
-	content_by_lua_block {
-		local metrics = ngx.shared.antiddos
-		local ddos_counter = ngx.shared.ddos_counter
+server {
 
-		local json = require "cjson"
-		local function get_metrics()
-			if not metrics then
-				return {error = "Metrics not available"}
-			end
-			if not ddos_counter then
-				return {error = "Metrics not available"}
-			end
-			
-			local json_table = {}
-			for key, value in next, metrics:get_keys(0) do
-				json_table[#json_table+1] = "ip - " .. value .. " - request count " .. metrics:get(value)
-			end
-			
-			return {
-				requests_blocked = ddos_counter:get("blocked_ip") or 0,
-				current_timestamp = ngx.time(),
-				total_requests_per_user = json_table,
-				concurrent_users = #metrics:get_keys(0) or 0,
-			}
-		end
+	location = /ddos_stats {
 
-		ngx.header.content_type = "application/json"
-		ngx.status = 200
-		ngx.say(json.encode(get_metrics()))
-		ngx.exit(200)
-	}
-}
+		#open content by lua tag
+		# for large configurations use
+		#content_by_lua_file custom_content.lua #you can make your configurations as big as you like without hitting limits
+		content_by_lua_block {
+			local metrics = ngx.shared.antiddos
+			local ddos_counter = ngx.shared.ddos_counter
+
+			local json = require "cjson"
+			local function get_metrics()
+				if not metrics then
+					return {error = "Metrics not available"}
+				end
+				if not ddos_counter then
+					return {error = "Metrics not available"}
+				end
+
+				local json_table = {}
+				for key, value in next, metrics:get_keys(0) do
+					json_table[#json_table+1] = "ip - " .. value .. " - request count " .. metrics:get(value)
+				end
+			
+				return {
+					requests_blocked = ddos_counter:get("blocked_ip") or 0,
+					current_timestamp = ngx.time(),
+					total_requests_per_user = json_table,
+					concurrent_users = #metrics:get_keys(0) or 0,
+				}
+			end
+
+			ngx.header.content_type = "application/json"
+			ngx.status = 200
+			ngx.say(json.encode(get_metrics()))
+			ngx.exit(200)
+
+		} #end content_by_lua_block
+	
+	} #end location block
+
+} #end server block
 ```
