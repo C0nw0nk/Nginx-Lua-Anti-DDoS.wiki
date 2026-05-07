@@ -4,6 +4,11 @@ Create a location in your nginx config `nginx.conf`
 
 You can access it via `http://[::1]/ddos_stats` or `http://localhost/ddos_stats`
 ```lua
+# you do not need the following line if you are using
+# the ngx_openresty bundle:
+# https://github.com/openresty/lua-cjson
+lua_package_path "./conf/lua/lua-cjson/lua/cjson/?.lua;;";
+
 location = /ddos_stats {
 	content_by_lua_block {
 		local metrics = ngx.shared.antiddos
