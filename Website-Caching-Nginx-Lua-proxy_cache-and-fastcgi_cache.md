@@ -13,7 +13,7 @@ lua_shared_dict mp4_cache 300m; #video mp4 cache
 }
 ```
 
-If for any reason you need to display cookies on Cache Status HIT pages change this setting.
+If for any reason you need to display cookies on Cache Status HIT pages change this setting to `0` That will have the `set-cookie` header displayed on all Cache Status HIT pages for that URL / path.
 ```lua
 1, --if serving from cache or updating cache page remove cookie headers (for dynamic sites you should do this to stay as guest only cookie headers will be sent on bypass pages)
 ```
