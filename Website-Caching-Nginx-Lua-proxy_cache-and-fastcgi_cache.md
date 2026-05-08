@@ -13,10 +13,9 @@ lua_shared_dict mp4_cache 300m; #video mp4 cache
 }
 ```
 
-Make sure to remove `set-cookie` header via this table the result of keeping `set-cookie` on a cached output that all logged out / guest users would receive is if someone uses that cookie to login then everyone who is a guest could become logged in on their account its just common sense so make sure to remove that header via the table provided.
+If for any reason you need to display cookies on Cache Status HIT pages change this setting.
 ```lua
-{"content-type","content-range","content-length","etag","last-modified",} --headers you can use this to specify what headers you want to keep on your cache HIT/UPDATING output
---removed "set-cookie",},
+1, --if serving from cache or updating cache page remove cookie headers (for dynamic sites you should do this to stay as guest only cookie headers will be sent on bypass pages)
 ```
 
 <details>
