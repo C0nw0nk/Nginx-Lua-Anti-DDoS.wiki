@@ -22,6 +22,8 @@ Welcome to the Lua Anti-DDoS wiki!
 
 - [x] [Redis setup example](https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/wiki/Redis-setup-example)
 
+- [x] [Memcached setup example](https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/wiki/Memcached-setup-example)
+
 ## Cloudflare
 
 - [x] [Setup / usage for your server behind Cloudflares proxy service](cloudflare)
