@@ -15,7 +15,9 @@ location = /testing {
 #rewrite_by_lua_file custom_settings.lua #you can make your configurations as big as you like without hitting limits
 rewrite_by_lua '
 
+if localized_global == nil then --if global not exists
 localized_global = {} --define global var that script can read
+end
 localized_global.anti_ddos_table = nil --disable anti-ddos flood checks
 localized_global.credits = 2 --disable ddos credits
 
@@ -30,7 +32,9 @@ location /path/testing {
 #rewrite_by_lua_file custom_settings.lua #you can make your configurations as big as you like without hitting limits
 rewrite_by_lua '
 
+if localized_global == nil then --if global not exists
 localized_global = {} --define global var that script can read
+end
 localized_global.anti_ddos_table = nil --disable anti-ddos flood checks
 localized_global.credits = 2 --disable ddos credits
 localized_global.content_cache = nil --disable content caching
@@ -66,7 +70,10 @@ location = /testing {
 set_by_lua $localized_global '
 
 local load = load
-local localized_global = [[localized_global = {} --define global var that script can read
+local localized_global = [[
+if localized_global == nil then --if global not exists
+localized_global = {} --define global var that script can read
+end
 localized_global.anti_ddos_table = nil --disable anti-ddos flood checks
 localized_global.credits = 2 --disable ddos credits
 ]]
@@ -84,7 +91,10 @@ location /path/testing {
 set_by_lua $localized_global '
 
 local load = load
-local localized_global = [[localized_global = {} --define global var that script can read
+local localized_global = [[
+if localized_global == nil then --if global not exists
+localized_global = {} --define global var that script can read
+end
 localized_global.anti_ddos_table = nil --disable anti-ddos flood checks
 localized_global.credits = 2 --disable ddos credits
 localized_global.content_cache = nil --disable content caching
