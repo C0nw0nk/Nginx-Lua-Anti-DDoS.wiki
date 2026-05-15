@@ -55,7 +55,9 @@ server {
 					return
 				end
 
-				localized_global = {} --define global var that script can read
+				if localized_global == nil then --if global not exists
+					localized_global = {} --define global var that script can read
+				end
 
 				result, err, errcode, sqlstate = db:query("select ...") --result is a global var so cache can work
 				if not result then
@@ -152,7 +154,9 @@ server {
 					return
 				end
 
-				localized_global = {} --define global var that script can read
+				if localized_global == nil then --if global not exists
+					localized_global = {} --define global var that script can read
+				end
 
 				result, err, errcode, sqlstate = db:query("select ...") --result is a global var so cache can work
 				if not result then
