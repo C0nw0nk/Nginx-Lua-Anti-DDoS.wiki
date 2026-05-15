@@ -56,7 +56,9 @@ server {
 					return
 				end
 
-				localized_global = {} --define global var that script can read
+				if localized_global == nil then --if global not exists
+					localized_global = {} --define global var that script can read
+				end
 
 				local ok, err = red:set("secret", " enigma")
 				if not ok then
@@ -170,7 +172,9 @@ server {
 					return
 				end
 
-				localized_global = {} --define global var that script can read
+				if localized_global == nil then --if global not exists
+					localized_global = {} --define global var that script can read
+				end
 
 				local ok, err = red:set("secret", " enigma")
 				if not ok then
