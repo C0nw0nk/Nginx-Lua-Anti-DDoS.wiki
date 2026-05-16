@@ -24,6 +24,8 @@ Welcome to the Lua Anti-DDoS wiki!
 
 - [x] [Memcached setup example](https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/wiki/Memcached-setup-example)
 
+- [x] [lrucache setup example](https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/wiki/lrucache-setup-example)
+
 ## Cloudflare
 
 - [x] [Setup / usage for your server behind Cloudflares proxy service](cloudflare)
