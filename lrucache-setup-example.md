@@ -1,6 +1,6 @@
 
 ```
-
+http {
 #http block
 # you do not need the following line if you are using
 # the OpenResty bundle:
@@ -27,4 +27,5 @@ server {
 
 } #end server block
 
+} #end http block
 ```
