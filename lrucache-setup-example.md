@@ -18,8 +18,9 @@ init_by_lua_block {
 inside script where you would use `ngx.shared.dict` like `localized.ngx.shared.html_cache`
 you can instead use `localized_global.lrucache` and you are using lrucache :)
 ]]
-
 }
+
+access_by_lua_file anti_ddos_challenge.lua;
 
 server {
 
