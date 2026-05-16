@@ -12,7 +12,8 @@ init_by_lua_block {
 		localized_global = {} --define global var that script can read
 	end
 	local libcached = require "resty.lrucache"
-	localized_global.lrucache = libcached.new(100)
+	--local libcached = require "resty.lrucache.pureffi" --alternative option
+	localized_global.lrucache = libcached.new(100) --The `100` argument specifies the maximal number of items this cache can hold.
 
 --[[ usage
 inside script where you would use `ngx.shared.dict` like `localized.ngx.shared.html_cache`
