@@ -1,5 +1,5 @@
 
-```
+```lua
 http {
 #http block
 # you do not need the following line if you are using
