@@ -3,6 +3,7 @@ The script will work without the need for any external libraries but i did build
 To use the resty http library all you need to do is edit your nginx config to include this in your http block `http {`
 
 ```lua
+# Updated and maintained Library https://github.com/api7/lua-resty-http
 lua_package_path "./conf/lua/lua-resty-http-master/lib/?.lua;;";
 ```
 
