@@ -7,7 +7,7 @@ To use the resty redis cluster library all you need to do is edit your nginx con
 lua_package_path "./conf/lua/lua-resty-redis-cluster/lib/resty/?.lua;;";
 ```
 
-Then you can change your config to work with Resty Redis Cluster like so.
+Then you can change your config to work with Resty Redis Cluster like so. Set all vars to `nil` the 12th var is the Options table what is used for connecting to rediscluster servers.
 
 ```lua
 localized.remote_servers_table = {
