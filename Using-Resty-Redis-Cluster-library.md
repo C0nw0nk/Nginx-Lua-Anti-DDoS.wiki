@@ -37,7 +37,7 @@ localized.remote_servers_table = {
     keepalive_cons = 1000,                  --redis connection pool size
     connect_timeout = 1000,              --timeout while connecting
     max_redirection = 5,                    --maximum retry attempts for redirection
-    max_connection_attempts = 1             --maximum retry attempts for connection
+    max_connection_attempts = 1,             --maximum retry attempts for connection
 }
 ```
 
