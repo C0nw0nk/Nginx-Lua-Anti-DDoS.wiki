@@ -6,10 +6,30 @@ For those wanting to go a step further and really lock down their Nginx here is 
 
 This setting is for the maximum number of headers a client web browser can send to your server in a single request.
 
-You can put this in your http or server block.
+You can put this in your `http {` or `server {` block.
 
 ```lua
-max_headers 1000;
+http {
+#Inside your HTTP block
+
+max_headers 500;
+}
+```
+
+# Maximum number of byte ranges
+
+Limit requests with to many 0-5,5-10,10-15,15-30,30-35 multipart/byteranges
+
+`curl -H "Range: bytes=0-5,5-10,10-15,15-30,30-35" http://localhost/video.mp4`
+
+You can put this in your `http {` or `server {` block.
+
+```lua
+http {
+#Inside your HTTP block
+
+max_ranges 10;
+}
 ```
 
 # Workers and Connections
