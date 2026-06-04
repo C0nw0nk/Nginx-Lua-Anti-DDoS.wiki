@@ -121,9 +121,13 @@ If you have allot of websites and subdomains you should use these values the def
 http {
 #Inside your HTTP block
 server_names_hash_bucket_size 128; #the name of website like subdomain.domain.co.uk
-map_hash_bucket_size 64; #map variables if you use map directives
-types_hash_bucket_size 64;
-variables_hash_bucket_size 64;
+server_names_hash_max_size 1024;
+map_hash_bucket_size 128; #map variables if you use map directives
+map_hash_max_size 2048;
+types_hash_bucket_size 128;
+types_hash_max_size 1024;
+variables_hash_bucket_size 128;
+variables_hash_max_size 1024;
 }
 ```
 
