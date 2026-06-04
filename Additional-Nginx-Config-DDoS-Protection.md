@@ -122,6 +122,8 @@ http {
 #Inside your HTTP block
 server_names_hash_bucket_size 128; #the name of website like subdomain.domain.co.uk
 map_hash_bucket_size 64; #map variables if you use map directives
+types_hash_bucket_size 64;
+variables_hash_bucket_size 64;
 }
 ```
 
