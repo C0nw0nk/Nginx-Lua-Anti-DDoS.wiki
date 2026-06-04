@@ -2,6 +2,16 @@ The script will do a very good job at protecting/hardening your Nginx server fro
 
 For those wanting to go a step further and really lock down their Nginx here is some nginx config values you should definetly apply.
 
+# Maximum number of headers
+
+This setting is for the maximum number of headers a client web browser can send to your server in a single request.
+
+You can put this in your http or server block.
+
+```lua
+max_headers 1000;
+```
+
 # Workers and Connections
 
 ```lua
