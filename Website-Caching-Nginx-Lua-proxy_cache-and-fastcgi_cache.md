@@ -1,6 +1,6 @@
 I built in a way to allow you to cache webpages to improve your sites performance and speed what will also help search engines see your site speed is fast.
 
-https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L429
+https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L433
 
 You can bypass the cache depending on cookies or urls and to cache content if bigger than or smaller than a certain size there are many features.
 
@@ -16,23 +16,35 @@ lua_shared_dict mp4_cache 300m; #video mp4 cache
 If you are not using memory based caching you can adjust the following settings to use `redis`, `memcached` etc.
 
 ```lua
-	{
-		1, --storage server for cache redis = 1 memcached = 2 lrucache = 3 ngx.shared.dict = 4
-		"127.0.0.1", --ipaddress or "unix:/path/to/unix.sock" if using socket set port to nil
-		6379, --port memcached 11211 redis 6379
-		nil,--1000, --connect_timeout 1 second
-		nil,--1000, --send_timeout 1 second
-		nil,--1000, --read_timeout 1 second
-		nil,--10000, --keepalive max_idle_timeout 10 seconds
-		nil,--100, --keepalive pool_size
-		nil,--"user", --auth_user
-		nil,--"pass", --auth_pass
-		nil,--{--11th table fallback incase server offline or goes down
-		--	{2,"127.0.0.2",11211,}, --memcache
-		--	{3, localized_global.lrucache,}, --lru cache https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/wiki/lrucache-setup-example
-		--	{4, localized.ngx.shared.html_cache,}, --shared.dict
-		--},
-	},
+localized.remote_servers_table = {
+	1, --storage server for cache redis = 1 memcached = 2 lrucache = 3 ngx.shared.dict = 4 resty.redis.fast = 5 resty.redis.cluster.fast = 6 resty.memcached.fast = 7 rediscluster = 8 Rediscluster example https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/wiki/Using-Resty-Redis-Cluster-library
+	"127.0.0.1", --ipaddress or "unix:/path/to/unix.sock" if using socket set port to nil
+	6379, --port memcached 11211 redis 6379
+	nil,--1000, --connect_timeout 1 second
+	nil,--1000, --send_timeout 1 second
+	nil,--1000, --read_timeout 1 second
+	nil,--10000, --keepalive max_idle_timeout 10 seconds
+	nil,--100, --keepalive pool_size
+	nil,--"user", --auth_user
+	nil,--"pass", --auth_pass
+	nil,--{--11th table fallback incase server offline or goes down
+	--	{2,"127.0.0.2",11211,nil,nil,nil,nil,nil,nil,nil,nil,{pool="name_of_pool",pool_size=1024,}, }, --memcache
+	--	{3, localized_global.lrucache,}, --lru cache https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/wiki/lrucache-setup-example
+	--	{4, localized.ngx.shared.antiddos,}, --shared.dict
+	--},
+	nil,--{--12th table for connection options :connect(host, port, options_table?)
+	--	pool = "name_of_pool",
+	--	pool_size = 1024, --Specifies the max size of the connection pool
+	--	cluster = "cluster", --https://doc.openresty.com/en/xray/priv-libs/lua-resty-redis-cluster-fast/#connect
+	--	other_nodes = {
+	--		{"127.0.0.1",6380},
+	--		{"127.0.0.1",6381},
+	--		{"127.0.0.1",6382},
+	--	},
+	--	no_slaves = true,
+	--},
+	nil,--13th close_connection handling setting this to 1 will close connections after use, to use this instead of keepalive max_idle_timeout and pool_size above set the above to nil, having both above and this value as nil resty library will resort to default connection handling behaviour
+}
 ```
 
 If for any reason you need to display cookies on Cache Status HIT pages change this setting to `0` That will have the `set-cookie` header displayed on all Cache Status HIT pages for that URL / path.
