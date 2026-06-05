@@ -8,7 +8,7 @@ Because i2p `.i2p` services have dynamic IP addresses we can't rely on the user 
 
 By Default the script can detect and set what it needs to grant i2p users access without you needing to do anything so you should not need to change anything. [As can be seen Here](https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L1943)
 
-You should leave the following line at its default setting : https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L589
+You should leave the following line at its default setting : https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L593
  
 ```lua
 localized.remote_addr = "auto"
@@ -16,7 +16,7 @@ localized.remote_addr = "auto"
 
 But If you want to run this script for i2p services only and if you don't trust the automated nature of my script you can change it to the following setting.
 
-Modify the following line : https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L589
+Modify the following line : https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L593
 
 To this : 
 ```lua
