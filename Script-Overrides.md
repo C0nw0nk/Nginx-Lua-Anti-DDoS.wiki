@@ -1,6 +1,6 @@
 The ability for script settings to be controlled from nginx configuration file `nginx.conf` or vhosts useful for those who do not want to edit the script but can instead use their vhosts virtual hosts or nginx config files to change settings of the script.
 
-`init_by_lua` / `init_by_lua_block` have maximum size limits / lengths inside `nginx.conf` for large configurations use `init_by_lua_file` and use a .lua file where there are no limits to size.
+`init_by_lua` / `init_by_lua_block` have maximum size limits / lengths inside `nginx.conf` for large configurations use `init_by_lua_file` and use a `.lua` file where there are no limits to size.
 
 ### Example: nginx.conf inside the http block
 
