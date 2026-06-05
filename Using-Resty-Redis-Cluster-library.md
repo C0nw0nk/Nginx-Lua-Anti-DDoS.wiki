@@ -23,21 +23,23 @@ localized.remote_servers_table = {
 	nil,--"pass", --auth_pass
 	nil,--{}--11th table fallback incase server offline or goes down
 	{--12th table for connection options :connect(host, port, options_table?) Examples on usage here https://github.com/api7/lua-resty-redis-cluster#sample-usage
-    dict_name = "test_locks",               --shared dictionary name for locks
-    name = "testCluster",                   --rediscluster name
-    serv_list = {                           --redis cluster node list(host and port),
-        { ip = "127.0.0.1", port = 7001 },
-        { ip = "127.0.0.1", port = 7002 },
-        { ip = "127.0.0.1", port = 7003 },
-        { ip = "127.0.0.1", port = 7004 },
-        { ip = "127.0.0.1", port = 7005 },
-        { ip = "127.0.0.1", port = 7006 }
-    },
-    keepalive_timeout = 60000,              --redis connection pool idle timeout
-    keepalive_cons = 1000,                  --redis connection pool size
-    connect_timeout = 1000,              --timeout while connecting
-    max_redirection = 5,                    --maximum retry attempts for redirection
-    max_connection_attempts = 1,             --maximum retry attempts for connection
+		dict_name = "test_locks",               --shared dictionary name for locks
+		name = "testCluster",                   --rediscluster name
+		serv_list = {                           --redis cluster node list(host and port),
+			{ ip = "127.0.0.1", port = 7001 },
+			{ ip = "127.0.0.1", port = 7002 },
+			{ ip = "127.0.0.1", port = 7003 },
+			{ ip = "127.0.0.1", port = 7004 },
+			{ ip = "127.0.0.1", port = 7005 },
+			{ ip = "127.0.0.1", port = 7006 }
+		},
+		keepalive_timeout = 60000,              --redis connection pool idle timeout
+		keepalive_cons = 1000,                  --redis connection pool size
+		connect_timeout = 1000,              --timeout while connecting
+		max_redirection = 5,                    --maximum retry attempts for redirection
+		max_connection_attempts = 1,             --maximum retry attempts for connection
+	},
+	nil,--13th close_connection handling setting this to 1 will close connections after use, to use this instead of keepalive max_idle_timeout and pool_size above set the above to nil, having both above and this value as nil resty library will resort to default connection handling behaviour
 }
 ```
 
