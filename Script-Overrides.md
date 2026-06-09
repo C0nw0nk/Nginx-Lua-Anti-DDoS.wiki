@@ -66,8 +66,8 @@ localized_global = {} --define global var that script can read
 end
 localized_global.secret = " enigma" --nginx config now sets secret key and the script will use the secret key from here
 localized_global.credits = 2 --disable ddos credits
-localized_global.content_cache = nil --disable content caching
-localized_global.WAF_Header_Request_table = nil --disable WAF Header checks
+localized_global.content_cache = {} --disable content caching
+localized_global.WAF_Header_Request_table = {} --disable WAF Header checks
 ]]
 return load(localized_global,"=localized_global_settings")() --loadstring to run lua code from our set ngx variable
 
