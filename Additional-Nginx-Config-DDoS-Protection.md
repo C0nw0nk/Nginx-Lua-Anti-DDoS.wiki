@@ -154,3 +154,16 @@ http {
 server_tokens off;
 }
 ```
+
+# Turn off Lua socket errors
+
+This script already has error logging and handling in place.
+
+```lua
+http{
+#Inside your HTTP block
+#https://github.com/openresty/lua-nginx-module#lua_socket_log_errors
+
+lua_socket_log_errors off;
+}
+```
