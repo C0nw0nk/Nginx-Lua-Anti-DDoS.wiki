@@ -208,7 +208,7 @@ localized.anti_ddos_table = {
 		--Default is nil or "" to not do anything
 		nil,
 		--[[
-		{ --Compaitbility across multiple systems will auto detect if your running windows the script will choose the Windows CMD same for linux, MacOS etc that way you can use the same script via network share or across multiple platforms
+		{ --Compaitbility across multiple systems will auto detect if your running windows the script will choose the Windows CMD same for linux, MacOS etc that way you can use the same script via network share or across multiple platforms this is nonblocking becuase you can use https://github.com/openresty/lua-resty-shell#name
 			--Windows
 			"start cmd /c netsh advfirewall firewall add rule name=\"Block In "..localized.ngx_var_remote_addr.."\" protocol=any dir=in remoteip="..localized.ngx_var_remote_addr.." action=block",
 			--Linux
@@ -222,6 +222,19 @@ localized.anti_ddos_table = {
 		--Protection from excessive log writes when under attack
 		--This depends on the value in your Automatic I am Under Attack Mode setting by default its 100 ips if more than that logging stops i suggest leave at default
 		1, --0 will continue to log 1 disable writting to log file when under attack to prevent disk I/O usage denial of service
+
+		--https://nginx.org/en/docs/http/ngx_http_core_module.html#max_headers
+		500, --Maximum number of headers client allowed to send in request use nil to ignore
+		localized.ngx_HTTP_CLOSE, --close their connection
+		1, --1 to add ip to ban list 0 to just send response above close the connection
+
+		1000, --Maximum number of request uri arguments /?arg1=1&arg2=2 use nil to ignore
+		localized.ngx_HTTP_CLOSE, --close their connection
+		1, --1 to add ip to ban list 0 to just send response above close the connection
+
+		2000, --Maximum request uri length this will be url path excluding domain names /example/path?arg1=1&arg2=2 use nil to ignore
+		localized.ngx_HTTP_CLOSE, --close their connection
+		1, --1 to add ip to ban list 0 to just send response above close the connection
 
 	},
 
@@ -403,7 +416,7 @@ localized.anti_ddos_table = {
 		--Default is nil or "" to not do anything
 		nil,
 		--[[
-		{ --Compaitbility across multiple systems will auto detect if your running windows the script will choose the Windows CMD same for linux, MacOS etc that way you can use the same script via network share or across multiple platforms
+		{ --Compaitbility across multiple systems will auto detect if your running windows the script will choose the Windows CMD same for linux, MacOS etc that way you can use the same script via network share or across multiple platforms this is nonblocking becuase you can use https://github.com/openresty/lua-resty-shell#name
 			--Windows
 			"start cmd /c netsh advfirewall firewall add rule name=\"Block In "..localized.ngx_var_remote_addr.."\" protocol=any dir=in remoteip="..localized.ngx_var_remote_addr.." action=block",
 			--Linux
@@ -417,6 +430,19 @@ localized.anti_ddos_table = {
 		--Protection from excessive log writes when under attack
 		--This depends on the value in your Automatic I am Under Attack Mode setting by default its 100 ips if more than that logging stops i suggest leave at default
 		1, --0 will continue to log 1 disable writting to log file when under attack to prevent disk I/O usage denial of service
+
+		--https://nginx.org/en/docs/http/ngx_http_core_module.html#max_headers
+		500, --Maximum number of headers client allowed to send in request use nil to ignore
+		localized.ngx_HTTP_CLOSE, --close their connection
+		1, --1 to add ip to ban list 0 to just send response above close the connection
+
+		1000, --Maximum number of request uri arguments /?arg1=1&arg2=2 use nil to ignore
+		localized.ngx_HTTP_CLOSE, --close their connection
+		1, --1 to add ip to ban list 0 to just send response above close the connection
+
+		2000, --Maximum request uri length this will be url path excluding domain names /example/path?arg1=1&arg2=2 use nil to ignore
+		localized.ngx_HTTP_CLOSE, --close their connection
+		1, --1 to add ip to ban list 0 to just send response above close the connection
 
 	},
 
@@ -598,7 +624,7 @@ localized.anti_ddos_table = {
 		--Default is nil or "" to not do anything
 		nil,
 		--[[
-		{ --Compaitbility across multiple systems will auto detect if your running windows the script will choose the Windows CMD same for linux, MacOS etc that way you can use the same script via network share or across multiple platforms
+		{ --Compaitbility across multiple systems will auto detect if your running windows the script will choose the Windows CMD same for linux, MacOS etc that way you can use the same script via network share or across multiple platforms this is nonblocking becuase you can use https://github.com/openresty/lua-resty-shell#name
 			--Windows
 			"start cmd /c netsh advfirewall firewall add rule name=\"Block In "..localized.ngx_var_remote_addr.."\" protocol=any dir=in remoteip="..localized.ngx_var_remote_addr.." action=block",
 			--Linux
@@ -612,6 +638,19 @@ localized.anti_ddos_table = {
 		--Protection from excessive log writes when under attack
 		--This depends on the value in your Automatic I am Under Attack Mode setting by default its 100 ips if more than that logging stops i suggest leave at default
 		1, --0 will continue to log 1 disable writting to log file when under attack to prevent disk I/O usage denial of service
+
+		--https://nginx.org/en/docs/http/ngx_http_core_module.html#max_headers
+		500, --Maximum number of headers client allowed to send in request use nil to ignore
+		localized.ngx_HTTP_CLOSE, --close their connection
+		1, --1 to add ip to ban list 0 to just send response above close the connection
+
+		1000, --Maximum number of request uri arguments /?arg1=1&arg2=2 use nil to ignore
+		localized.ngx_HTTP_CLOSE, --close their connection
+		1, --1 to add ip to ban list 0 to just send response above close the connection
+
+		2000, --Maximum request uri length this will be url path excluding domain names /example/path?arg1=1&arg2=2 use nil to ignore
+		localized.ngx_HTTP_CLOSE, --close their connection
+		1, --1 to add ip to ban list 0 to just send response above close the connection
 
 	},
 }
