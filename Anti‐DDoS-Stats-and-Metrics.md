@@ -19,7 +19,7 @@ server {
 		#content_by_lua_file custom_content.lua #you can make your configurations as big as you like without hitting limits
 		content_by_lua_block {
 			local metrics = ngx.shared.antiddos
-			local ddos_counter = ngx.shared.ddos_counter
+			local ddos_counter = ngx.shared.antiddos --ngx.shared.ddos_counter
 
 			local json = require "cjson"
 			local function get_metrics()
