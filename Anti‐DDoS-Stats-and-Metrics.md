@@ -31,7 +31,8 @@ server {
 				end
 
 				local json_table = {}
-				for key, value in next, metrics:get_keys(0) do
+				local metrics_keys_table = metrics:get_keys(0)
+				for key, value in next, metrics_keys_table do
 					json_table[#json_table+1] = "ip - " .. value .. " - request count " .. metrics:get(value)
 				end
 			
@@ -39,7 +40,7 @@ server {
 					requests_blocked = ddos_counter:get("blocked_ip") or 0,
 					current_timestamp = ngx.time(),
 					total_requests_per_user = json_table,
-					concurrent_users = #metrics:get_keys(0) or 0,
+					concurrent_users = #metrics_keys_table or 0,
 				}
 			end
 
