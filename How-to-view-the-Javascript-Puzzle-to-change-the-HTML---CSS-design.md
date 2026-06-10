@@ -12,14 +12,16 @@ http {
 #init_by_lua_file custom_settings.lua #you can make your configurations as big as you like without hitting limits
 init_by_lua '
 
+if localized_global == nil then --if global not exists
 localized_global = {} --define global var that script can read
+end
 localized_global.secret = " enigma" --nginx config now sets secret key and the script will use the secret key from here
 localized_global.credits = 2 --disable ddos credits
 
 --Clear IP whitelists and Flood protection paths to display Javascript Auth puzzle
-localized_global.proxy_header_table = nil
-localized_global.ip_whitelist = nil
-localized_global.anti_ddos_table = nil
+localized_global.proxy_header_table = {}
+localized_global.ip_whitelist = {}
+localized_global.anti_ddos_table = {}
 localized_global.refresh_auth = 50000 --changed to a long time so the page wont refresh while making changes
 
 ';
@@ -47,14 +49,16 @@ location = /testing {
 #rewrite_by_lua_file custom_settings.lua #you can make your configurations as big as you like without hitting limits
 rewrite_by_lua '
 
+if localized_global == nil then --if global not exists
 localized_global = {} --define global var that script can read
+end
 localized_global.secret = " enigma" --nginx config now sets secret key and the script will use the secret key from here
 localized_global.credits = 2 --disable ddos credits
 
 --Clear IP whitelists and Flood protection paths to display Javascript Auth puzzle
-localized_global.proxy_header_table = nil
-localized_global.ip_whitelist = nil
-localized_global.anti_ddos_table = nil
+localized_global.proxy_header_table = {}
+localized_global.ip_whitelist = {}
+localized_global.anti_ddos_table = {}
 localized_global.refresh_auth = 50000 --changed to a long time so the page wont refresh while making changes
 
 ';
@@ -105,4 +109,4 @@ localized.ip_whitelist = {}
 
 The HTML / CSS design is located here in the script.
 
-https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L7249
+https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L7478
