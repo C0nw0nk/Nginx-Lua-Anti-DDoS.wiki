@@ -211,6 +211,19 @@ localized.anti_ddos_table = {
 		--This depends on the value in your Automatic I am Under Attack Mode setting by default its 100 ips if more than that logging stops i suggest leave at default
 		1, --0 will continue to log 1 disable writting to log file when under attack to prevent disk I/O usage denial of service
 
+		--https://nginx.org/en/docs/http/ngx_http_core_module.html#max_headers
+		500, --Maximum number of headers client allowed to send in request use nil to ignore
+		localized.ngx_HTTP_CLOSE, --close their connection
+		1, --1 to add ip to ban list 0 to just send response above close the connection
+
+		1000, --Maximum number of request uri arguments /?arg1=1&arg2=2 use nil to ignore
+		localized.ngx_HTTP_CLOSE, --close their connection
+		1, --1 to add ip to ban list 0 to just send response above close the connection
+
+		2000, --Maximum request uri length this will be url path excluding domain names /example/path?arg1=1&arg2=2 use nil to ignore
+		localized.ngx_HTTP_CLOSE, --close their connection
+		1, --1 to add ip to ban list 0 to just send response above close the connection
+
 	},
 }
 ```
