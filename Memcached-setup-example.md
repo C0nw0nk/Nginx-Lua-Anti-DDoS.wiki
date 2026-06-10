@@ -11,9 +11,6 @@ To use this script with memcached is very simple / easy.
 lua_package_path "./conf/lua/lua-resty-memcached/lib/?.lua;;";
 
 lua_shared_dict antiddos 70m; #Anti-DDoS shared memory zone to track requests per each unique user
-lua_shared_dict antiddos_blocked 70m; #Anti-DDoS shared memory where blocked users are put
-lua_shared_dict ddos_counter 10m; #Anti-DDoS shared memory zone to track total number of blocked users
-lua_shared_dict jspuzzle_tracker 70m; #Anti-DDoS shared memory zone monitors each unique ip and number of times they stack up failing to solve the puzzle
 access_by_lua_file conf/lua/anti_ddos_challenge.lua;
 
 server {
@@ -108,9 +105,6 @@ server {
 lua_package_path "./conf/lua/lua-resty-memcached/lib/?.lua;;";
 
 lua_shared_dict antiddos 70m; #Anti-DDoS shared memory zone to track requests per each unique user
-lua_shared_dict antiddos_blocked 70m; #Anti-DDoS shared memory where blocked users are put
-lua_shared_dict ddos_counter 10m; #Anti-DDoS shared memory zone to track total number of blocked users
-lua_shared_dict jspuzzle_tracker 70m; #Anti-DDoS shared memory zone monitors each unique ip and number of times they stack up failing to solve the puzzle
 access_by_lua_file conf/lua/anti_ddos_challenge.lua;
 
 server {
