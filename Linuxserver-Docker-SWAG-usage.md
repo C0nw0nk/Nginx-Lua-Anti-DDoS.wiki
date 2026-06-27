@@ -1,4 +1,4 @@
-To use this script with Linux servers docker swag instances to protect Linuxservers SWAG from DDoS attacks / exploits is very simple.
+To use this script with Linux servers docker swag instances to protect Linuxservers SWAG containers from DDoS attacks / exploits is very simple.
 
 You can add to your enviorment variables.
 
@@ -31,4 +31,4 @@ access_by_lua_file /config/nginx/lua/anti_ddos_challenge.lua;
 
 Once you saved your `nginx.conf` or `default.conf` / `site-confs folder` be sure to restart the container and all should be working fine and you should be protected.
 
-The reason i use SWAG docker containers is free SSL certs from ZeroSSL or LetsEncrypt
+The reason i use SWAG docker containers is free SSL certs from ZeroSSL or LetsEncrypt this will help prevent DDoS attacks and Flooding of your SWAG containers traffic.
