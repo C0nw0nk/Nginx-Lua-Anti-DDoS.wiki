@@ -29,3 +29,5 @@ access_by_lua_file /config/nginx/lua/anti_ddos_challenge.lua;
 ```
 
 Once you saved your `nginx.conf` or `default.conf` / `site-confs folder` be sure to restart the container and all should be working fine and you should be protected.
+
+The reason i use SWAG docker containers is free SSL certs from ZeroSSL or LetsEncrypt
