@@ -26,6 +26,8 @@ Welcome to the Lua Anti-DDoS wiki!
 
 - [x] [lrucache setup example](https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/wiki/lrucache-setup-example)
 
+- [x] [Usage Linuxserver.io Docker SWAG SSL Certbot ZeroSSL LetsEncrypt](https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/wiki/Linuxserver-Docker-SWAG-usage)
+
 ## Cloudflare
 
 - [x] [Setup / usage for your server behind Cloudflares proxy service](cloudflare)
