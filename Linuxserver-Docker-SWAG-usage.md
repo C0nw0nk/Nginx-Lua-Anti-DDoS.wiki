@@ -10,9 +10,9 @@ swag:
     container_name: swag
     restart: always
     ports:
-      - "81:80/tcp" #http
-      - "444:443/tcp" #https
-      #- "444:443/udp" #quic optional only needed if you plan to use/enable http3 quic
+      - "80:80/tcp" #http
+      - "443:443/tcp" #https
+      #- "443:443/udp" #quic optional only needed if you plan to use/enable http3 quic
     environment:
       - DOCKER_MODS=linuxserver/mods:universal-package-install
       - INSTALL_PACKAGES=luajit|lua-resty-lrucache|lua-resty-core|nginx-mod-http-lua
