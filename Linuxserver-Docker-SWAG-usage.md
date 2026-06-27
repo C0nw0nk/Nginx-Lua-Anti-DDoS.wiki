@@ -2,7 +2,7 @@ To use this script with Linux servers docker swag instances to protect Linuxserv
 
 You can add to your enviorment variables.
 
-```
+```lua
 swag:
     image: lscr.io/linuxserver/swag:latest
     cap_add:
@@ -23,7 +23,7 @@ Then you can edit either your `nginx.conf` file or `default.conf` / `site-confs 
 
 And add the following to enable the script.
 
-```
+```lua
 lua_shared_dict antiddos 70m; #Anti-DDoS shared memory zone to track requests per each unique user
 access_by_lua_file /config/nginx/lua/anti_ddos_challenge.lua;
 ```
