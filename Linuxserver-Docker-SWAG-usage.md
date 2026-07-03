@@ -14,7 +14,7 @@ swag:
       - INSTALL_PACKAGES=luajit|lua-resty-lrucache|lua-resty-core|nginx-mod-http-lua
     volumes:
       - /path/docker/swag:/config #nginx config path
-      #Optional direct file if prefered: - /path/docker/swag/nginx/lua/anti_ddos_challenge.lua:/config/lua/anti_ddos_challenge.lua
+      - /path/docker/swag/nginx/lua/anti_ddos_challenge.lua:/config/lua/anti_ddos_challenge.lua #direct file
 ```
 
 Then you can edit either your `nginx.conf` file or `default.conf` / `site-confs folder`
