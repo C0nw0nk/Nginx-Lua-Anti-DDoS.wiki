@@ -33,7 +33,9 @@ server {
 				local json_table = {}
 				local metrics_keys_table = metrics:get_keys(0)
 				for key, value in next, metrics_keys_table do
-					json_table[#json_table+1] = "ip - " .. value .. " - request count " .. metrics:get(value)
+					if value ~= "total_traffic" and value ~= "blocked_total_traffic" then --skip/ignore
+						json_table[#json_table+1] = "ip - " .. value .. " - request count " .. metrics:get(value)
+					end
 				end
 			
 				return {
@@ -41,6 +43,8 @@ server {
 					current_timestamp = ngx.time(),
 					total_requests_per_user = json_table,
 					concurrent_users = #metrics_keys_table or 0,
+					total_traffic_blocked = ddos_counter:get("blocked_total_traffic") or 0,
+					total_traffic_allowed = ddos_counter:get("total_traffic") or 0,
 				}
 			end
 
