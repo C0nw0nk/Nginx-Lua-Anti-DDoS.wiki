@@ -33,7 +33,7 @@ server {
 				local json_table = {}
 				local metrics_keys_table = metrics:get_keys(0)
 				for key, value in next, metrics_keys_table do
-					if value ~= "total_traffic" and value ~= "blocked_total_traffic" then --skip/ignore
+					if value ~= "total_traffic" and value ~= "blocked_total_traffic" and value ~= "blocked_ip" then --skip/ignore
 						json_table[#json_table+1] = "ip - " .. value:sub(2) .. " - request count " .. metrics:get(value)
 					end
 				end
