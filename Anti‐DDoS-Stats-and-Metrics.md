@@ -31,20 +31,14 @@ server {
 				end
 
 				local json_table = {}
+				local metrics_blocked_ips_table = {}
 				local metrics_keys_table = metrics:get_keys(0)
 				for key, value in next, metrics_keys_table do
 					if value ~= "total_traffic" and value ~= "blocked_total_traffic" and value ~= "blocked_ip" then --skip/ignore
 						if value:match "^r" then --rate limit ips start with r in storage
 							json_table[#json_table+1] = "ip - " .. value:sub(2) .. " - request count = " .. metrics:get(value)
-						end
-					end
-				end
-
-				local metrics_blocked_ips_table = {}
-				for key, value in next, metrics_keys_table do
-					if value ~= "total_traffic" and value ~= "blocked_total_traffic" and value ~= "blocked_ip" then --skip/ignore
-						if not value:match "^r" then --rate limit ips start with r in storage
-							metrics_blocked_ips_table[#metrics_blocked_ips_table+1] = "ip - " .. value .. " - unix timestamp when ban ends = " .. metrics:get(value)
+						else --if not value:match "^r"
+							metrics_blocked_ips_table[#metrics_blocked_ips_table+1] = "ip - " .. value .. " - seconds until ban ends = " .. metrics:ttl(value)
 						end
 					end
 				end
@@ -53,7 +47,7 @@ server {
 					requests_blocked = ddos_counter:get("blocked_ip") or 0,
 					current_timestamp = ngx.time(),
 					total_requests_per_user = json_table,
-					ip_addresses_blocked_with_unix_end_time = metrics_blocked_ips_table,
+					ip_addresses_blocked_with_end_time = metrics_blocked_ips_table,
 					concurrent_users = #metrics_keys_table or 0,
 					total_traffic_blocked = ddos_counter:get("blocked_total_traffic") or 0,
 					total_traffic_allowed = ddos_counter:get("total_traffic") or 0,
