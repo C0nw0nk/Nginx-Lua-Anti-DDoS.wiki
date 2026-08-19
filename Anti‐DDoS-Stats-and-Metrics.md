@@ -38,7 +38,7 @@ server {
 					if value ~= "total_traffic" and value ~= "blocked_total_traffic" and value ~= "blocked_ip" then --skip/ignore
 						if value:match "^r" then --rate limit ips start with r in storage
 							json_table[#json_table+1] = "ip - " .. value:sub(2) .. " - request count = " .. metrics:get(value)
-						elseif value:match "^pr" then
+						elseif value:match "^pr" then --javascript puzzle rate limit ips start with pr in storage
 							metrics_js_puzzle_requests[#metrics_js_puzzle_requests+1] = "ip - " .. value:sub(3) .. " - request count = " .. metrics:get(value)
 						else --if not value:match "^r" and not value:match "^pr"
 							metrics_blocked_ips_table[#metrics_blocked_ips_table+1] = "ip - " .. value .. " - seconds until ban ends = " .. metrics:ttl(value)
