@@ -23,11 +23,8 @@ server {
 
 			local json = require "cjson"
 			local function get_metrics()
-				if not metrics then
-					return {error = "Metrics not available"}
-				end
-				if not ddos_counter then
-					return {error = "Metrics not available"}
+				if not metrics or not ddos_counter then
+					return {error = "LUA shared.dict not found Metrics not available"}
 				end
 
 				local json_table = {}
