@@ -52,8 +52,8 @@ localized.anti_ddos_table = {
 		1,
 
 		--Rate limiting settings
-		5, --5 second window
-		6000, --max 6000 requests in 5s
+		0.5, --500 millisecond window if using memcache for memory storage use seconds not milliseconds memcache does not support milliseconds
+		10000, --max 10000 requests in 500ms
 		86400, --86400 seconds = 24 hour block time for ip flooding
 		localized.ngx_HTTP_CLOSE, --444 connection reset 0 bytes per response
 
@@ -199,9 +199,9 @@ localized.anti_ddos_table = {
 		--Javascript puzzle flood protection
 		--In the event of an attack a user who fails to solve the javascript puzzle after a certain number of times will have their ip blocked
 		--lua_shared_dict jspuzzle_tracker 70m; #Anti-DDoS shared memory zone monitors each unique ip and number of times they stack up failing to solve the puzzle
-		localized.ngx.shared.jspuzzle_tracker_testing, --this zone monitors each unique ip and number of times they stack up failing to solve the puzzle
-		35, --35 second window
-		4, --max 4 failures in 35s
+		localized.remote_servers_table,--localized.ngx.shared.jspuzzle_tracker, --this zone monitors each unique ip and number of times they stack up failing to solve the puzzle or lua table `localized.remote_servers_table` for advanced options
+		1, --1 second window if using memcache for memory storage use seconds not milliseconds memcache does not support milliseconds
+		1000, --max 1000 requests in 1s
 
 		--When a IP is in the blocklist for flooding or attacking to prevent their request even reaching the nginx process you can use this to execute custom scripts or commands on your server to block the ip before it even reaches the nginx process
 		--You can do this with linux so anyone who gets blocked will be blocked at the server / router level before they reach your nginx process.
@@ -236,6 +236,14 @@ localized.anti_ddos_table = {
 		localized.ngx_HTTP_CLOSE, --close their connection
 		1, --1 to add ip to ban list 0 to just send response above close the connection
 
+		--Protection from excessive log writes when under attack if less than 100 ips in the blocklist
+		--An attack from 1 single ip address could spam and fill your logs with "Blocked IP attempt:" this sets a limit on requests to prevent that from happening
+		60, --nil to disable this 60 = max number of blocked requests in our above Rate limit * second window to protect frome excessive log writes
+
+		1, --0 = do not extend bans 1 = IP's in blocklist making new requests have bans extended
+
+		0, --0 = ip tracking in rate limit window is not extended on each request 1 = ip tracking in rate limit window on each request is extended
+
 	},
 
 	{
@@ -260,8 +268,8 @@ localized.anti_ddos_table = {
 		1,
 
 		--Rate limiting settings
-		5, --5 second window
-		6000, --max 6000 requests in 5s
+		0.5, --500 millisecond window if using memcache for memory storage use seconds not milliseconds memcache does not support milliseconds
+		10000, --max 10000 requests in 500ms
 		86400, --86400 seconds = 24 hour block time for ip flooding
 		localized.ngx_HTTP_CLOSE, --444 connection reset 0 bytes per response
 
@@ -407,9 +415,9 @@ localized.anti_ddos_table = {
 		--Javascript puzzle flood protection
 		--In the event of an attack a user who fails to solve the javascript puzzle after a certain number of times will have their ip blocked
 		--lua_shared_dict jspuzzle_tracker 70m; #Anti-DDoS shared memory zone monitors each unique ip and number of times they stack up failing to solve the puzzle
-		localized.ngx.shared.jspuzzle_tracker_path_testing, --this zone monitors each unique ip and number of times they stack up failing to solve the puzzle
-		35, --35 second window
-		4, --max 4 failures in 35s
+		localized.remote_servers_table,--localized.ngx.shared.jspuzzle_tracker, --this zone monitors each unique ip and number of times they stack up failing to solve the puzzle or lua table `localized.remote_servers_table` for advanced options
+		1, --1 second window if using memcache for memory storage use seconds not milliseconds memcache does not support milliseconds
+		1000, --max 1000 requests in 1s
 
 		--When a IP is in the blocklist for flooding or attacking to prevent their request even reaching the nginx process you can use this to execute custom scripts or commands on your server to block the ip before it even reaches the nginx process
 		--You can do this with linux so anyone who gets blocked will be blocked at the server / router level before they reach your nginx process.
@@ -444,6 +452,14 @@ localized.anti_ddos_table = {
 		localized.ngx_HTTP_CLOSE, --close their connection
 		1, --1 to add ip to ban list 0 to just send response above close the connection
 
+		--Protection from excessive log writes when under attack if less than 100 ips in the blocklist
+		--An attack from 1 single ip address could spam and fill your logs with "Blocked IP attempt:" this sets a limit on requests to prevent that from happening
+		60, --nil to disable this 60 = max number of blocked requests in our above Rate limit * second window to protect frome excessive log writes
+
+		1, --0 = do not extend bans 1 = IP's in blocklist making new requests have bans extended
+
+		0, --0 = ip tracking in rate limit window is not extended on each request 1 = ip tracking in rate limit window on each request is extended
+
 	},
 
 	{
@@ -468,8 +484,8 @@ localized.anti_ddos_table = {
 		1,
 
 		--Rate limiting settings
-		5, --5 second window
-		60, --max 60 requests in 5s
+		0.5, --500 millisecond window if using memcache for memory storage use seconds not milliseconds memcache does not support milliseconds
+		10000, --max 10000 requests in 500ms
 		86400, --86400 seconds = 24 hour block time for ip flooding
 		localized.ngx_HTTP_CLOSE, --444 connection reset 0 bytes per response
 
@@ -615,9 +631,9 @@ localized.anti_ddos_table = {
 		--Javascript puzzle flood protection
 		--In the event of an attack a user who fails to solve the javascript puzzle after a certain number of times will have their ip blocked
 		--lua_shared_dict jspuzzle_tracker 70m; #Anti-DDoS shared memory zone monitors each unique ip and number of times they stack up failing to solve the puzzle
-		localized.ngx.shared.jspuzzle_tracker, --this zone monitors each unique ip and number of times they stack up failing to solve the puzzle
-		35, --35 second window
-		4, --max 4 failures in 35s
+		localized.remote_servers_table,--localized.ngx.shared.jspuzzle_tracker, --this zone monitors each unique ip and number of times they stack up failing to solve the puzzle or lua table `localized.remote_servers_table` for advanced options
+		1, --1 second window if using memcache for memory storage use seconds not milliseconds memcache does not support milliseconds
+		1000, --max 1000 requests in 1s
 
 		--When a IP is in the blocklist for flooding or attacking to prevent their request even reaching the nginx process you can use this to execute custom scripts or commands on your server to block the ip before it even reaches the nginx process
 		--You can do this with linux so anyone who gets blocked will be blocked at the server / router level before they reach your nginx process.
@@ -651,6 +667,14 @@ localized.anti_ddos_table = {
 		2000, --Maximum request uri length this will be url path excluding domain names /example/path?arg1=1&arg2=2 use nil to ignore
 		localized.ngx_HTTP_CLOSE, --close their connection
 		1, --1 to add ip to ban list 0 to just send response above close the connection
+
+		--Protection from excessive log writes when under attack if less than 100 ips in the blocklist
+		--An attack from 1 single ip address could spam and fill your logs with "Blocked IP attempt:" this sets a limit on requests to prevent that from happening
+		60, --nil to disable this 60 = max number of blocked requests in our above Rate limit * second window to protect frome excessive log writes
+
+		1, --0 = do not extend bans 1 = IP's in blocklist making new requests have bans extended
+
+		0, --0 = ip tracking in rate limit window is not extended on each request 1 = ip tracking in rate limit window on each request is extended
 
 	},
 }
