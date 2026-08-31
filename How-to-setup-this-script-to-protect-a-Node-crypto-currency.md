@@ -139,6 +139,14 @@ localized_global.content_cache = {
 			--["host"] = "www.google.com", --override this header to request being sent to backend
 			--["priority"] = "", --remove this header from the request being sent to the backened
 		},
+		nil,--{ --cache only when cookie match found use nil or empty string "" to ignore
+			--{
+			--	"logged_in", --cookie name regex ".*" for any cookie
+			--	"1", --cookie value ".*" for any value
+			--	1, --0 cache key will NOT include cookies 1 cache key will include cookies
+			--},
+		--},
+		1, --0 = do not extend cache ttl on HIT 1 = extend cache ttl on HIT
 	}
 }
 '; #close rewrite by lua tag
