@@ -30,7 +30,7 @@ localized.anti_ddos_table = {
 		--localized.ngx_HTTP_CLOSE, --444 connection reset 0 bytes per response
 
 		--Limit minimum request size to this in bytes requests smaller than this size will be blocked.
-		40, --0 for no minimum limit size in bytes including request headers
+		10, --0 for no minimum limit size in bytes including request headers
 		--limit max request size to this in bytes so 1000 bytes is 1kb you can do 1e+9 = 1GB Gigabyte for large sizes
 		1000000, --0 is unlimited or will fall back to the nginx config value client_max_body_size 1m; https://nginx.org/en/docs/http/ngx_http_core_module.html#client_max_body_size
 		--status code to exit with when request size is larger than allowed size
@@ -40,8 +40,8 @@ localized.anti_ddos_table = {
 		1,
 
 		--Rate limiting settings
-		5, --5 second window
-		60, --max 60 requests in 5s
+		0.5, --500 millisecond window if using memcache for memory storage use seconds not milliseconds memcache does not support milliseconds
+		10000, --max 10000 requests in 500ms
 		86400, --86400 seconds = 24 hour block time for ip flooding
 		localized.ngx_HTTP_CLOSE, --444 connection reset 0 bytes per response
 
@@ -223,6 +223,14 @@ localized.anti_ddos_table = {
 		2000, --Maximum request uri length this will be url path excluding domain names /example/path?arg1=1&arg2=2 use nil to ignore
 		localized.ngx_HTTP_CLOSE, --close their connection
 		1, --1 to add ip to ban list 0 to just send response above close the connection
+
+		--Protection from excessive log writes when under attack if less than 100 ips in the blocklist
+		--An attack from 1 single ip address could spam and fill your logs with "Blocked IP attempt:" this sets a limit on requests to prevent that from happening
+		60, --nil to disable this 60 = max number of blocked requests in our above Rate limit * second window to protect frome excessive log writes
+
+		1, --0 = do not extend bans 1 = IP's in blocklist making new requests have bans extended
+
+		0, --0 = ip tracking in rate limit window is not extended on each request 1 = ip tracking in rate limit window on each request is extended
 
 	},
 }
