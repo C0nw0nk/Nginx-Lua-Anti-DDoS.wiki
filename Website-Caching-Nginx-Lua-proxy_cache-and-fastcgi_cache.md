@@ -57,6 +57,7 @@ If for any reason you need to display cookies on Cache Status HIT pages change t
 
 ```lua
 
+
 localized.content_cache = {
 	
 	{
@@ -81,7 +82,7 @@ localized.content_cache = {
 		--		{4, localized.ngx.shared.html_cache,}, --shared.dict
 		--	},
 		--},
-		60, --ttl for cache or ""
+		60, --ttl for cache or "" if using memcache for memory storage use seconds not milliseconds memcache does not support milliseconds
 		1, --enable logging 1 to enable 0 to disable
 		{200,206,}, --response status codes to cache
 		{"GET",}, --request method to cache
@@ -137,6 +138,7 @@ localized.content_cache = {
 			--	1, --0 cache key will NOT include cookies 1 cache key will include cookies
 			--},
 		--},
+		1, --0 = do not extend cache ttl on HIT 1 = extend cache ttl on HIT
 	},
 	{
 		".*", --regex match any site / path
@@ -160,7 +162,7 @@ localized.content_cache = {
 		--		{4, localized.ngx.shared.html_cache,}, --shared.dict
 		--	},
 		--},
-		60, --ttl for cache or ""
+		60, --ttl for cache or "" if using memcache for memory storage use seconds not milliseconds memcache does not support milliseconds
 		1, --enable logging 1 to enable 0 to disable
 		{200,206,}, --response status codes to cache
 		{"GET",}, --request method to cache
@@ -191,6 +193,7 @@ localized.content_cache = {
 			--	1, --0 cache key will NOT include cookies 1 cache key will include cookies
 			--},
 		--},
+		1, --0 = do not extend cache ttl on HIT 1 = extend cache ttl on HIT
 	},
 	{
 		".*", --regex match any site / path
@@ -214,7 +217,7 @@ localized.content_cache = {
 		--		{4, localized.ngx.shared.html_cache,}, --shared.dict
 		--	},
 		--},
-		60, --ttl for cache or ""
+		60, --ttl for cache or "" if using memcache for memory storage use seconds not milliseconds memcache does not support milliseconds
 		1, --enable logging 1 to enable 0 to disable
 		{200,206,}, --response status codes to cache
 		{"GET",}, --request method to cache
@@ -245,9 +248,11 @@ localized.content_cache = {
 			--	1, --0 cache key will NOT include cookies 1 cache key will include cookies
 			--},
 		--},
+		1, --0 = do not extend cache ttl on HIT 1 = extend cache ttl on HIT
 	},
 	
 }
+
 ```
 
 </details>
