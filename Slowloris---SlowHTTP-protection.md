@@ -62,7 +62,7 @@ localized.anti_ddos_table = {
 			--{"multipart",}, --block range headers on multipart content
 			{ --all types limit
 				"", --empty for any type
-				10, --Limit occurances block requests with to many 0-5,5-10,10-15,15-30,30-35 multipart/byteranges set to empty string "", to allow any amount
+				100, --Limit occurances block requests with to many 0-5,5-10,10-15,15-30,30-35 multipart/byteranges set to empty string "", to allow any amount
 			},
 
 			--[[
@@ -244,5 +244,5 @@ If you try to attack via `curl -H "Range: bytes=0-5,5-10,10-15,15-30,30-35" http
 
 Launching loads of small byte ranges this script will let you block those.
 ```lua
-10, --Limit occurances block requests with to many 0-5,5-10,10-15,15-30,30-35 multipart/byteranges set to empty string "", to allow any amount
+100, --Limit occurances block requests with to many 0-5,5-10,10-15,15-30,30-35 multipart/byteranges set to empty string "", to allow any amount
 ```
