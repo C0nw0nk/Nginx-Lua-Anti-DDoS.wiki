@@ -188,8 +188,8 @@ localized.anti_ddos_table = {
 		--In the event of an attack a user who fails to solve the javascript puzzle after a certain number of times will have their ip blocked
 		--lua_shared_dict jspuzzle_tracker 70m; #Anti-DDoS shared memory zone monitors each unique ip and number of times they stack up failing to solve the puzzle
 		localized.ngx.shared.jspuzzle_tracker, --this zone monitors each unique ip and number of times they stack up failing to solve the puzzle
-		35, --35 second window
-		4, --max 4 failures in 35s
+		1, --1 second window if using memcache for memory storage use seconds not milliseconds memcache does not support milliseconds
+		1000, --max 1000 requests in 1s
 
 		--When a IP is in the blocklist for flooding or attacking to prevent their request even reaching the nginx process you can use this to execute custom scripts or commands on your server to block the ip before it even reaches the nginx process
 		--You can do this with linux so anyone who gets blocked will be blocked at the server / router level before they reach your nginx process.
