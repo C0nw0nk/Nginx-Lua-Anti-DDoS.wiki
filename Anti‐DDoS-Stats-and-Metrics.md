@@ -18,13 +18,43 @@ server {
 		# for large configurations use
 		#content_by_lua_file custom_content.lua #you can make your configurations as big as you like without hitting limits
 		content_by_lua_block {
+
 			local metrics = ngx.shared.antiddos
 			local ddos_counter = ngx.shared.antiddos --ngx.shared.ddos_counter
 
+			local localized = {}
+			localized.encrypt_storage = 0 --0 = disabled 1 = xor encryption
+			localized.encrypt_storage_secret = " enigma" --password that encrypts our stored/cached data
+
+			--XOR Encryption/Decryption
+			local function xor_crypt(data, key)
+				local function isnumber(value)
+					return tonumber(value) and true or false
+				end
+				local result = {}
+				local key_len = #key
+				if type(data) ~= "number" and isnumber(data) ~= true then
+					for i=1, #data do
+						--Get byte values for data and corresponding key character
+						local data_byte = string.byte(data, i)
+						local key_byte = string.byte(key, ((i - 1) % key_len) + 1)
+						--Perform XOR and convert back to a character and put into a string
+						--result[#result+1] = localized.string_char(data_byte ~ key_byte) --not compatible
+						result[#result+1] = string.char(bit.bxor(data_byte, key_byte))
+					end
+					return table.concat(result)
+				else
+					return data --dont need to encrypt numeric data of hit counts only strings ips and sensative data worth protecting
+				end
+			end
+
 			local json = require "cjson"
 			local function get_metrics()
-				if not metrics or not ddos_counter then
-					return {error = "LUA shared.dict not found Metrics not available"}
+				if not metrics then
+					return {error = "Metrics not available"}
+				end
+				if not ddos_counter then
+					return {error = "Metrics not available"}
 				end
 
 				local json_table = {}
@@ -32,13 +62,17 @@ server {
 				local metrics_js_puzzle_requests = {}
 				local metrics_keys_table = metrics:get_keys(0)
 				for key, value in next, metrics_keys_table do
-					if value ~= "total_traffic" and value ~= "blocked_total_traffic" and value ~= "blocked_ip" then --skip/ignore
-						if value:match "^r" then --rate limit ips start with r in storage
-							json_table[#json_table+1] = "ip - " .. value:sub(2) .. " - request count = " .. metrics:get(value)
-						elseif value:match "^pr" then --javascript puzzle rate limit ips start with pr in storage
-							metrics_js_puzzle_requests[#metrics_js_puzzle_requests+1] = "ip - " .. value:sub(3) .. " - request count = " .. metrics:get(value)
+					local value_dec = value
+					if localized.encrypt_storage == 1 then
+						value_dec = xor_crypt(value, localized.encrypt_storage_secret)
+					end
+					if value_dec ~= "total_traffic" and value_dec ~= "blocked_total_traffic" and value_dec ~= "blocked_ip" then --skip/ignore
+						if value_dec:match "^r" then --rate limit ips start with r in storage
+							json_table[#json_table+1] = "ip - " .. value_dec:sub(2) .. " - request count = " .. metrics:get(value) --value is key encrypted
+						elseif value_dec:match "^pr" then --javascript puzzle rate limit ips start with pr in storage
+							metrics_js_puzzle_requests[#metrics_js_puzzle_requests+1] = "ip - " .. value_dec:sub(3) .. " - request count = " .. metrics:get(value) --value is key encrypted
 						else --if not value:match "^r" and not value:match "^pr"
-							metrics_blocked_ips_table[#metrics_blocked_ips_table+1] = "ip - " .. value .. " - seconds until ban ends = " .. metrics:ttl(value)
+							metrics_blocked_ips_table[#metrics_blocked_ips_table+1] = "ip - " .. value_dec .. " - seconds until ban ends = " .. metrics:ttl(value) --value is key encrypted
 						end
 					end
 				end
