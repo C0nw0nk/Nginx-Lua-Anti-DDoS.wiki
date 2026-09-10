@@ -25,12 +25,23 @@ server {
 			local localized = {}
 			localized.encrypt_storage = 0 --0 = disabled 1 = xor encryption
 			localized.encrypt_storage_secret = " enigma" --password that encrypts our stored/cached data
+			localized.storage_compression = 0 --0 = disabled 1 = LuaLZW compression
 
+			local function isnumber(value)
+				return tonumber(value) and true or false
+			end
+			localized.cached_lualzw = nil
+			local function check_lualzw()
+				if localized.cached_lualzw ~= nil then
+					return localized.cached_lualzw
+				end
+				local pcall = pcall
+				local require = require
+				localized.cached_lualzw = pcall(require, "lualzw") --check if lualzw library exists will be true or false
+				return localized.cached_lualzw
+			end
 			--XOR Encryption/Decryption
 			local function xor_crypt(data, key)
-				local function isnumber(value)
-					return tonumber(value) and true or false
-				end
 				local result = {}
 				local key_len = #key
 				if type(data) ~= "number" and isnumber(data) ~= true then
@@ -63,15 +74,25 @@ server {
 				local metrics_keys_table = metrics:get_keys(0)
 				for key, value in next, metrics_keys_table do
 					local value_dec = value
-					if localized.encrypt_storage == 1 then
-						value_dec = xor_crypt(value, localized.encrypt_storage_secret)
+					if localized.storage_compression == 1 and check_lualzw() then --LuaLZW compression
+						--https://github.com/Rochet2/lualzw/blob/master/lualzw.lua
+						--lua_package_path "./conf/lua/lualzw/?.lua;;";
+						local lualzw = require("lualzw")
+						local value_decompress, err = nil
+						value_decompress, err = lualzw.decompress(value_dec)
+						if err == nil then
+							value_dec = value_decompress
+						end
 					end
-					if value_dec ~= "total_traffic" and value_dec ~= "blocked_total_traffic" and value_dec ~= "blocked_ip" then --skip/ignore
+					if localized.encrypt_storage == 1 then
+						value_dec = xor_crypt(value_dec, localized.encrypt_storage_secret) --decrypt encrypted xor
+					end
+					if value_dec ~= nil and value_dec ~= "total_traffic" and value_dec ~= "blocked_total_traffic" and value_dec ~= "blocked_ip" then --skip/ignore
 						if value_dec:match "^r" then --rate limit ips start with r in storage
 							json_table[#json_table+1] = "ip - " .. value_dec:sub(2) .. " - request count = " .. metrics:get(value) --value is key encrypted
 						elseif value_dec:match "^pr" then --javascript puzzle rate limit ips start with pr in storage
 							metrics_js_puzzle_requests[#metrics_js_puzzle_requests+1] = "ip - " .. value_dec:sub(3) .. " - request count = " .. metrics:get(value) --value is key encrypted
-						else --if not value:match "^r" and not value:match "^pr"
+						else --if not value_dec:match "^r" and not value_dec:match "^pr"
 							metrics_blocked_ips_table[#metrics_blocked_ips_table+1] = "ip - " .. value_dec .. " - seconds until ban ends = " .. metrics:ttl(value) --value is key encrypted
 						end
 					end
