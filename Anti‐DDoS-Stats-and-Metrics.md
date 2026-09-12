@@ -23,9 +23,9 @@ server {
 			local ddos_counter = ngx.shared.antiddos --ngx.shared.ddos_counter
 
 			local localized = {}
-			localized.encrypt_storage = 1 --0 = disabled 1 = xor encryption
+			localized.encrypt_storage = 0 --0 = disabled 1 = xor encryption 2 = AES --xor is built in AES requires resty.string library if you use openresty nginx lua builds they come with this compiled
 			localized.encrypt_storage_secret = " enigma" --password that encrypts our stored/cached data
-			localized.storage_compression = 1 --0 = disabled 1 = LuaLZW compression
+			localized.storage_compression = 0 --0 disabled 1 = LuaLZW compression 2 = brotli 3 = zstd 4 = zlib --https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/wiki/Compression-Libraries
 
 			local function isnumber(value)
 				return tonumber(value) and true or false
@@ -38,6 +38,17 @@ server {
 				local require = require
 				localized.cached_lualzw = pcall(require, "lualzw") --check if lualzw library exists will be true or false
 				return localized.cached_lualzw
+			end
+			local function check_zlib()
+				if localized.cached_zlib ~= nil then
+					return localized.cached_zlib
+				end
+				local pcall = pcall
+				local require = require
+				localized.cached_zlib = pcall(require, "resty.zip") --check if zlib library exists will be true or false
+				--choose a zlib ffi package thats nonblocking/asynchronous
+				--https://github.com/doujiang24/lua-resty-zip
+				return localized.cached_zlib
 			end
 			--XOR Encryption/Decryption
 			local function xor_crypt(data, key)
@@ -100,6 +111,29 @@ server {
 						if met_val ~= nil and type(met_val) ~= "number" then
 							if #met_val > 1000 then --if larger than 1000 bytes
 								value_decompress, err = lualzw.decompress("c"..met_val)
+								if err == nil then
+									print("Size after Decompression = "..#value_decompress)
+								end
+							end
+						end
+					end
+					if localized.storage_compression == 4 and check_zlib() then --Zlib decompression
+						local zlib = require("resty.zip")
+						local value_decompress, err = nil
+						local zregex = "^/zs/(.*)/zs/"
+						local zsize = string.match(value_dec, zregex)
+						if zsize ~= nil then
+							value_dec = string.gsub(value_dec, zregex, "") --remove zsize from string
+							value_decompress, err = zlib.uncompress(value_dec, tonumber(zsize)) --use original size to uncompress
+							if err == nil then
+								value_dec = value_decompress
+							end
+						end
+						if met_val ~= nil and type(met_val) ~= "number" then
+							local zsize = string.match(met_val, zregex)
+							if #met_val > 1000 then --if larger than 1000 bytes
+								met_val = string.gsub(met_val, zregex, "") --remove zsize from string
+								value_decompress, err = zlib.uncompress(met_val, tonumber(zsize)) --use original size to uncompress
 								if err == nil then
 									print("Size after Decompression = "..#value_decompress)
 								end
