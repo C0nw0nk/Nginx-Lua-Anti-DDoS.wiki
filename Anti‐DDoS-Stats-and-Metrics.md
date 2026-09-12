@@ -23,14 +23,13 @@ server {
 			local ddos_counter = ngx.shared.antiddos --ngx.shared.ddos_counter
 
 			local localized = {}
-			localized.encrypt_storage = 0 --0 = disabled 1 = xor encryption
+			localized.encrypt_storage = 1 --0 = disabled 1 = xor encryption
 			localized.encrypt_storage_secret = " enigma" --password that encrypts our stored/cached data
-			localized.storage_compression = 0 --0 = disabled 1 = LuaLZW compression
+			localized.storage_compression = 1 --0 = disabled 1 = LuaLZW compression
 
 			local function isnumber(value)
 				return tonumber(value) and true or false
 			end
-			localized.cached_lualzw = nil
 			local function check_lualzw()
 				if localized.cached_lualzw ~= nil then
 					return localized.cached_lualzw
@@ -74,18 +73,38 @@ server {
 				local metrics_keys_table = metrics:get_keys(0)
 				for key, value in next, metrics_keys_table do
 					local value_dec = value
+					local met_val = nil
+					if localized.encrypt_storage == 1 then --attempt to decrypt first
+						value_dec = xor_crypt(value_dec, localized.encrypt_storage_secret) --decrypt encrypted xor
+
+						met_val = metrics:get(value)
+						if met_val ~= nil and type(met_val) ~= "number" then
+							if #met_val > 1000 then --if larger than 1000 bytes
+								print("Size of encrypted file = "..#met_val)
+								--print(met_val)
+								met_val = xor_crypt(met_val, localized.encrypt_storage_secret) --decrypt encrypted xor
+								print("Size of decrypted file = "..#met_val)
+								--print(met_val)
+							end
+						end
+					end
 					if localized.storage_compression == 1 and check_lualzw() then --LuaLZW compression
 						--https://github.com/Rochet2/lualzw/blob/master/lualzw.lua
 						--lua_package_path "./conf/lua/lualzw/?.lua;;";
 						local lualzw = require("lualzw")
 						local value_decompress, err = nil
-						value_decompress, err = lualzw.decompress(value_dec)
+						value_decompress, err = lualzw.decompress("c"..value_dec)
 						if err == nil then
 							value_dec = value_decompress
 						end
-					end
-					if localized.encrypt_storage == 1 then
-						value_dec = xor_crypt(value_dec, localized.encrypt_storage_secret) --decrypt encrypted xor
+						if met_val ~= nil and type(met_val) ~= "number" then
+							if #met_val > 1000 then --if larger than 1000 bytes
+								value_decompress, err = lualzw.decompress("c"..met_val)
+								if err == nil then
+									print("Size after Decompression = "..#value_decompress)
+								end
+							end
+						end
 					end
 					if value_dec ~= nil and value_dec ~= "total_traffic" and value_dec ~= "blocked_total_traffic" and value_dec ~= "blocked_ip" then --skip/ignore
 						if value_dec:match "^r" then --rate limit ips start with r in storage
