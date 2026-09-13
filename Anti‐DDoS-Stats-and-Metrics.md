@@ -30,6 +30,16 @@ server {
 			local function isnumber(value)
 				return tonumber(value) and true or false
 			end
+			local function check_restyaes()
+				if localized.cached_restyaes ~= nil then
+					return localized.cached_restyaes
+				end
+				local pcall = pcall
+				local require = require
+				localized.cached_restyaes = pcall(require, "resty.aes") --check if resty.aes library exists will be true or false
+				--https://github.com/openresty/lua-resty-string#synopsis
+				return localized.cached_restyaes
+			end
 			local function check_lualzw()
 				if localized.cached_lualzw ~= nil then
 					return localized.cached_lualzw
@@ -37,6 +47,8 @@ server {
 				local pcall = pcall
 				local require = require
 				localized.cached_lualzw = pcall(require, "lualzw") --check if lualzw library exists will be true or false
+				--https://github.com/Rochet2/lualzw/blob/master/lualzw.lua
+				--lua_package_path "./conf/lua/lualzw/?.lua;;";
 				return localized.cached_lualzw
 			end
 			local function check_zlib()
@@ -69,7 +81,7 @@ server {
 				end
 			end
 
-			local json = require "cjson"
+			local json = require("cjson")
 			local function get_metrics()
 				if not metrics then
 					return {error = "Metrics not available"}
@@ -94,6 +106,32 @@ server {
 								print("Size of encrypted file = "..#met_val)
 								--print(met_val)
 								met_val = xor_crypt(met_val, localized.encrypt_storage_secret) --decrypt encrypted xor
+								print("Size of decrypted file = "..#met_val)
+								--print(met_val)
+							end
+						end
+					end
+					if localized.encrypt_storage == 2 and check_restyaes() then
+						local aes = require("resty.aes")
+						local aes_encryption = aes:new(localized.encrypt_storage_secret)
+						--the default cipher is AES 128 CBC with 1 round of MD5
+						--for the key and a nil salt
+						--you can change this to be more complex for example
+						--local aes_encryption = aes:new(localized.encrypt_storage_secret,"MySalt!!", aes.cipher(256,"cbc"), aes.hash.sha512, 5)
+						--AES 256 CBC with 5 rounds of SHA-512 for the key
+						--and a salt of "MySalt!!"
+						--Note: salt can be either nil or exactly 8 characters long
+						if aes_encryption:decrypt(value_dec) ~= nil then --pass input to be decrypted first
+							value_dec = aes_encryption:decrypt(value_dec) --make output decrypted output
+						end
+						met_val = metrics:get(value)
+						if met_val ~= nil and type(met_val) ~= "number" then
+							if #met_val > 1000 then --if larger than 1000 bytes
+								print("Size of encrypted file = "..#met_val)
+								--print(met_val)
+								if aes_encryption:decrypt(met_val) ~= nil then --pass input to be decrypted first
+									met_val = aes_encryption:decrypt(met_val) --make output decrypted output
+								end
 								print("Size of decrypted file = "..#met_val)
 								--print(met_val)
 							end
@@ -131,11 +169,13 @@ server {
 						end
 						if met_val ~= nil and type(met_val) ~= "number" then
 							local zsize = string.match(met_val, zregex)
-							if #met_val > 1000 then --if larger than 1000 bytes
-								met_val = string.gsub(met_val, zregex, "") --remove zsize from string
-								value_decompress, err = zlib.uncompress(met_val, tonumber(zsize)) --use original size to uncompress
-								if err == nil then
-									print("Size after Decompression = "..#value_decompress)
+							if zsize ~= nil then
+								if #met_val > 1000 then --if larger than 1000 bytes
+									met_val = string.gsub(met_val, zregex, "") --remove zsize from string
+									value_decompress, err = zlib.uncompress(met_val, tonumber(zsize)) --use original size to uncompress
+									if err == nil then
+										print("Size after Decompression = "..#value_decompress)
+									end
 								end
 							end
 						end
