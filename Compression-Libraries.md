@@ -1,4 +1,4 @@
-These are the compression libraries i built in you can easily change the code to use different ones.
+These are the compression libraries i built in support for you can easily change the code to use different ones or add additional ones :)
 
 # LuaLZW
 
