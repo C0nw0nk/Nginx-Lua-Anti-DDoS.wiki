@@ -31,7 +31,7 @@ To use resty.zip libzip compression you can obtain the package from the github p
 lua_package_path "./conf/lua/lua-resty-zip-master/lib/?.lua;;";
 ```
 
-You can alter the following line to change the zip compression strength [here](https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L3267)
+You can alter the following line to change the zip compression strength [here](https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L3303)
 
 ```lua
 value_compress, err = zlib.compress(output, 1) --compress on level 1 lowest highest = level 9
