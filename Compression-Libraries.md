@@ -23,11 +23,6 @@ You can alter the following line to change the zip compression strength [here](h
 value_compress, err = zlib.compress(output, 1) --compress on level 1 lowest highest = level 9
 ```
 
-You can have both libraries at the same time like follows.
-```lua
-lua_package_path "./conf/lua/lualzw/?.lua;./conf/lua/lua-resty-zip-master/lib/?.lua;;";
-```
-
 # ZSTD ZStandard
 
 ```lua
@@ -40,4 +35,17 @@ lua_package_path "./conf/lua/zstd/?.lua;;";
 ```lua
 #Usage https://github.com/sjnam/luajit-brotli#installation
 lua_package_path "./conf/lua/brotli/?.lua;;";
+```
+
+# Snappy
+
+```lua
+#https://github.com/bungle/lua-resty-snappy
+lua_package_path "./conf/lua/lua-resty-snappy-master/lib/?.lua;;";
+```
+
+# Multiple
+
+```lua
+lua_package_path "./conf/lua/brotli/?.lua;./conf/lua/zstd/?.lua;./conf/lua/lua-resty-snappy-master/lib/?.lua;./conf/lua/lualzw/?.lua;./conf/lua/lua-resty-zip-master/lib/?.lua;;";
 ```
