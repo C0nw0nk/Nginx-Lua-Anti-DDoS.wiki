@@ -15,11 +15,23 @@ lua_package_path "./conf/lua/lualzw/?.lua;;"; #lualzw folder should contain lual
 lua_package_path "./conf/lua/brotli/?.lua;;";
 ```
 
+You can alter the following line to change the zip compression strength [here](https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L3271)
+
+```lua
+local encoder = brotli:new({quality=1,}) --compress on level 0 lowest highest = level 11
+```
+
 # ZSTD ZStandard
 
 ```lua
 #Usage https://github.com/sjnam/luajit-zstd#installation
 lua_package_path "./conf/lua/zstd/?.lua;;";
+```
+
+You can alter the following line to change the zip compression strength [here](https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L3289)
+
+```lua
+value_compress, err = zstd:compress(output, 1) --compress on level 1 lowest highest = level 22
 ```
 
 # Resty.zip
