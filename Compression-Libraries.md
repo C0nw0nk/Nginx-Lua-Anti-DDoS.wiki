@@ -8,6 +8,20 @@ To setup LuaLZW download the file `lualzw.lua` from the github page and put the 
 lua_package_path "./conf/lua/lualzw/?.lua;;"; #lualzw folder should contain lualzw.lua file for this to work
 ```
 
+# Brotli
+
+```lua
+#Usage https://github.com/sjnam/luajit-brotli#installation
+lua_package_path "./conf/lua/brotli/?.lua;;";
+```
+
+# ZSTD ZStandard
+
+```lua
+#Usage https://github.com/sjnam/luajit-zstd#installation
+lua_package_path "./conf/lua/zstd/?.lua;;";
+```
+
 # Resty.zip
 
 To use resty.zip libzip compression you can obtain the package from the github page below.
@@ -21,20 +35,6 @@ You can alter the following line to change the zip compression strength [here](h
 
 ```lua
 value_compress, err = zlib.compress(output, 1) --compress on level 1 lowest highest = level 9
-```
-
-# ZSTD ZStandard
-
-```lua
-#Usage https://github.com/sjnam/luajit-zstd#installation
-lua_package_path "./conf/lua/zstd/?.lua;;";
-```
-
-# Brotli
-
-```lua
-#Usage https://github.com/sjnam/luajit-brotli#installation
-lua_package_path "./conf/lua/brotli/?.lua;;";
 ```
 
 # Snappy
