@@ -19,13 +19,13 @@ server {
 		#content_by_lua_file custom_content.lua #you can make your configurations as big as you like without hitting limits
 		content_by_lua_block {
 
+			local localized = {}
+			localized.encrypt_storage = 2 --0 = disabled 1 = xor encryption 2 = AES --xor is built in AES requires resty.string library if you use openresty nginx lua builds they come with this compiled
+			localized.encrypt_storage_secret = " enigma" --password that encrypts our stored/cached data
+			localized.storage_compression = 2 --0 disabled 1 = LuaLZW compression 2 = brotli 3 = zstd 4 = zlib 5 = snappy --https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/wiki/Compression-Libraries
+
 			local metrics = ngx.shared.antiddos
 			local ddos_counter = ngx.shared.antiddos --ngx.shared.ddos_counter
-
-			local localized = {}
-			localized.encrypt_storage = 0 --0 = disabled 1 = xor encryption 2 = AES --xor is built in AES requires resty.string library if you use openresty nginx lua builds they come with this compiled
-			localized.encrypt_storage_secret = " enigma" --password that encrypts our stored/cached data
-			localized.storage_compression = 0 --0 disabled 1 = LuaLZW compression 2 = brotli 3 = zstd 4 = zlib 5 = snappy --https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/wiki/Compression-Libraries
 
 			local function isnumber(value)
 				return tonumber(value) and true or false
@@ -98,6 +98,16 @@ server {
 				--https://github.com/google/snappy
 				return localized.cached_snappy
 			end
+			local function check_cjson()
+				if localized.cached_cjson ~= nil then
+					return localized.cached_cjson
+				end
+				local pcall = pcall
+				local require = require
+				localized.cached_cjson = pcall(require, "cjson") --check if cjson library exists will be true or false
+				--https://github.com/openresty/lua-cjson
+				return localized.cached_cjson
+			end
 			--XOR Encryption/Decryption
 			local function xor_crypt(data, key)
 				local result = {}
@@ -117,7 +127,10 @@ server {
 				end
 			end
 
-			local json = require("cjson")
+			local json = nil
+			if check_cjson() then
+				json = require("cjson")
+			end
 			local function get_metrics()
 				if not metrics then
 					return {error = "Metrics not available"}
@@ -315,7 +328,11 @@ server {
 
 			ngx.header.content_type = "application/json"
 			ngx.status = 200
-			ngx.say(json.encode(get_metrics()))
+			if check_cjson() then
+				ngx.say(json.encode(get_metrics()))
+			else
+				ngx.say("{\"error\":\"no cjson library\"}")
+			end
 			ngx.exit(200)
 
 		} #end content_by_lua_block
