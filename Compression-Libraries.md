@@ -28,7 +28,7 @@ local encoder = brotli:new({quality=1,}) --compress on level 0 lowest highest = 
 lua_package_path "./conf/lua/zstd/?.lua;;";
 ```
 
-You can alter the following line to change the compression strength [here](https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L3292)
+You can alter the following line to change the compression strength [here](https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L4114)
 
 ```lua
 value_compress, err = zstd:compress(output, 1) --compress on level 1 lowest highest = level 22
@@ -43,7 +43,7 @@ To use resty.zip libzip compression you can obtain the package from the github p
 lua_package_path "./conf/lua/lua-resty-zip-master/lib/?.lua;;";
 ```
 
-You can alter the following line to change the compression strength [here](https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L3306)
+You can alter the following line to change the compression strength [here](https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L4128)
 
 ```lua
 value_compress, err = zlib.compress(output, 1) --compress on level 1 lowest highest = level 9
