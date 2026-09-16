@@ -15,7 +15,7 @@ lua_package_path "./conf/lua/lualzw/?.lua;;"; #lualzw folder should contain lual
 lua_package_path "./conf/lua/brotli/?.lua;;";
 ```
 
-You can alter the following line to change the compression strength [here](https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L3274)
+You can alter the following line to change the compression strength [here](https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L4096)
 
 ```lua
 local encoder = brotli:new({quality=1,}) --compress on level 0 lowest highest = level 11
