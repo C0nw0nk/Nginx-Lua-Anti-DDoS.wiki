@@ -6,7 +6,7 @@ Run Nginx infront of your Tor service and proxy traffic to your Tor server via N
 
 Because Tor `.onion` services have dynamic IP addresses we can't rely on the user to send us a IP and refresh / navigate to a new page without the IP changing again, So we use something static that they send us that should not change that we can latch onto what is their `User-Agent` in their Header requests fields.
 
-By Default the script can detect and set what it needs to grant Tor users access without you needing to do anything so you should not need to change anything. [As can be seen Here](https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L1986)
+By Default the script can detect and set what it needs to grant Tor users access without you needing to do anything so you should not need to change anything. [As can be seen Here](https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L1992)
 
 Example `Torrc` file Tor config to enable built in DDoS protection.
 ```lua
@@ -20,7 +20,7 @@ HiddenServicePoWQueueBurst 2500 #maximum burst size for rendezvous requests hand
 #CompiledProofOfWorkHash auto #0|1|auto default is auto
 ```
 
-You should leave the following line at its default setting : https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L628
+You should leave the following line at its default setting : https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L629
  
 ```lua
 localized.remote_addr = "auto"
@@ -28,7 +28,7 @@ localized.remote_addr = "auto"
 
 But If you want to run this script for Tor services only and if you don't trust the automated nature of my script you can change it to the following setting.
 
-Modify the following line : https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L628
+Modify the following line : https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L629
 
 To this : 
 ```lua
