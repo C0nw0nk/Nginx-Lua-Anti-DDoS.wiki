@@ -28,7 +28,7 @@ local encoder = brotli:new({quality=1,}) --compress on level 0 lowest highest = 
 lua_package_path "./conf/lua/zstd/?.lua;;";
 ```
 
-You can alter the following line to change the compression strength [here](https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L4114)
+You can alter the following line to change the compression strength [here](https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L4126)
 
 ```lua
 value_compress, err = zstd:compress(output, 1) --compress on level 1 lowest highest = level 22
