@@ -11,7 +11,7 @@ All the attacker will do with every request they hit your server with is change 
 
 By checking the header against the whitelist of IP's allowed to use that header will protect you from these kinds of DDoS attacks.
 
-https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L1550
+https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L1548
 
 ```lua
 --[[
