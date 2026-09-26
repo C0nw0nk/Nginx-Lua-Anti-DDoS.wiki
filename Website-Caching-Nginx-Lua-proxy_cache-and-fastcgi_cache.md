@@ -1,6 +1,6 @@
 I built in a way to allow you to cache webpages to improve your sites performance and speed what will also help search engines see your site speed is fast.
 
-https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L461
+https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L460
 
 You can bypass the cache depending on cookies or urls and to cache content if bigger than or smaller than a certain size there are many features.
 
@@ -58,7 +58,7 @@ If for any reason you need to display cookies on Cache Status HIT pages change t
 ```lua
 
 
-localized.content_cache = {
+localized.content_cache = function() return {
 	
 	{
 		".*", --regex match any site / path
@@ -252,7 +252,7 @@ localized.content_cache = {
 	},
 	
 }
-
+end
 ```
 
 </details>
