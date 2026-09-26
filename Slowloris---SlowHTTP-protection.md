@@ -1,6 +1,6 @@
 The script does a good job at protecting against Slowloris / SlowHTTP based attacks like range attacks and slow requests trying to consume connections and timeout the server.
 
-https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L245
+https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L243
 
 ```lua
 --[[
@@ -17,7 +17,7 @@ http { #inside http block
 
 ]]
 
-localized.anti_ddos_table = {
+localized.anti_ddos_table = function() return {
 	{
 		".*", --regex match any site / path
 
@@ -234,11 +234,12 @@ localized.anti_ddos_table = {
 
 	},
 }
+end
 ```
 
 # Range Header Filter
 
-https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L262
+https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L260
 
 If you try to attack via `curl -H "Range: bytes=0-5,5-10,10-15,15-30,30-35" http://localhost/video.mp4 --output "C:\Videos" -H "User-Agent: testagent"`
 
