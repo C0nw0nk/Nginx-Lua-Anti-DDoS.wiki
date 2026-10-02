@@ -15,10 +15,10 @@ lua_package_path "./conf/lua/lualzw/?.lua;;"; #lualzw folder should contain lual
 lua_package_path "./conf/lua/brotli/?.lua;;";
 ```
 
-You can alter the following line to change the compression strength [here](https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L3743)
+You can alter the following line to change the compression strength [here](https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L224)
 
 ```lua
-local encoder = brotli:new({quality=1,}) --compress on level 0 lowest highest = level 11
+localized.storage_compression_ratio = 1 --depending on your above choice different ratios for different libraries example (brotli = 0 lowest highest = level 11)(ZSTD = 1 lowest highest = level 22)(zlib = 1 lowest highest = level 9)
 ```
 
 # ZSTD ZStandard
@@ -28,10 +28,10 @@ local encoder = brotli:new({quality=1,}) --compress on level 0 lowest highest = 
 lua_package_path "./conf/lua/zstd/?.lua;;";
 ```
 
-You can alter the following line to change the compression strength [here](https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L3761)
+You can alter the following line to change the compression strength [here](https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L224)
 
 ```lua
-value_compress, err = zstd:compress(output, 1) --compress on level 1 lowest highest = level 22
+localized.storage_compression_ratio = 1 --depending on your above choice different ratios for different libraries example (brotli = 0 lowest highest = level 11)(ZSTD = 1 lowest highest = level 22)(zlib = 1 lowest highest = level 9)
 ```
 
 # Resty.zip
@@ -43,10 +43,10 @@ To use resty.zip libzip compression you can obtain the package from the github p
 lua_package_path "./conf/lua/lua-resty-zip-master/lib/?.lua;;";
 ```
 
-You can alter the following line to change the compression strength [here](https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L3775)
+You can alter the following line to change the compression strength [here](https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L224)
 
 ```lua
-value_compress, err = zlib.compress(output, 1) --compress on level 1 lowest highest = level 9
+localized.storage_compression_ratio = 1 --depending on your above choice different ratios for different libraries example (brotli = 0 lowest highest = level 11)(ZSTD = 1 lowest highest = level 22)(zlib = 1 lowest highest = level 9)
 ```
 
 # Snappy
