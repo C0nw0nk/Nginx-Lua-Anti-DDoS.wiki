@@ -1,6 +1,6 @@
 The script does a good job at protecting against Slowloris / SlowHTTP based attacks like range attacks and slow requests trying to consume connections and timeout the server.
 
-https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L250
+https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L254
 
 ```lua
 --[[
