@@ -1,6 +1,6 @@
 # Installing the script
 
-Config settings are here : https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L244
+Config settings are here : https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L248
 
 So to set the script up on your server for the first time is very simple.
 
