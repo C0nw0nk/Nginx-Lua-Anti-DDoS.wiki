@@ -4,7 +4,7 @@ If you are using Cloudflare as a proxy service make sure the following setting i
 
 By default the following setting is `"auto"` so you should not have to change it.
 
-Make sure the following line : https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L632
+Make sure the following line : https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L636
 
 Is set as this : 
 ```lua
@@ -23,7 +23,7 @@ So Cloudflare allows you to Cache pages on their CDN the header status in reques
 
 If you use page rules to Cache pages of your site make sure this setting `localized.javascript_REQUEST_TYPE` is set to value `2`. By default it should be 2.
 
-https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L655
+https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L659
 
 ```lua
 --[[
