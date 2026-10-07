@@ -1,6 +1,6 @@
 If you encounter requests hanging set this value in the script settings to false and it should fix your issue.
 
-https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L1995
+https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L2008
 
 ```lua
 localized.content_type_fix = false
