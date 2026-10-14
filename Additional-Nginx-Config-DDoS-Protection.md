@@ -1,6 +1,6 @@
 The script will do a very good job at protecting/hardening your Nginx server from attacks.
 
-Settings are here : https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L251
+Settings are here : https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L260
 
 For those wanting to go a step further and really lock down their Nginx here is some nginx config values you should definetly apply.
 
