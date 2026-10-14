@@ -4,7 +4,7 @@ If you are using Cloudflare as a proxy service make sure the following setting i
 
 By default the following setting is `"auto"` so you should not have to change it.
 
-Make sure the following line : https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L639
+Make sure the following line : https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L653
 
 Is set as this : 
 ```lua
