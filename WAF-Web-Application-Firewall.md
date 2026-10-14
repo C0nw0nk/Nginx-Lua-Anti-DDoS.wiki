@@ -1,4 +1,4 @@
-The WAF in the script can be found here. https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L1172
+The WAF in the script can be found here. https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L1211
 
 As an example you if you run a crypto chain website allowing wallet access / connections and you want to blacklist / block wallets from being able to use your service for transactions if they are hackers phising or exploiting your bridges you can block them like so.
 
