@@ -23,7 +23,7 @@ So Cloudflare allows you to Cache pages on their CDN the header status in reques
 
 If you use page rules to Cache pages of your site make sure this setting `localized.javascript_REQUEST_TYPE` is set to value `2`. By default it should be 2.
 
-https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L662
+https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L676
 
 ```lua
 --[[
