@@ -22,6 +22,8 @@ localized_global.credits = 2 --disable ddos credits
 localized_global.proxy_header_table = {}
 localized_global.ip_whitelist = {}
 localized_global.anti_ddos_table = {}
+localized_global.merge_proxy_and_ip_whitelist = 0
+localized_global.auto_add_server_ip_to_merged_tables = 0
 localized_global.refresh_auth = 50000 --changed to a long time so the page wont refresh while making changes
 
 ';
