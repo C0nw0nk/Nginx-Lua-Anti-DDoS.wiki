@@ -33,7 +33,7 @@ localized_global.refresh_auth = 50000 --changed to a long time so the page wont 
 
 The HTML / CSS design is located here in the script.
 
-https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L9340
+https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L9361
 
 ## Method 2
 
@@ -74,7 +74,7 @@ localized_global.refresh_auth = 50000 --changed to a long time so the page wont 
 
 The HTML / CSS design is located here in the script.
 
-https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L9340
+https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L9361
 
 ## Method 3
 
@@ -101,12 +101,14 @@ localized.refresh_auth = 50000 --changed to a long time so the page wont refresh
 
 Remember to remove any IP addresses you are using to view the auth puzzle from the whitelists. Since whitelists bypass the auth puzzle.
 
-https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L2464
+https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/blob/master/lua/anti_ddos_challenge.lua#L2466
 
 ```lua
 --Test clear the IP whitelists
 localized.proxy_header_table = {}
 localized.ip_whitelist = {}
+localized.merge_proxy_and_ip_whitelist = 0
+localized.auto_add_server_ip_to_merged_tables = 0
 localized.anti_ddos_table = {}
 ```
 
