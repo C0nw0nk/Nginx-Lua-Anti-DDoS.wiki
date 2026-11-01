@@ -2,7 +2,7 @@ So the FBI seeks a way for node operators to blocklist / blacklist addresses rel
 
 `"How you can help - FBI, USSS, and IRS-CI are urging private sector entities including THORNode operators, RPC node operators"`
 
-Using this script you can run this script infront of your Node so even if you are a Node that does not support blaclisting you can still blacklist addresses using this script for example Thorchain, Zano, XMR Monero, ETH Ether etc.
+Using this script you can run this script infront of your Node so even if you are a Node that does not support blacklisting you can still blacklist addresses using this script for example Thorchain rune, Zano ZEL, XMR Monero, ETH Ethereum etc.
 
 To setup this script check this - https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/wiki/How-to-setup-this-script-to-protect-a-Node-crypto-currency
 
