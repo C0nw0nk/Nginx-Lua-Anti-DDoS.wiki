@@ -63,3 +63,9 @@ Welcome to the Lua Anti-DDoS wiki!
 ## WAF Web Application Firewall
 
 - [x] [WAF Web Application Firewall example](https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/wiki/WAF-Web-Application-Firewall)
+
+## Blocking Blacklisting Node wallet addresses even if nodes do not support or have the feature
+
+(Monero, Ethereum etc being decentralized wont let you block addresses but using this script you can)
+
+- [x] [Blacklisting Wallet Addresses Binance Hack](https://github.com/C0nw0nk/Nginx-Lua-Anti-DDoS/wiki/For-any-Node-running-any-cryptocurrency-Blacklist-Addresses-BNB-Binance-Hack)
