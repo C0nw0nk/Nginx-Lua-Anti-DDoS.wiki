@@ -82,7 +82,9 @@ server {
 #rewrite_by_lua_file custom_settings.lua #you can make your configurations as big as you like without hitting limits
 rewrite_by_lua '
 
+if localized_global == nil then --if global not exists
 localized_global = {} --define global var that script can read
+end
 localized_global.credits = 2 --disable ddos credits
 localized_global.content_cache = {
 	{
